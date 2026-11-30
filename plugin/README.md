@@ -9,7 +9,7 @@ report, an IA analysis, a current-vs-proposed mock of the key screen and an inde
 in the reviewed product's own design system.
 
 This is the plugin-directory edition. It holds the same skills, templates and reference examples as
-the full kit, in Markdown and images only. It needs a browser tool that can set the viewport, run
+the full kit, in Markdown only. It needs a browser tool that can set the viewport, run
 JavaScript in the page and take screenshots.
 
 The full kit, with its capture and checking scripts, is on GitHub:
@@ -26,7 +26,9 @@ mock and before packaging.
 
 `examples/mareo/` is the reference review recreated on a fictional store: the standard every run is
 held to. `examples/brolga/` is a full run's output on a fictional running-shoe brand. Each document
-is included as its markup (`.html.md`) and as screenshots (`screens/`).
+is included as its markup (`.html.md`). To see them rendered: Mareo at
+https://stevensmith.dev/aispy/example, and both packages' source at
+https://github.com/stevensmith-design/aispy/tree/main/examples.
 
 Made by Steven Smith. More at https://stevensmith.dev/aispy. MIT licence; the examples are CC BY 4.0
 (see each example's `LICENSE.md`).

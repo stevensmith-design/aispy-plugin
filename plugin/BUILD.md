@@ -1,3 +1,3 @@
 # Build
 
-Built from AIspy v0.8.10 (commit 9196cebff39c4566c6e40c392799dbb9f9975cb2) by the aispy-plugin build.
+Built from AIspy v0.8.12 (commit a68c0e283f73e63b78bf202c21b47f292f4bac20) by the aispy-plugin build.

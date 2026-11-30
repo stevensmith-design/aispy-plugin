@@ -76,5 +76,6 @@ then compare them.
 
 ## Then look
 
-Render each document at 390 px and 1440 px and compare it with the example screens in
-`examples/mareo/screens/`. A checklist pass is not a visual sign-off.
+Render each document at 390 px and 1440 px and compare it with the published Mareo example at the
+same widths (https://stevensmith.dev/aispy/example/<doc>.html). A checklist pass is not a visual
+sign-off.

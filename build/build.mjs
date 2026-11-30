@@ -1,13 +1,15 @@
 // Build the plugin-directory edition of AIspy from a tagged release of the full kit.
-// Usage: node build/build.mjs [--aispy ../aispy] [--tag vX.Y.Z] [--out plugin] [--render]
+// Usage: node build/build.mjs [--aispy ../aispy] [--tag vX.Y.Z] [--out plugin] [--screens [--render]]
 //
 // Reads the kit at the tag with `git archive` (never the working copy), and writes a plugin made
 // only of Markdown, JSON and images:
 //   - skills: every .md (tests, evals, scripts and fixtures left out); design-kit skills flattened
 //     into skills/<name>/; script steps replaced by a pointer to plugin-mode.md
 //   - templates: each .html/.css/.js becomes <file>.md with the exact source in one fenced block
-//   - examples: each document's markup as <doc>.html.md (embedded images removed), plus one
-//     screenshot per section (build/render.mjs, using the kit's own Playwright install)
+//   - examples: each document's markup as <doc>.html.md (embedded images removed). No images by
+//     default: the directory's review didn't read a version carrying them all (DP_TAG_FILES_GAP), so
+//     the text points to the published examples instead. --screens adds one screenshot per section
+//     from renders/ (--render regenerates them with build/render.mjs and the kit's Playwright)
 //   - overlay/: files of this edition (plugin-mode.md, the checklist, README)
 import fs from 'node:fs';
 import os from 'node:os';
@@ -90,6 +92,11 @@ fs.copyFileSync(S('LICENSE'), O('LICENSE'));
 
 // 3. Examples: markup as Markdown; the folder's own .md and .json files as they are.
 const examples = [];
+const screens = argv.includes('--screens');
+const ONLINE = {
+  mareo: 'rendered at https://stevensmith.dev/aispy/example/<doc>.html',
+  brolga: 'source at https://github.com/stevensmith-design/aispy/tree/main/examples/brolga',
+};
 for (const pkg of ['mareo', 'brolga']) {
   const dir = S('examples', pkg);
   if (!fs.existsSync(dir)) continue;
@@ -97,13 +104,15 @@ for (const pkg of ['mareo', 'brolga']) {
     const rel = path.relative(dir, f);
     const ext = path.extname(f);
     if (rel.startsWith('site/')) continue; // the fictional store itself: not needed to judge a review
-    if (ext === '.md' || ext === '.json') { write(O('examples', pkg, rel), fs.readFileSync(f, 'utf8')); continue; }
-    if (ext === '.png' && rel.startsWith('screenshots/')) { fs.mkdirSync(path.dirname(O('examples', pkg, rel)), { recursive: true }); fs.copyFileSync(f, O('examples', pkg, rel)); continue; }
+    // Without --screens, an image embed becomes its alt text (the image isn't shipped; no image path).
+    const text = (t) => (screens ? t : t.replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1 (see https://stevensmith.dev/aispy/example)'));
+    if (ext === '.md' || ext === '.json') { write(O('examples', pkg, rel), text(fs.readFileSync(f, 'utf8'))); continue; }
+    if (ext === '.png' && rel.startsWith('screenshots/')) { if (!screens) continue; fs.mkdirSync(path.dirname(O('examples', pkg, rel)), { recursive: true }); fs.copyFileSync(f, O('examples', pkg, rel)); continue; }
     if (ext !== '.html') continue;
     const html = fs.readFileSync(f, 'utf8')
       .replace(/data:[a-z]+\/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=]+/gi, 'data:,')
       .replace(/<script>window\.__IMG=\{[\s\S]*?\};<\/script>/, '<!-- embedded images removed: see screens/ -->');
-    write(O('examples', pkg, `${rel}.md`), wrap(rel, `The markup and text of \`examples/${pkg}/${rel}\`, with its embedded images removed. How it renders: the images in the \`screens\` folder whose names start with this document's name.`, html, ext));
+    write(O('examples', pkg, `${rel}.md`), wrap(rel, `The markup and text of \`examples/${pkg}/${rel}\`, with its embedded images removed. How it renders: ${screens ? "the images in the \`screens\` folder whose names start with this document's name" : `the published example, ${ONLINE[pkg].replace('<doc>', path.basename(rel, '.html'))}`}.`, html, ext));
     examples.push({ pkg, file: f, name: path.basename(rel, '.html') });
   }
 }
@@ -131,14 +140,14 @@ write(O('.claude-plugin/plugin.json'), `${JSON.stringify(manifest, null, 2)}\n`)
 if (fs.existsSync(path.join(root, 'assets/icon.png'))) { fs.copyFileSync(path.join(root, 'assets/icon.png'), O('.claude-plugin/icon.png')); }
 write(O('BUILD.md'), `# Build\n\nBuilt from AIspy ${tag} (commit ${commit}) by the aispy-plugin build.\n`);
 
-// 6. Example screens.
+// 6. Example screens, only with --screens.
 const R = (...p) => path.join(root, 'renders', ...p);
-if (argv.includes('--render') || !fs.existsSync(R())) {
+if (screens && (argv.includes('--render') || !fs.existsSync(R()))) {
   fs.rmSync(R(), { recursive: true, force: true });
   const { render } = await import('./render.mjs');
   await render({ aispy, examples, out: (pkg, name) => R(pkg, 'screens', name) });
 }
 // renders/<pkg>/ mirrors examples/<pkg>/: screens, plus any image re-encoded for the scanner.
-for (const f of walk(R()).filter((x) => !x.endsWith('.q'))) write(O('examples', path.relative(R(), f)), fs.readFileSync(f));
+if (screens) for (const f of walk(R()).filter((x) => !x.endsWith('.q'))) write(O('examples', path.relative(R(), f)), fs.readFileSync(f));
 fs.rmSync(src, { recursive: true, force: true });
 console.log(`Built ${path.relative(root, out)}/ from AIspy ${tag} (${commit.slice(0, 7)}): ${walk(out).length} files.`);

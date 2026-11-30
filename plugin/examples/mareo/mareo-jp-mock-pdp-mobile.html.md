@@ -1,6 +1,6 @@
 # mareo-jp-mock-pdp-mobile.html
 
-The markup and text of `examples/mareo/mareo-jp-mock-pdp-mobile.html`, with its embedded images removed. How it renders: the images in the `screens` folder whose names start with this document's name.
+The markup and text of `examples/mareo/mareo-jp-mock-pdp-mobile.html`, with its embedded images removed. How it renders: the published example, rendered at https://stevensmith.dev/aispy/example/mareo-jp-mock-pdp-mobile.html.
 
 ```html
 <!DOCTYPE html>
@@ -43,11 +43,17 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .shell>header p{color:var(--text-2);max-width:820px;margin-top:8px}
 .shell>header .meta{font-size:12px;color:var(--text-2);margin-top:12px;letter-spacing:.06em}
 .stage{display:grid;grid-template-columns:406px 406px 1fr;gap:32px;margin-top:32px;align-items:start}
+/* Phone width, as in the kit's mock template: the stage children may shrink, and the device frame fills the width. */
+.stage>*{max-width:100%;min-width:0}
+.device{max-width:100%}
+@media(max-width:700px){.shell{padding:24px 12px 48px}.device{width:100%;height:760px;border-width:6px;border-radius:32px}}
 @media(max-width:1180px){.stage{grid-template-columns:1fr;justify-items:center}}
 .col-label{font-size:12px;letter-spacing:.1em;color:var(--text-2);margin-bottom:10px;font-weight:600}
 .current .screen img{width:100%;display:block}
 .cap{font-size:12px;color:var(--text-2);margin-top:10px;max-width:406px;line-height:1.6}
 .device{width:406px;height:860px;border:8px solid var(--text);border-radius:44px;overflow:hidden;background:var(--canvas);box-shadow:0 24px 48px color-mix(in srgb,var(--deep) 18%,transparent);position:relative}
+/* On a phone the frame narrows: keep the 390 × 844 screen proportion, so the capture and its fixed layer show the same first screen as at full size */
+@media(max-width:700px){.device{height:auto;aspect-ratio:406/860}}
 .screen{height:100%;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;position:relative}
 .screen::-webkit-scrollbar{display:none}
 
@@ -159,6 +165,8 @@ table.cmp{width:100%;border-collapse:collapse;margin-top:12px;font-size:12px;bac
 .sticky{position:sticky;bottom:0;z-index:6;background:color-mix(in srgb,var(--canvas) 97%,transparent);border-top:1px solid var(--border);display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 12px 12px}
 .sticky .sel{font-size:12px;line-height:1.35}
 .sticky .sel b{font-size:15px}
+.sticky .sel span{white-space:nowrap}
+.name.rel{padding-right:18px}
 .sticky .go{padding-inline:20px;white-space:nowrap;background:var(--primary);color:var(--on-primary);border-radius:var(--pill);height:56px;font-size:15px;font-weight:600;letter-spacing:.04em}
 .sticky .chat{width:44px;height:44px;border-radius:50%;border:1px solid var(--border-interactive);display:grid;place-items:center;background:var(--surface)}
 .sticky .chat svg{width:20px;height:20px;stroke:var(--deep);fill:none;stroke-width:1.6}
@@ -180,7 +188,12 @@ table.cmp{width:100%;border-collapse:collapse;margin-top:12px;font-size:12px;bac
 .notes .pri{display:inline-block;font-size:12px;font-weight:600;color:var(--text-2);border:1px solid var(--border-strong);border-radius:var(--pill);padding:0 8px;margin:4px 0 0 6px}
 .fixed{position:absolute;inset:0;pointer-events:none;z-index:8}
 .fixed img{position:absolute;display:block}
-.fixed .lbl{position:absolute;left:122px;bottom:88px;font:600 12px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.06em;color:var(--on-primary);background:color-mix(in srgb,var(--text) 70%,transparent);padding:4px 6px;border-radius:var(--r-sm)}
+/* The overlay is a 390 × 844 capture: it scales with the device like the page capture under it, anchored to the bottom of the screen */
+.fixed .ov{position:absolute;left:0;right:0;bottom:0;aspect-ratio:390/844}
+.fixed .ov img{left:0;top:0;width:100%}
+.fixed .lbl{white-space:nowrap}
+@media(max-width:700px){.fixed .ov .lbl{font-size:10px;letter-spacing:.03em}}
+.fixed .lbl{position:absolute;left:31.3%;bottom:10.4%;font:600 12px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.06em;color:var(--on-primary);background:color-mix(in srgb,var(--text) 70%,transparent);padding:4px 6px;border-radius:var(--r-sm)}
 .gallery .zoom{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;background:color-mix(in srgb,var(--surface) 85%,transparent);display:grid;place-items:center}
 .gallery .zoom svg{width:18px;height:18px;stroke:var(--text);fill:none;stroke-width:1.8}
 .hdr.rel,.sticky.rel{position:sticky}
@@ -203,6 +216,7 @@ table.cmp{width:100%;border-collapse:collapse;margin-top:12px;font-size:12px;bac
 .backbar .in{max-width:1320px;margin:0 auto;padding:0 32px;display:flex;justify-content:space-between;align-items:center;min-height:40px}
 .backbar a{color:var(--on-primary);text-decoration:none}.backbar a:hover{text-decoration:underline}
 .backbar span{opacity:.7;letter-spacing:.06em;font-size:12px}
+@media(max-width:700px){.backbar span{display:none}}
 
 /* Language switch */
 .lang-switch{position:fixed;top:6px;right:12px;z-index:1000;display:flex;background:color-mix(in srgb,var(--surface) 96%,transparent);border:1px solid var(--border);border-radius:var(--pill);padding:3px;box-shadow:0 2px 8px color-mix(in srgb,var(--text) 12%,transparent);font-family:"Helvetica Neue",Arial,"Hiragino Sans","Noto Sans JP",sans-serif}
@@ -239,8 +253,8 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <div class="current">
 <div class="col-label">CURRENT · CAPTURED 18 NOV 2026</div>
 <div class="device" lang="ja"><div class="screen"><img alt="Current Sumi sofa product page on mobile" data-img="0" src=""/></div>
-<div aria-hidden="true" class="fixed"><img data-img="1" src="" style="left:0;top:0;width:390px"/><span class="lbl">FIXED ON SCREEN, CAPTURED 18 NOV</span><span class="mk" style="right:6px;top:676px">9</span></div></div>
-<p class="cap">Capture of the current page at the same 390px width. The coupon bubble, chat button and sticky bar stay fixed on screen, as on a real phone. Scroll to compare; the comparison and reviews sit far below this (reviews from about screen 10.5).</p>
+<div aria-hidden="true" class="fixed"><div class="ov"><img data-img="1" src="" style="left:0;top:0;width:100%"/><span class="lbl">FIXED ON SCREEN, CAPTURED 18 NOV</span><span class="mk" style="right:1.5%;top:80.1%">9</span></div></div></div>
+<p class="cap">Capture of the current page at the same 390px width. The coupon bubble, chat button and sticky bar stay fixed on screen, as on a real phone. Scroll to compare; the comparison and reviews sit far below this (reviews from about screen 11.5).</p>
 </div>
 <div>
 <div class="col-label">PROPOSED</div>
@@ -369,8 +383,8 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <div class="current">
 <div class="col-label">現状 · 2026年11月18日に取得</div>
 <div class="device" lang="ja"><div class="screen"><img alt="Sumiソファの現在の商品ページ（モバイル）" data-img="0" src=""/></div>
-<div aria-hidden="true" class="fixed"><img data-img="1" src="" style="left:0;top:0;width:390px"/><span class="lbl">画面に固定 · 11月18日に取得</span><span class="mk" style="right:6px;top:676px">9</span></div></div>
-<p class="cap">現在のページを同じ390pxの幅でキャプチャしたものです。クーポンのバブル、チャットボタン、追従バーは、実際のスマートフォンと同じく画面に固定されています。スクロールして比較してください。比較表とレビューはこれよりずっと下にあります（レビューは約10.5画面目から）。</p>
+<div aria-hidden="true" class="fixed"><div class="ov"><img data-img="1" src="" style="left:0;top:0;width:100%"/><span class="lbl">画面に固定 · 11月18日に取得</span><span class="mk" style="right:1.5%;top:80.1%">9</span></div></div></div>
+<p class="cap">現在のページを同じ390pxの幅でキャプチャしたものです。クーポンのバブル、チャットボタン、追従バーは、実際のスマートフォンと同じく画面に固定されています。スクロールして比較してください。比較表とレビューはこれよりずっと下にあります（レビューは約11.5画面目から）。</p>
 </div>
 <div>
 <div class="col-label">改善案</div>
@@ -501,8 +515,8 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <div class="current">
 <div class="col-label">CURRENT · CAPTURED 18 NOV 2026</div>
 <div class="device" lang="ja"><div class="screen"><img alt="Current Sumi sofa product page on mobile" src="data:,"/></div>
-<div aria-hidden="true" class="fixed"><img src="data:," style="left:0;top:0;width:390px"/><span class="lbl">FIXED ON SCREEN, CAPTURED 18 NOV</span><span class="mk" style="right:6px;top:676px">9</span></div></div>
-<p class="cap">Capture of the current page at the same 390px width. The coupon bubble, chat button and sticky bar stay fixed on screen, as on a real phone. Scroll to compare; the comparison and reviews sit far below this (reviews from about screen 10.5).</p>
+<div aria-hidden="true" class="fixed"><div class="ov"><img src="data:," style="left:0;top:0;width:100%"/><span class="lbl">FIXED ON SCREEN, CAPTURED 18 NOV</span><span class="mk" style="right:1.5%;top:80.1%">9</span></div></div></div>
+<p class="cap">Capture of the current page at the same 390px width. The coupon bubble, chat button and sticky bar stay fixed on screen, as on a real phone. Scroll to compare; the comparison and reviews sit far below this (reviews from about screen 11.5).</p>
 </div>
 <div>
 <div class="col-label">PROPOSED</div>

@@ -1,7 +1,7 @@
 # Plugin edition: how this differs from the full kit
 
 This is the plugin-directory edition of AIspy. It carries the same skills, references, templates and
-reference examples as the full kit, but only as Markdown, JSON and images: the directory doesn't
+reference examples as the full kit, but only as Markdown, JSON and an icon: the directory doesn't
 accept scripts, HTML or CSS files from unverified publishers. Read this file once at intake; where
 it and `SKILL.md` differ, this file wins.
 
@@ -21,13 +21,16 @@ it and `SKILL.md` differ, this file wins.
 |---|---|
 | `skills/design-kit/<skill>/` | `skills/<skill>/` in this plugin (`aispy:<skill>`). Use these copies, not same-named skills installed elsewhere |
 | `templates/<file>.html`, `.css`, `.js` | `templates/<file>.<ext>.md`: the file's exact source in one fenced block. Write the block's contents, unchanged, to `07-deliverables/src/<file>.<ext>` |
-| `examples/mareo/<doc>.html` | `examples/mareo/<doc>.html.md` (the document's markup and text, images removed) plus the images in `examples/mareo/screens` that start with the document's name (how it renders, one image per section) |
-| `examples/brolga/<doc>.html` | the same pattern in `examples/brolga/` |
+| `examples/mareo/<doc>.html` | `examples/mareo/<doc>.html.md` (the document's markup and text, images removed). How it renders: open https://stevensmith.dev/aispy/example/<doc>.html in the browser tool |
+| `examples/brolga/<doc>.html` | `examples/brolga/<doc>.html.md`, the same way. Brolga isn't published as pages; its source is at https://github.com/stevensmith-design/aispy/tree/main/examples/brolga |
+| `examples/<pkg>/screens`, `examples/mareo/screenshots` | Not in this edition: the published Mareo pages above, at 390 px and 1440 px |
 | A block saying "Full kit only" | A script step; use the substitution in the table below |
 
 Read both halves of an example: the `.html.md` for what each section contains and how it is
-argued and marked up, the screens for how it looks. The screens are the visual standard: compare
-your rendered documents with them before each stop.
+argued and marked up, the published Mareo pages for how it looks. Those pages are the visual
+standard: open them at 390 px and 1440 px and compare your rendered documents with them before each
+stop. If the browser tool can't reach them, say so at the stop and judge against the `.html.md`
+markup and `templates/` alone.
 
 ## Script steps in plugin mode
 
@@ -60,4 +63,5 @@ From the full kit's agent instructions, which a plugin doesn't load:
   reasoning or other checks. Don't reuse an agent for a second role.
 - After writing the mock spec, stop and show it to the person before building the mock. A general
   "go ahead" for the mock doesn't approve the spec.
-- Read the reference examples `SKILL.md` names in full, not only their headings.
+- Read the reference examples `SKILL.md` names in full, not only their headings. For Brolga's
+  report and IA analysis, read the sections you're building, as `SKILL.md` says.
