@@ -164,7 +164,8 @@ The source of `templates/ia.html` (script commands in its comments point to `plu
 <!-- SLOT labels | REQUIRED. One concept, many names: concept, labels found (with where),
      proposed single label. Ends with the related finding links. -->
 <section id="labels">
-<div class="sec-head"><div class="no">06</div><h2>Label audit: one concept, one name</h2></div>
+<div class="sec-head"><div class="no">06</div><h2>Label audit: one concept, one name</h2>
+<p class="lead">Where one thing a visitor looks for goes by several names, and the one name to use everywhere.</p></div>
 <div class="scroll"><table class="tbl">
 <tr><th style="width:20%">Concept</th><th>Labels found</th><th style="width:28%">Proposed</th></tr>
 <tr><td>Returns</td><td>menu 「返品」 · footer 「返品・交換」 · help 「返品ポリシー」</td><td>「返品・交換」</td></tr>

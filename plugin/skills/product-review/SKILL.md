@@ -10,7 +10,7 @@ description: >
   improvements", or pastes a request asking for one. Starts from a bare URL: it asks for what it needs in one batch, with
   defaults. Not for reviewing a screen Claude just built or a single PR (use ui-design-review).
 metadata:
-  version: 0.8.8
+  version: 0.8.12
 ---
 
 > **Plugin edition.** This is AIspy's plugin-directory edition. Before anything else, read
@@ -49,13 +49,19 @@ Don't polish before the person has seen it.
 - **Setup check (two minutes, before anything else).** Confirm, and note in the run log:
   1. you have the person's go-ahead to start separate agents, and you can. Many sessions only
      start agents when the person asks for them, so if the request doesn't already say so, ask
-     once at intake: "This review runs its three lenses and two checks as separate agents, so
+     now, before intake: "This review runs its three lenses and two checks as separate agents, so
      they're independent. OK to start them?" Then start a trivial one and see it return;
   2. a browser reaches the site in scope;
   3. a scripted browser can take screenshots (for `annotate.mjs` and captures);
   4. the kit's skills are readable.
   Exception: if the person supplies only screens (no URL or build), skip check 2 and record in
   `01-frame.md` that the sweep is done from the supplied screens.
+  If check 3 fails only because the capture helper isn't installed (no
+  `scripts/capture/node_modules`), offer to install it, in the same message as the agents question
+  when both are open: "The screenshot helper isn't installed. OK to install it now? It runs
+  a full-kit command (see `plugin-mode.md`) and a full-kit command (see `plugin-mode.md`) in the pack's `scripts/capture/` folder."
+  With a yes, run those two commands there, then re-run check 3. If the person declines or the
+  install fails, check 3 has failed.
   If any fails, **stop and tell the person** what failed and what it would cost the review. Don't
   continue in a reduced mode: lenses run in your own context are not independent, take a
   fraction of the time and find far less, and the result can't be compared with the reference
@@ -64,21 +70,24 @@ Don't polish before the person has seen it.
 - **Agents.** The three lenses and every independent review run as separate agents. Never call a
   check independent if it ran in your own context.
 - **Kit skills** (bundled in `skills/design-kit/`): `ui-design-system`, `ui-design-review`,
-  `ia-review`, `design-refine`, `ui-design-principles`, `distinctiveness-review`. If the kit's
-  install or lock check fails, note it once and carry on.
+  `ia-review`, `design-refine`, `ui-design-principles`, `distinctiveness-review`. These are the
+  copies in `skills/design-kit/` (from the pack root). Use them by path, not same-named skills
+  installed elsewhere.
 - **Pack paths.** `scripts/…` paths are relative to the pack root, two folders above this file
   (`../../` from `skills/product-review/`); `references/` and `templates/` sit beside this file.
-- **Files.** Work in one folder, `review/<product>-<date>/`, inside the folder the person
-  connected. Keep a short `run-log.md`: what ran, what didn't, which agents were started (with
-  what input), the start and end time of each phase (read from the clock when it happens, never
-  estimated afterwards), and anything dropped between drafts, with the reason. **Before every stop, the
-  deliverables must be in that folder**, not only in your own workspace.
+- **Files.** Work in one folder, `review/<product>-<date>/`, inside the folder the person connected
+  (in a terminal session, the folder Claude was started in). If the product isn't settled at setup,
+  name the folder from the site's URL and keep that name for the whole run. Keep a short
+  `run-log.md`: what ran, what didn't, which agents were started (with what input), the start and
+  end time of each phase (read from the clock when it happens, never estimated afterwards), and
+  anything dropped between drafts, with the reason. **Before every stop and before the handover,
+  the deliverables must be in that folder**, not only in your own workspace.
 - **Don't** add to cart, enter personal or payment data, sign in for the person, or publish
   anything. For logged-in areas, the person signs in in the browser themselves. Never use
   another client's name, screenshots or content in any output.
-- **Versions.** Before each stop, compare the new version of every document with the previous
-  one; nothing is dropped without a stated reason. Superseded versions go to `_archive/`, never
-  deleted.
+- **Versions.** Before each stop and before the handover, compare the new version of every
+  document with the previous one; nothing is dropped without a stated reason. Superseded versions
+  go to `_archive/`, never deleted.
 
 ## Phase 1: review, report and IA analysis
 
@@ -92,7 +101,8 @@ the key-task page. From that, propose a default for each question and ask them t
 - **priority device** (mobile for consumer products, desktop for B2B tools)
 - review type: general, localisation or both (localisation if the audience's market differs from
   the company's home market)
-- official logo and fonts, analytics or A/B results, research, constraints and deadlines
+- official logo and fonts, brand guidelines or a design system (tokens, a Figma library or a PDF,
+  however partial), analytics or A/B results, research, constraints and deadlines
 - output language, whether a second-language version is needed (and when), and who gives
   feedback and how quickly
 - **how the deliverables should name the reviewer:** a person, an organisation, both, or neither.
@@ -107,15 +117,25 @@ we won't do, deliverables.
 
 **Reference examples.** If the person supplies example deliverables from an earlier review, they
 are the standard for depth, tone and what a good section contains. If they supply none, the
-pack's examples are the standard. `templates/` sets which sections a document has and its layout,
-so the package matches every other run. `examples/mareo/` sets the standard for what each section
-contains, how it is argued and how evidence is marked, and for the mock (it recreates the review
-the kit was tested against). Open its `index.html`, `mareo-jp-localisation-review.html`,
-`mareo-jp-ia-analysis.html`, `mareo-jp-mock-pdp-mobile.html` and `mock-spec.md`. Open
-`examples/brolga/index.html` for what a full run's package looks like. The findings count follows
-the 12–15 rule (Mareo has 13); Brolga is a run's output, not the standard. Mareo covers one
-product page, and the parts of the reference it leaves out are labelled "out of scope in this
-example"; a run must not copy those labels or that scope, which comes from the run's own intake.
+pack's two examples are the standard, each for a different thing. `templates/` sets which
+sections a document has and its layout, so the package matches every other run; build from it,
+never from an example's markup or CSS.
+- `examples/brolga/` shows that layout filled in by a real run. It is the standard for how the
+  index, the report and the IA analysis look and read, section by section and component by
+  component, at 390 and 1440 px. Open its `index.html`. In
+  `brolga-jp-localisation-review.html` and `brolga-jp-ia-analysis.html`, read the sections
+  you're building, not the whole file: most of each file is inline images.
+- `examples/mareo/` is the standard for argument, research and evidence: what each section
+  contains, how it is argued, the market research and benchmarks, and how evidence is marked.
+  With `templates/mock.html`, it is also the standard for the mock. It recreates the content of
+  the review the kit was tested against. Open its `index.html`,
+  `mareo-jp-localisation-review.html`, `mareo-jp-ia-analysis.html`,
+  `mareo-jp-mock-pdp-mobile.html` and `mock-spec.md`.
+
+The findings count follows the 12–15 rule (Mareo has 13); Brolga's 18 is one run's count, not a
+target. Mareo covers one product page, and the parts of the reference it leaves out are labelled
+"out of scope in this example"; a run must not copy those labels or that scope, which comes from
+the run's own intake.
 Take every finding, fact and screenshot from the product being reviewed, never from the examples.
 
 **Supplied review.** If research, lens outputs and a synthesis are supplied too, start at step 7:
@@ -123,12 +143,15 @@ use them as they are, and only check live what a document needs.
 
 **Review only.** If the request is for the findings without documents, stop after step 6: give
 the synthesis (every finding with its number, priority, perspective, where it occurs and the
-evidence, plus the IA findings and task-path verdicts) in the reply, and save it as
-`05-synthesis.md`.
+evidence, plus the IA findings, task-path verdicts and any questions for the client) in the
+reply, and save it as `05-synthesis.md`.
 
-**Supplied extraction.** If captures and a design system are supplied (from an earlier session or
-another person), use them as they are and skip steps 2–3. Only do the parts that are missing,
-such as the sweep note or a fresh first-load capture, and only when a finding needs them.
+**Supplied extraction.** If captures and a design system extracted from the site are supplied
+(from an earlier session or another person), use them as they are and skip steps 2–3. Only do
+the parts that are missing, such as the sweep note or a fresh first-load capture, and only when a
+finding needs them. Brand guidelines or a design system the team made are not an extraction:
+step 3 still runs (see "Supplied guidelines"). If both are supplied, don't extract again: merge
+the team's guidelines into a copy of the supplied extraction as "Supplied guidelines" describes.
 
 ### 2 · Capture
 Use the browser (or `scripts/capture/capture.mjs` when the shell can reach the site). For a native
@@ -159,15 +182,36 @@ one used most and list the others as drift. Theme or custom-property names help 
 but don't decide its value. It is the visual language of every deliverable. Logo: the official file if supplied; otherwise the site's own SVG, labelled "taken
 from the site". If the request is only for extraction, stop here.
 
+**Supplied guidelines.** If the team supplied brand guidelines or a design system, extract the
+site as above anyway, then merge: take every value the supplied material states (marked
+"specified" in `DESIGN.md`, with where it says so; `tokens.json` keeps its usual shape), and fill
+only the gaps from the extraction (still "extracted, not approved"). Compare by role, one kind
+of element at a time (buttons, links, body text). Where every element in a role has the same
+other value, keep the site's value for now, marked in `DESIGN.md` "site value; guidelines say X:
+question for the client" (step 5); buttons that follow the guidelines and links that all use one
+other value are one match and one question. Never fill a gap by guessing what the guidelines
+meant. A specified value that fails a contrast check is still taken; where the site uses it, that
+is an accessibility finding. Record the validator's FAIL on it as expected; the deliverables'
+theme uses the nearest passing shade, noted in `theme.css`. List in `DESIGN.md`, under
+"Differences from the guidelines" (separate from the extraction's drift list), what the
+guidelines don't cover and every role where the site doesn't use the specified value, with what
+it uses instead and whether it is consistent (every element in the role, one other value),
+scattered (several values in one role) or not seen on the pages in scope (not checked).
+
 ### 4 · Research
 Market context and official statistics (the **newest edition**, cited with its date); the
 regulation and conventions that apply to the category and market (not legal advice); and **4–6
 benchmarks read live**: the closest local competitor, the category leader, 1–2 premium or
 design-led brands, and one global brand with a well-localised site (for a general review: the
-closest competitors and the category leader). Measure the same things on each (type values, where
-delivery, price and payment information sits, review placement, menu structure, page length in
-screens) and screenshot them on the priority device. For each pattern you'd recommend copying,
-note why that brand does it and whether it transfers. Write it up as `04-research.md`: market
+closest competitors and the category leader). Cover the user behaviour the findings are likely to
+lean on, wherever official or large-sample survey data exists: for a shop, delivery (expected
+arrival date, delivery options), payment methods, how reviews are used, and the trust signals
+people check before buying; for other products, the equivalent decisions. Where one of these
+topics has no usable data, say so in one line rather than filling it with weaker sources.
+Measure the same things on each benchmark (type values, where delivery, price and payment
+information sits, review placement, menu structure, page length in screens) and screenshot them
+on the priority device. For each pattern you'd recommend copying, note why that brand does it
+and whether it transfers. Write it up as `04-research.md`: market
 evidence, standards (e.g. typography), the measured benchmark tables, implications, sources.
 
 ### 5 · Review: three lenses in parallel
@@ -181,11 +225,22 @@ look for, with each lens's own categories):
 Each lens investigates everything in scope and reports all its findings, strongest first; the
 ranking is for the summary, not a limit on what gets looked at. For a localisation review, each
 lens also applies the checklist's market notes. If the person supplies their own review
-guideline, give it to every lens as well.
+guideline, give it to every lens as well. With brand guidelines or a design system supplied
+(step 3; not the review guideline above), `ui-design-review` also checks the screens against the
+specified values only, never the gaps. There, scattered drift (several values in one role) is an
+ordinary finding, grouped and prioritised like any other. Where every element in a role has the
+same other value, the guidelines may be out of date: make it a question for the client ("which
+is current?"), not a finding.
 
 Then a short synthesis that accounts for **every lens finding** (kept as #n, merged into #n, or
 dropped with a reason), so nothing disappears unnoticed, and records each of the nine review
-categories as covered, partly covered or not covered, and why. One numbered backlog, mixed severities
+categories as covered, partly covered or not covered, and why. The lens reports stay as written,
+one file per lens (`05-lens-ui.md`, `05-lens-ia.md`, `05-lens-refine.md`); only the synthesis
+combines them, and each backlog item names its source lens or lenses. Where lenses disagree on
+whether something is a problem or on its priority band, record both views in the synthesis and
+don't settle it by majority (as `design-refine` asks): the report and the IA analysis both use
+the synthesis's call, marked as contested in `05-synthesis.md`, and the disagreement goes to the
+person at the first stop. One numbered backlog, mixed severities
 split, prioritised by this rule:
 - **High:** weakens the key task on the priority device, or directly undermines a goal the
   client stated (for example a premium brand feel), as seen by the target users
@@ -198,7 +253,10 @@ tight leading are one typography finding; five places that disagree about delive
 way the reference review turned 60-odd observations into 13 findings. Keep apart what the
 reference kept apart: mid-word line breaks were its own High finding (#2, 言葉や商品名が単語の途中で
 改行される), separate from the typeface finding, because a client sees it instantly in its product
-names and fixes it differently (phrase-aware breaking, not a font). Aim for **12–15 main
+names and fixes it differently (phrase-aware breaking, not a font). The examples come from the
+reference, a Japanese-market localisation review; the rule applies to every review (in a general
+review, say, a vague label on the main button, in the menu and in the footer is one finding,
+while a vague label and a missing guest checkout stay two). Aim for **12–15 main
 findings**; each keeps every piece of evidence from what it merged. Medium items that stand
 alone and don't merge go to **further findings**, a compact table in the findings section.
 Low items go to appendix A2. The synthesis records which lens findings went into which.
@@ -239,7 +297,9 @@ what each analysis component must lead to.
    and run `scripts/checks/check-deliverable.mjs` on it, with `--tokens 03-system/tokens.json`,
    `--localisation` for a
    localisation review and `--forbid` listing every person or organisation name you can see in
-   your context that wasn't supplied at intake. Fix until it passes.
+   your context that wasn't supplied at intake and isn't one this run cites (its benchmarks,
+   cross-check brands and sources; never another client's: the rule above still applies). Fix
+   until it passes.
 You may add a section or change the order when the product calls for it; note each change and
 the reason in the run log. Never drop a required section: keep it and say what's missing.
 - **Report:** the verdict title, about this review, summary by perspective with top priorities and
@@ -276,7 +336,8 @@ checking agent re-checks only those items. **If either file is missing, the docu
 ready for review.**
 
 Put the files in the folder, then give the person the report, the IA analysis, the open client
-questions and a proposed mock area with the reason. **Stop for their review.** Always stop here,
+questions, any lens disagreements, and a proposed mock area with the reason. **Stop for their
+review.** Always stop here,
 even if the request also asks for the mock and even if nobody is there to answer: the mock area
 is the person's decision, and building it on an unreviewed report wastes the work if the report
 changes.
@@ -296,7 +357,11 @@ finding it answers, and why this design should work better.
    say why the design is new), the exact content (live values and real copy), where it sits on
    the screen, and the design-system component it uses. D proposals are rows too, marked as design judgement. Show
    the person the table and wait: correcting a table is cheap, correcting a built mock is slow.
-   If the person isn't there to answer, build from the spec and say so. Red numbered markers are
+   Approval is an answer to this table. A general "go ahead", "make the mock" or approval of the
+   report doesn't approve the spec: show the table and ask about it. Build without an answer
+   only if the person said beforehand (at intake or at an earlier stop) that they won't be there,
+   and note that in the run log.
+   Red numbered markers are
    findings from the report; dark "D" markers are design proposals (lower priority).
    If a finished reference mock was supplied, it is the minimum bar: match or beat its quality
    and layout; never copy its content.
@@ -354,7 +419,8 @@ finding it answers, and why this design should work better.
    - the current side matches the live site
 
 ## Phase 3: packaging (when it goes to a client)
-Only after the person's review of the mock, and **stop for their review before it goes out**.
+Only after the person's review of the mock. It isn't a stop of its own: build it, run the checks
+below, then hand over the package with a short note of what's in it.
 - **Index page** (`templates/index.html`, `references/deliverables.md`): the opportunity in one sentence, a card per
   document, the main conclusions, how to read the numbers and colours, how it was made in plain
   language (human-led, who led it; don't overclaim or hide the AI's part), and what it doesn't

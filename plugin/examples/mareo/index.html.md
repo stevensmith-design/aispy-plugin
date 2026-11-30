@@ -1,6 +1,6 @@
 # index.html
 
-The markup and text of `examples/mareo/index.html`, with its embedded images removed. How it renders: the images in the `screens` folder whose names start with this document's name.
+The markup and text of `examples/mareo/index.html`, with its embedded images removed. How it renders: the published example, rendered at https://stevensmith.dev/aispy/example/index.html.
 
 ```html
 <!DOCTYPE html>
@@ -212,7 +212,7 @@ html[lang=ja] #read td:last-child::before{content:"定義している資料："}
 <h2>Four things to know first</h2>
 <p class="lead">The points with the biggest effect on mobile purchases and premium feel. All were checked on the current page.</p>
 <div class="keys">
-<div class="key"><b>Decision information arrives late on mobile.</b>On the product page, reviews start around screen 10.5 of 12. LOWYA, an online-first Japanese furniture retailer, shows its delivery date by screen 2 and its reviews by screen 4. Delivery, returns and warranty details sit behind info icons rather than next to the button.<span class="src">Localisation review 3, 8, 12 · IA analysis, section 1</span></div>
+<div class="key"><b>Decision information arrives late on mobile.</b>On the product page, reviews start around screen 11.5, near the end of a 12-screen page. LOWYA, an online-first Japanese furniture retailer, shows its delivery date by screen 2 and its reviews by screen 5. Delivery, returns and warranty details sit behind info icons rather than next to the button.<span class="src">Localisation review 3, 8, 12 · IA analysis, section 1</span></div>
 <div class="key"><b>Japanese text is set as if it were English.</b>Line breaks split words (<span lang="ja">「スクエアアームソ／ファ」</span>) and spacing follows Latin-type defaults. Japanese readers notice this instantly, and it is most likely why the site feels translated.<span class="src">Localisation review 1, 2</span></div>
 <div class="key"><b>Conventions Japanese shoppers look for are missing.</b>Prices are never labelled 税込, the seat is described as soft while the spec and reviews say firm, and card instalments are the only payment option mentioned before the cart.<span class="src">Localisation review 4, 7 · IA analysis N1</span></div>
 <div class="key"><b>The foundations are strong.</b>Photography, the 60-day returns guarantee, 128 reviews at 4.8 and free fabric samples are real assets. Most fixes are content, typography and order changes within the current template, not a redesign.<span class="src">Localisation review, "What already works"</span></div>
@@ -360,7 +360,7 @@ html[lang=ja] #read td:last-child::before{content:"定義している資料："}
 <h2>最初に押さえていただきたい4つのポイント</h2>
 <p class="lead">モバイルでの購入と上質さの印象に最も影響する点です。いずれも現在のページで確認済みです。</p>
 <div class="keys">
-<div class="key"><b>モバイルでは、購入判断に必要な情報が出てくるのが遅い。</b>商品ページでは、全12画面のうちレビューが始まるのは10.5画面目あたりです。ネット販売を主軸とする日本の家具ブランドLOWYAは、2画面目までにお届け日を、4画面目までにレビューを表示しています。配送・返品・保証の情報も、ボタンの近くではなくⓘアイコンの奥にあります。<span class="src">ローカライズ・デザインレビュー 3、8、12 · IA分析 セクション1</span></div>
+<div class="key"><b>モバイルでは、購入判断に必要な情報が出てくるのが遅い。</b>商品ページでは、レビューが始まるのは約12画面分あるページの終わり近く、11.5画面目あたりです。ネット販売を主軸とする日本の家具ブランドLOWYAは、2画面目までにお届け日を、5画面目までにレビューを表示しています。配送・返品・保証の情報も、ボタンの近くではなくⓘアイコンの奥にあります。<span class="src">ローカライズ・デザインレビュー 3、8、12 · IA分析 セクション1</span></div>
 <div class="key"><b>日本語が、英語と同じ組み方で表示されている。</b>単語の途中で改行され（「スクエアアームソ／ファ」）、字間も欧文の初期設定のままです。日本の読み手はすぐに気づく点で、サイトが「翻訳されたもの」に感じられるのも、おそらくこれが原因です。<span class="src">ローカライズ・デザインレビュー 1、2</span></div>
 <div class="key"><b>日本の購入者が探す定番の表記がない。</b>価格に「税込」の表記がなく、仕様とレビューは「かため」なのに座り心地は「やわらか」と説明され、カートの前に案内されている支払い方法はカード分割のみです。<span class="src">ローカライズ・デザインレビュー 4、7 · IA分析 N1</span></div>
 <div class="key"><b>土台はしっかりしている。</b>写真、60日間返品保証、128件・評価4.8のレビュー、無料の生地サンプルは大きな強みです。改善の多くは現在のテンプレートの中でできるコンテンツ・タイポグラフィ・順序の変更で、リデザインは必要ありません。<span class="src">ローカライズ・デザインレビュー「すでにうまくいっている点」</span></div>
@@ -510,7 +510,7 @@ html[lang=ja] #read td:last-child::before{content:"定義している資料："}
 <h2>Four things to know first</h2>
 <p class="lead">The points with the biggest effect on mobile purchases and premium feel. All were checked on the current page.</p>
 <div class="keys">
-<div class="key"><b>Decision information arrives late on mobile.</b>On the product page, reviews start around screen 10.5 of 12. LOWYA, an online-first Japanese furniture retailer, shows its delivery date by screen 2 and its reviews by screen 4. Delivery, returns and warranty details sit behind info icons rather than next to the button.<span class="src">Localisation review 3, 8, 12 · IA analysis, section 1</span></div>
+<div class="key"><b>Decision information arrives late on mobile.</b>On the product page, reviews start around screen 11.5, near the end of a 12-screen page. LOWYA, an online-first Japanese furniture retailer, shows its delivery date by screen 2 and its reviews by screen 5. Delivery, returns and warranty details sit behind info icons rather than next to the button.<span class="src">Localisation review 3, 8, 12 · IA analysis, section 1</span></div>
 <div class="key"><b>Japanese text is set as if it were English.</b>Line breaks split words (<span lang="ja">「スクエアアームソ／ファ」</span>) and spacing follows Latin-type defaults. Japanese readers notice this instantly, and it is most likely why the site feels translated.<span class="src">Localisation review 1, 2</span></div>
 <div class="key"><b>Conventions Japanese shoppers look for are missing.</b>Prices are never labelled 税込, the seat is described as soft while the spec and reviews say firm, and card instalments are the only payment option mentioned before the cart.<span class="src">Localisation review 4, 7 · IA analysis N1</span></div>
 <div class="key"><b>The foundations are strong.</b>Photography, the 60-day returns guarantee, 128 reviews at 4.8 and free fabric samples are real assets. Most fixes are content, typography and order changes within the current template, not a redesign.<span class="src">Localisation review, "What already works"</span></div>

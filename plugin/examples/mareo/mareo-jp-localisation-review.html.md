@@ -1,6 +1,6 @@
 # mareo-jp-localisation-review.html
 
-The markup and text of `examples/mareo/mareo-jp-localisation-review.html`, with its embedded images removed. How it renders: the images in the `screens` folder whose names start with this document's name.
+The markup and text of `examples/mareo/mareo-jp-localisation-review.html`, with its embedded images removed. How it renders: the published example, rendered at https://stevensmith.dev/aispy/example/mareo-jp-localisation-review.html.
 
 ```html
 <!DOCTYPE html>
@@ -167,6 +167,7 @@ footer{margin-top:var(--s8);border-top:1px solid var(--border);padding:var(--s5)
 .backbar a{color:var(--on-primary);text-decoration:none;opacity:.92}
 .backbar a:hover{opacity:1;text-decoration:underline}
 .backbar span{opacity:.7;letter-spacing:.06em;font-size:12px}
+@media(max-width:700px){.backbar span{display:none}}
 .howto{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:var(--s4) var(--s5);margin:var(--s5) 0 0;font-size:14px;max-width:none}
 .howto b{font-weight:600}
 
@@ -181,10 +182,33 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 
 
 /* Mobile captures: show at about the width the reference showed its desktop crops */
-.shots figure img{max-width:min(340px,100%);margin:0 auto;display:block}
+.shots figure img{max-width:min(340px,100%);margin:0;display:block}
 .shots.one figure img{max-width:min(360px,100%)}
 
-@media(max-width:700px){nav.toc .wrap{padding-right:132px}}
+@media(max-width:700px){nav.toc{background:var(--canvas)}nav.toc .wrap{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none;margin-right:132px;padding-right:8px}nav.toc .wrap::-webkit-scrollbar{display:none}}
+
+/* Kit form: pages in scope, benchmark table, further findings */
+.small{font-size:13px;color:var(--text-2)}
+.screens{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:0 0 var(--s5);max-width:640px}
+.screens figure img{width:100%;max-width:none;aspect-ratio:390/600;object-fit:cover;object-position:top;border-radius:var(--r-md)}
+.screens figcaption{font-size:13px;color:var(--text);margin-top:6px}
+.screens figcaption small{display:block;color:var(--text-2);font-size:12px}
+.tbl.cmp7{min-width:1000px;table-layout:fixed;font-size:13px}
+.tbl.cmp7 th,.tbl.cmp7 td{padding:10px 10px}
+.tbl.cmp7 th:first-child{width:120px}.tbl.cmp7 th:nth-child(2){width:170px}
+.tbl.cmp7 td:first-child{font-weight:600}
+.dot.low{color:var(--text-2)}
+.tbl.more td:nth-child(3){white-space:nowrap}
+#findings>h3{margin-top:var(--s7)}
+@media(max-width:700px){.screens{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.screens figcaption{font-size:12px}.screens figcaption small{font-size:11px}}
+@media(max-width:700px){.tbl{font-size:13px}.tbl th,.tbl td{padding:10px}}
+/* Phone reading of the key-value and perspective tables, as in the Brolga example */
+@media (max-width:600px){
+  .tbl.kv tr,.tbl.persp tr{display:block}
+  .tbl.kv th,.tbl.kv td,.tbl.persp td{display:block;width:auto!important}
+  .tbl.kv th{border-bottom:0;padding-bottom:0}
+  .tbl.persp tr:first-child{display:flex}.tbl.persp tr:first-child th:last-child{flex:1}
+}
 
 </style>
 </head>
@@ -209,7 +233,7 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 </div>
 </header>
 <nav class="toc"><div class="wrap">
-<a href="#overview">Overview</a><a href="#summary">Summary</a><a href="#context">Japanese market</a><a href="#findings">Findings 1–13</a><a href="#works">What works</a><a href="#crosscheck">Global cross-check</a><a href="#next">Next steps</a><a href="#appendix">Appendix</a>
+<a href="#overview">Overview</a><a href="#summary">Summary</a><a href="#context">Japanese market</a><a href="#findings">Findings 1–13</a><a href="#works">What works</a><a href="#directions">Directions</a><a href="#crosscheck">Global cross-check</a><a href="#next">Next steps</a><a href="#appendix">Appendix</a>
 </div></nav>
 <main class="wrap">
 <!-- OVERVIEW -->
@@ -217,14 +241,19 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <div class="sec-head"><div class="no">01</div><div><h2>Overview</h2>
 <p class="lead">Mareo's design, photography and service offer (60-day returns guarantee, free delivery with a date choice, free fabric samples) are strong. The Japanese site, though, is the Danish Shopify template with translated text. The Japanese layer was never designed: how Japanese text is set, the information Japanese shoppers check before buying, and how choices and prices are presented.</p></div></div>
 <div class="sec-body">
+<div class="screens">
+<figure><img data-img="32" src="" alt="Sumi product page, first screen on a phone"/><figcaption>Sumi product page<small>with the header · first screen at 390 × 844</small></figcaption></figure>
+<figure><img data-img="33" src="" alt="Menu drawer with the search box"/><figcaption>Menu<small>drawer with the search box</small></figcaption></figure>
+<figure><img data-img="34" src="" alt="Search results for 返品"/><figcaption>Search<small>results for <span lang="ja">「返品」</span></small></figcaption></figure>
+</div>
 <p>This review deliberately looks at the site <b>through a Japanese-market lens</b>. It isn't a generic heuristic audit. We kept a finding in the main section only when the issue is specific to Japanese shoppers, Japanese language or Japanese e-commerce conventions, and when a Japanese site can be shown doing it better. General usability and accessibility issues are listed separately in the appendix.</p>
-<div class="scroll"><table class="tbl">
+<div class="scroll"><table class="tbl persp">
 <tr><th style="width:200px">Perspective</th><th>What we looked at</th></tr>
 <tr><td><b>情報設計</b><br/><small>Information architecture</small></td><td>Navigation, page-to-page journey (遷移), page order, and where decision information sits relative to the purchase button</td></tr>
 <tr><td><b>機能・コンテンツ</b><br/><small>Functionality and content</small></td><td>Delivery, payment, review and spec information Japanese shoppers expect; naturalness of the Japanese copy</td></tr>
 <tr><td><b>ビジュアル</b><br/><small>Visual design</small></td><td>Japanese typography and line breaking; the visual cues that read as premium to a Japanese audience</td></tr>
 </table></div>
-<p class="small" style="font-size:13px;color:var(--text-2)">Priority: <span class="dot high">高い</span> directly affects the purchase decision or how the brand is perceived in Japan · <span class="dot mid">中</span> clear friction, lower reach. Red markers on screenshots carry the finding number. Green labels mark patterns that already work.</p>
+<p class="small" style="font-size:13px;color:var(--text-2)">Priority: <span class="dot high">高い</span> directly affects the purchase decision or how the brand is perceived in Japan · <span class="dot mid">中</span> clear friction, lower reach · <span class="dot low">低</span> a contained structure or polish item, listed under Further findings and in A2. Red markers on screenshots carry the finding number. Green labels mark patterns that already work.</p>
 </div>
 </section>
 <!-- SUMMARY -->
@@ -251,6 +280,13 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <li><span class="n">2</span><a href="#f2">Words and product names break mid-word</a><span class="dot high">高い</span></li>
 <li><span class="n">9</span><a href="#f9">Visual noise dilutes the premium feel, especially on mobile</a><span class="dot high">高い</span></li></ul></td></tr>
 </table></div>
+<h3>Top priorities</h3>
+<ol class="order">
+<li><b>Show delivery, returns and payment at the button</b><span>Finding 3, with 7. Turn the four ⓘ pills into a visible trust block with an arrival estimate, return conditions and payment methods, as LOWYA and IKEA Japan do.</span></li>
+<li><b>Set Japanese as Japanese</b><span>Findings 1, 2 and 6. One <code>:lang(ja)</code> CSS layer with a Japanese face and no negative tracking, phrase-aware line breaks, and a native review of every string.</span></li>
+<li><b>Show what each choice means</b><span>Findings 5 and 4. Sizes with width and price, named colours, and seat firmness in words that match the spec and the reviews.</span></li>
+<li><b>Calm the first screen</b><span>Finding 9. One badge, one offer as a text line, no floating bubble or pop-up, and the sticky bar only after the main button scrolls away.</span></li>
+</ol>
 <h3 id="works">What already works, and should be kept</h3>
 <p style="font-size:14px">Recommendations shouldn't put these at risk. Several are already well suited to Japan.</p>
 <div class="grid2">
@@ -263,7 +299,7 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <li>The size table includes seat height and weight, two figures Japanese buyers check for floor-level living and moving.</li></ul></div>
 <div class="panel"><h4>SOUND UI FOUNDATIONS</h4><ul>
 <li>A consistent button system: one navy primary colour, pill shape, clear primary vs secondary styles.</li>
-<li>A short path to buy: the button sits at 1.3 screens on mobile, with size preselected, and a sticky purchase bar.</li>
+<li>A short path to buy: the button sits at screen 2.3 on mobile, with size preselected, and a sticky purchase bar.</li>
 <li>Breadcrumbs on the product page.</li>
 <li>Service pills under the button on mobile (finding 3 is about extending them, not inventing them).</li>
 <li>A model comparison table exists for Sumi, Ren and Mio (finding 12 is about where it sits).</li>
@@ -284,6 +320,23 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <div><b>55.2%</b><span>use date/time-specified delivery; over 60% of women in their 40s–60s</span><em>MyVoice, n=11,420 [3]</em></div>
 <div><b>1.5–2.0</b><span>line height implied by the W3C Japanese text-layout standard (line gap ½–1em)</span><em>W3C JLReq §2.4.2 [7]</em></div>
 </div>
+<h3 id="compare">Side by side: the sofa product page</h3>
+<p class="small">What this review recorded on each Japanese furniture site, read live on 18 November 2026 (Mareo re-checked the same day). Positions count the top of the page as screen 1. “—” means the review didn't record that point for the site, not that the site lacks it. Each Mareo cell links to its finding.</p>
+<div class="scroll"><table class="tbl cmp7">
+<tr><th>Element</th><th>Mareo JP · Sumi</th><th>LOWYA</th><th>unico</th><th>Re:CENO</th><th>ACTUS</th><th>IKEA Japan</th><th>NOYES</th></tr>
+<tr><td>Delivery date near the button</td><td class="bad"><a href="#f3">No date: <span lang="ja">「ご注文確認メールにてお知らせ」</span></a></td><td class="ok">For the shopper's postcode, <span lang="ja">「お届け予定日：11月25日(水)」</span> above the cart button</td><td class="ok"><span lang="ja">「お届け日の目安」</span> directly under the button</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Returns at the button</td><td class="bad"><a href="#f3">An ⓘ pill; conditions on an external help centre</a></td><td class="ok">Guarantee and delivery conditions as tags above the cart button</td><td>—</td><td>—</td><td>—</td><td class="ok"><span lang="ja">「365日以内であれば、全額返金いたします」</span> under the cart button</td><td>—</td></tr>
+<tr><td>Payment and points near the price</td><td class="bad"><a href="#f7">Card instalments only</a></td><td class="ok">Points earned under the price (800 pt)</td><td>—</td><td class="ok">R Pay and Amazon Pay logos under the cart button</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Seat firmness</td><td class="bad"><a href="#f4">A <span lang="ja">「硬さ 4 / 5」</span> bar above copy that says <span lang="ja">「ふんわりやわらか」</span></a></td><td>—</td><td class="ok">Seat and back bars on a やわらかめ / 普通 / 硬め scale</td><td>—</td><td>—</td><td class="ok"><span lang="ja">「硬さ」</span> in words on sofa cards</td><td class="ok"><span lang="ja">「やや硬め」</span>, with a dot meter for seat and back</td></tr>
+<tr><td>Options show what they change</td><td class="bad"><a href="#f5">Size names only; colours unnamed</a></td><td class="ok">Price and stock on every colour tile</td><td>—</td><td>—</td><td class="ok">Spec cards with size and price</td><td>—</td><td>—</td></tr>
+<tr><td>Packed size and carry-in</td><td class="bad"><a href="#f11">Assembled dimensions only</a></td><td class="ok"><span lang="ja">「複数梱包商品」</span> tag; packed size with a 搬入経路 note</td><td>—</td><td class="ok">Packed size, <span lang="ja">「搬入経路を確認する」</span> under the button, delivery into the room</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Reviews</td><td class="bad"><a href="#f8">From screen 11.5; the rating near the top is small and unlinked</a></td><td class="ok">Rating above the gallery; histogram at about screen 4.7</td><td>—</td><td class="ok">250 reviews at ★4.9, histogram at about screen 4.2; age and household on each review</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Decision content</td><td class="bad"><a href="#f12">Button at screen 2.3, then 8.3 screens of brand story</a></td><td class="ok">Price, options, delivery date and store check, then the cart button by screen 3.5</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Help choosing a model</td><td class="bad"><a href="#f10">Comparison at about screen 11; not in the menu</a></td><td class="ok"><span lang="ja">「こちらもよく比較されています」</span> on product pages</td><td>—</td><td>—</td><td class="ok">Sofa buying guide linked from the homepage</td><td class="ok"><span lang="ja">「硬さ」</span> in words on category cards</td><td>—</td></tr>
+<tr><td>Line breaks</td><td class="bad"><a href="#f2"><code>line-break: anywhere</code> on the product name</a></td><td><code>word-break: break-all</code> on product text</td><td class="ok">Feature headings broken at phrase boundaries by hand</td><td><code>word-break: break-all</code> on product text</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Help in search and the menu</td><td class="bad"><a href="#f13"><span lang="ja">「返品」</span> returns 3 products</a></td><td class="ok">Help pages under ご利用ガイド in its own menu</td><td>—</td><td>—</td><td>—</td><td class="ok"><span lang="ja">「返品」</span> returns 114 content results, customer service first</td><td>—</td></tr>
+<tr><td>Promotions and the sticky bar</td><td class="bad"><a href="#f9">Four badges, three pills, a coupon bubble, a pop-up after 4 s; the sticky bar shows with the main button</a></td><td class="ok">Tags in one neutral style; the sticky cart bar only after the main button</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</table></div>
 <h3>Japanese typography: Mareo against Japanese benchmarks</h3>
 <div class="scroll"><table class="tbl">
 <tr><th>Site</th><th>Font stack (first entries)</th><th>Body text</th><th>Letter-spacing</th></tr>
@@ -300,7 +353,9 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <!-- FINDINGS -->
 <section id="findings">
 <div class="sec-head"><div class="no">04</div><div><h2>Findings</h2>
-<p class="lead">Ordered by where shoppers meet them: how the text reads, what they need at the purchase button, how they choose, and how the site feels as a whole.</p></div></div>
+<p class="lead">Grouped by where shoppers meet them: reading the page, at the purchase button, choosing between sofas, and looking for answers. Findings keep their numbers, so 6, 9 and 11 sit with the group they belong to.</p></div></div>
+<p class="howto"><b>How to read a finding:</b> where it occurs, the issue and why it matters to Japanese shoppers, the marked evidence, a Japanese site that does it well, then the proposal and, where HQ may push back, an answer. Screenshots are from the store's pages at 390 px.</p>
+<h3>Reading the page</h3>
 <!-- 1 -->
 <article class="finding" id="f1">
 <div class="f-head"><div class="f-no">1</div><div>
@@ -309,7 +364,8 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <div class="f-body">
 <p class="where">Site-wide · mobile</p>
 <p>The only declared fonts are Jost, Helvetica Neue and Arial, all Latin typefaces. Every kana and kanji falls back to whatever the device has: Hiragino on Apple devices, Yu Gothic or Meiryo on Windows (Yu Gothic Regular renders thin and faint there [8]), Noto on Android. On top of that, Japanese is tracked at −0.03em (−0.42px on body copy) and the product name at −0.05em (−1.65px), a Latin display technique that squeezes full-width characters together. Body copy runs at line-height 1.3, the product name at 1.12. Japanese readers perceive this as cramped and “translated” without knowing why. Every Japanese benchmark we measured declares a Japanese face, and none of them uses negative tracking on Japanese (section 03).</p>
-<div class="shots one"><figure><img data-img="0" src="" alt=""/><figcaption><span class="mk">1</span> Negative tracking and line-height 1.3 on the brand story. Sumi product page, mobile.</figcaption></figure></div>
+<div class="shots"><figure><img data-img="0" src="" alt="Brand story text set with negative tracking"/><figcaption><span class="mk">1</span> Negative tracking and line-height 1.3 on the brand story. Sumi product page, mobile.</figcaption></figure>
+<figure><img data-img="23" src="" alt="Third story section: heading and copy set tight"/><figcaption><span class="mk">1</span> The third story section: the heading at line-height 1.15 and −0.05em, the copy at 1.3 and −0.03em.</figcaption></figure></div>
 <div class="ref"><h4>DONE RIGHT IN JAPAN</h4>
 <ul><li><b>IKEA Japan</b> keeps its global design system and adds Noto Sans JP after its brand font, with normal tracking. It's the clearest precedent that localising type doesn't break a global brand.</li>
 <li><b>unico</b> sets body copy in Noto Sans JP at 14px with line-height up to 1.8 and +0.6px tracking.</li></ul></div>
@@ -328,14 +384,50 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <div class="f-body">
 <p class="where">Product name and headings · mobile</p>
 <p>Japanese has no spaces, so browsers break lines anywhere unless told otherwise, and the product name is explicitly set to <code>line-break: anywhere</code>. On a 390px phone the name reads <span lang="ja">「マレオ スクエアアームソ／ファ」</span>, leaving <span lang="ja">「ファ」</span> alone at the start of a line, and the first story heading splits a word as <span lang="ja">「もっと自／由に。」</span>. For a premium brand these are the most visible signs of a translated site.</p>
-<div class="shots"><figure><img data-img="1" src="" alt=""/><figcaption><span class="mk">2</span> <span lang="ja">「スクエアアームソ／ファ」</span>, mobile.</figcaption></figure>
-<figure><img data-img="2" src="" alt=""/><figcaption><span class="mk">2</span> <span lang="ja">「もっと自／由に。」</span> in the first story heading, mobile.</figcaption></figure></div>
+<div class="shots"><figure><img data-img="1" src="" alt="Product name breaking as スクエアアームソ／ファ"/><figcaption><span class="mk">2</span> <span lang="ja">「スクエアアームソ／ファ」</span>, mobile.</figcaption></figure>
+<figure><img data-img="2" src="" alt="Story heading breaking as もっと自／由に。"/><figcaption><span class="mk">2</span> <span lang="ja">「もっと自／由に。」</span> in the first story heading, mobile.</figcaption></figure></div>
 <div class="ref"><h4>DONE RIGHT IN JAPAN</h4><p><b>unico</b> breaks its feature headings at phrase boundaries by hand (<span lang="ja">「自由に組み合わせて楽しめる／軽やかな印象のモジュールソファ」</span>). It isn't universal: LOWYA and Re:CENO set <code>word-break: break-all</code> on product text. Japanese typesetting has standard line-breaking rules (JLReq 禁則処理 [7]).</p></div>
 <div class="prop"><h4>PROPOSAL</h4><ul>
 <li><code>word-break: auto-phrase</code> on headings, product names, pills and chips (Chrome/Edge), with BudouX or <code>&lt;wbr&gt;</code> as fallback for Safari; remove <code>line-break: anywhere</code> from the name.</li>
 <li><code>white-space: nowrap</code> on short option labels such as size names.</li></ul></div>
 </div>
 </article>
+<!-- 6 -->
+<article class="finding" id="f6">
+<div class="f-head"><div class="f-no">6</div><div>
+<h3>Machine-translated and English strings</h3>
+<div class="f-tags"><span class="tag">機能・コンテンツ <small>Content</small></span><span class="tag prio high">優先度 高い</span></div></div></div>
+<div class="f-body">
+<p class="where">Site-wide · announcement bar, product copy, accordions, review widget</p>
+<p>Small strings show the site was translated rather than written in Japanese. The line above the name, <span lang="ja">「【Best Seller】あなたのリビングに究極の快適さをもたらし、最高のリラックス体験をさせます。」</span>, is a literal translation, and <span lang="ja">「させます」</span> reads as if the sofa is ordering the shopper to relax. English stays in the announcement bar (“Newsletter登録で10%OFF ｜ Free Shipping”), a feature label (“Height Adjustable”), the price pill (“Free Shipping”), an accordion (“Specifications”), the FAQ heading (“FAQs”), and the whole review widget: “128 reviews”, “Comfy / Looks / Price / Feels firm”, “Newest / Top rated / Photos”, “Customer” and the reviewer attributes (“Age: 30s · Household: 2 people”). The first review shown is in English. Japanese buyers read these as a sign of care, or of its absence, which affects trust in a 100,000円+ purchase.</p>
+<div class="shots"><figure><img data-img="11" src="" alt="Translated tagline and the English label Height Adjustable"/><figcaption><span class="mk">6</span> The translated tagline and “Height Adjustable”.</figcaption></figure>
+<div style="display:grid;gap:16px"><figure><img data-img="12" src="" alt="Announcement bar mixing English and Japanese"/><figcaption><span class="mk">6</span> The announcement bar mixes English and Japanese.</figcaption></figure>
+<figure><img data-img="13" src="" alt="Review widget with English labels and tabs"/><figcaption><span class="mk">6</span> English labels, tabs and attributes in the review widget.</figcaption></figure></div></div>
+<div class="prop"><h4>PROPOSAL</h4><ul>
+<li>A one-off native review of every UI string and the review widget's locale, with one glossary: 送料無料, 返品保証, よくある質問, 円, one wording for each offer.</li>
+<li>Japanese labels for every accordion, tab and attribute (仕様, 新着順, 年代, 家族構成).</li></ul></div>
+</div>
+</article>
+<!-- 9 -->
+<article class="finding" id="f9">
+<div class="f-head"><div class="f-no">9</div><div>
+<h3>Visual noise dilutes the premium feel, especially on mobile</h3>
+<div class="f-tags"><span class="tag">ビジュアル <small>Visual</small></span><span class="tag">情報設計 <small>IA</small></span><span class="tag prio high">優先度 高い</span></div></div></div>
+<div class="f-body">
+<p class="where">Sumi product page · mobile</p>
+<p>The first screen carries four badges in four colours on the main photo (black NEW, red SALE, yellow 人気No.1, green ECO), and three pills around the price (an outlined “Free Shipping”, a red 期間限定, a blue newsletter pill). A floating <span lang="ja">「10% OFF」</span> bubble covers the price and the rating, and a chat button covers the end of the payment line. The sticky bar repeats the main button, so on the second screen the same <span lang="ja">「カートに入れる」</span> appears twice. Four seconds after load, a sign-up pop-up covers the page. Two newsletter offers compete: 10% OFF in the announcement bar, the bubble and the pop-up, and 3,000円 OFF in the buy box. Japanese premium brands read as premium through restraint: one message, one route to buy, generous space.</p>
+<div class="shots"><figure><img data-img="18" src="" alt="First screen with badges, price pills, a coupon bubble and the sticky bar"/><figcaption><span class="mk">9</span> First screen: four badges, three price pills, the coupon bubble and chat button, and the sticky bar.</figcaption></figure>
+<figure><img data-img="19" src="" alt="Sign-up pop-up over the product page"/><figcaption><span class="mk">9</span> The sign-up pop-up, four seconds after load.</figcaption></figure></div>
+<div class="ref"><h4>DONE RIGHT IN JAPAN</h4><p><b>LOWYA</b> shows its guarantee and delivery conditions as tags in one neutral style under the price (see finding 3), and its sticky cart bar appears only after the shopper has scrolled past the main button.</p></div>
+<div class="prop"><h4>PROPOSAL</h4><ul>
+<li>One badge on the photo at most; promotions as a text line, not a floating bubble or pop-up.</li>
+<li>One offer at a time, in one place.</li>
+<li>One accent colour for promotions, one neutral tag style, one primary button per screen.</li>
+<li>The sticky bar only after the main button has scrolled away.</li></ul>
+<p class="ask"><b>If HQ asks “the bubble lifts sign-ups”:</b> it may, but it covers the price on the screen where the decision is made. A text line under the button keeps the offer and gives the page back.</p></div>
+</div>
+</article>
+<h3>At the purchase button</h3>
 <!-- 3 -->
 <article class="finding" id="f3">
 <div class="f-head"><div class="f-no">3</div><div>
@@ -344,11 +436,11 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <div class="f-body">
 <p class="where">Sumi product page · mobile</p>
 <p>Mareo offers exactly what Japanese shoppers look for: a returns guarantee, free delivery with a date choice, free fabric samples and an extended warranty. Under the button they appear as four pills, each needing a tap on an info icon, and the row runs off the edge of the screen, so the fourth pill is cut in half. <b>No arrival estimate appears anywhere</b>: the <span lang="ja">「お届け・返品」</span> accordion says <span lang="ja">「お届け日はご注文確認メールにてお知らせします」</span>, after the order. The return conditions are sent to an external help centre, the return shipping cost isn't stated, and the extended warranty says only <span lang="ja">「（有料）」</span>. 91.3% of Japanese shoppers check the arrival date before buying [2].</p>
-<div class="shots"><figure><img data-img="3" src="" alt=""/><figcaption><span class="mk">3</span> Four ⓘ pills under the button; the fourth is cut off at the screen edge.</figcaption></figure>
-<figure><img data-img="4" src="" alt=""/><figcaption><span class="mk">3</span> The delivery date comes by email after ordering; returns point to the help centre.</figcaption></figure></div>
+<div class="shots"><figure><img data-img="3" src="" alt="Four info pills under the cart button"/><figcaption><span class="mk">3</span> Four ⓘ pills under the button; the fourth is cut off at the screen edge.</figcaption></figure>
+<figure><img data-img="4" src="" alt="Delivery and returns text pointing to email and the help centre"/><figcaption><span class="mk">3</span> The delivery date comes by email after ordering; returns point to the help centre.</figcaption></figure></div>
 <div class="ref"><h4>DONE RIGHT IN JAPAN</h4>
-<div class="shots"><figure><img data-img="5" src="" alt=""/><figcaption><b>LOWYA</b>: <span lang="ja">「お届け予定日：11月25日(水)」</span> for the shopper's postcode, guarantee and delivery conditions as tags, and a store check, all above the cart button.</figcaption></figure>
-<figure><img data-img="6" src="" alt=""/><figcaption><b>IKEA Japan</b>: <span lang="ja">「365日以内であれば、全額返金いたします」</span> directly under the cart button.</figcaption></figure></div></div>
+<div class="shots"><figure><img data-img="5" src="" alt="LOWYA product page with a delivery date above the cart button"/><figcaption><b>LOWYA</b>: <span lang="ja">「お届け予定日：11月25日(水)」</span> for the shopper's postcode, guarantee and delivery conditions as tags, and a store check, all above the cart button.</figcaption></figure>
+<figure><img data-img="6" src="" alt="IKEA Japan full-refund line under the cart button"/><figcaption><b>IKEA Japan</b>: <span lang="ja">「365日以内であれば、全額返金いたします」</span> directly under the cart button.</figcaption></figure></div></div>
 <div class="prop"><h4>PROPOSAL</h4><ul>
 <li>Quick fix: turn the four pills into a visible block of rows that fits the screen.</li>
 <li>Extend it to five lines: <span class="ja">お届け目安・日時指定 / 60日間返品保証・返送料 / フレーム5年保証 / 生地サンプル無料 / お支払い方法</span>.</li>
@@ -364,10 +456,10 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <div class="f-body">
 <p class="where">Sumi product page · model comparison</p>
 <p>Japanese sofa retailers commonly describe seat firmness in words, often on a やわらかめ / ふつう / かため scale. Mareo shows a <span lang="ja">「硬さ 4 / 5」</span> bar above <span lang="ja">「体を包み込む、ふんわりやわらかな座り心地」</span>, while the <span lang="ja">「Specifications」</span> accordion gives 230N for the seat foam and reviewers write <span lang="ja">「思ったより硬め」</span>. The copy promises a soft seat that the spec and the reviews don't support. The model comparison repeats the problem in numbers only (Sumi 4/5, Ren 2/5, Mio 3/5), so a shopper can't tell from the words which sofa is soft and which is firm.</p>
-<div class="shots"><figure><img data-img="7" src="" alt=""/><figcaption><span class="mk">4</span> <span lang="ja">「ふんわりやわらか」</span> above a 4/5 bar, and 230N in Specifications on the same screen.</figcaption></figure>
-<figure><img data-img="8" src="" alt=""/><figcaption><span class="mk">4</span> The comparison gives firmness as numbers out of 5, with no words.</figcaption></figure></div>
+<div class="shots"><figure><img data-img="7" src="" alt="Soft-seat copy above a 4 out of 5 firmness bar"/><figcaption><span class="mk">4</span> <span lang="ja">「ふんわりやわらか」</span> above a 4/5 bar, and 230N in Specifications on the same screen.</figcaption></figure>
+<figure><img data-img="8" src="" alt="Comparison table giving firmness as numbers out of 5"/><figcaption><span class="mk">4</span> The comparison gives firmness as numbers out of 5, with no words.</figcaption></figure></div>
 <div class="ref"><h4>DONE RIGHT IN JAPAN</h4>
-<div class="shots one"><figure><img data-img="9" src="" alt=""/><figcaption><b>unico</b>: <span lang="ja">「座り心地」</span> with separate 座面 and 背面 bars on a やわらかめ / 普通 / 硬め scale.</figcaption></figure></div>
+<div class="shots one"><figure><img data-img="9" src="" alt="unico seat and back firmness bars"/><figcaption><b>unico</b>: <span lang="ja">「座り心地」</span> with separate 座面 and 背面 bars on a やわらかめ / 普通 / 硬め scale.</figcaption></figure></div>
 <ul style="margin-top:12px"><li><b>IKEA Japan</b> shows a <span lang="ja">「硬さ」</span> quick fact in words on its sofa cards (values such as 1番やわらかめ and ふつう).</li>
 <li><b>NOYES</b> labels its seats in words (<span lang="ja">「やや硬め」</span>) with a dot meter for seat and back.</li></ul></div>
 <div class="prop"><h4>PROPOSAL</h4><ul>
@@ -385,28 +477,13 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <div class="f-body">
 <p class="where">Sumi product page · option area</p>
 <p>Size pills show only the name: 2人掛け, 3人掛け, カウチ. Seat counts aren't standardised between makers, so shoppers need the width in cm to check the wall and the room. The price changes by size (98,000円 to 152,000円), but only after a tap, and the widths sit inside the <span lang="ja">「サイズ」</span> accordion further down. The three colour swatches have no names at all, so the selected colour is never stated in words. Japanese furniture sites show the consequence of each option before it is chosen.</p>
-<div class="shots one"><figure><img data-img="10" src="" alt=""/><figcaption><span class="mk">5</span> Unnamed swatches and size pills with no width or price.</figcaption></figure></div>
+<div class="shots"><figure><img data-img="10" src="" alt="Unnamed colour swatches and size pills"/><figcaption><span class="mk">5</span> Unnamed swatches and size pills with no width or price.</figcaption></figure>
+<figure><img data-img="24" src="" alt="Price for the selected size only"/><figcaption><span class="mk">5</span> The price is for the selected size only; the 2-seat and couch prices appear only after a tap.</figcaption></figure></div>
 <div class="ref"><h4>DONE RIGHT IN JAPAN</h4>
 <p><b>ACTUS</b> opens <span lang="ja">「おすすめの仕様から選ぶ」</span> as cards, each showing size and price (<span lang="ja">「サイズ： 幅160cm・シートハイ38cm」</span> <span lang="ja">「¥184,800税込」</span>). <b>LOWYA</b> shows the price and stock on every colour tile.</p></div>
 <div class="prop"><h4>PROPOSAL</h4><ul>
 <li>Size options with three lines: <span class="ja">「3人掛け／幅200cm／124,000円」</span>.</li>
 <li>Colour names under the swatches, and the selected option named in the label (<span class="ja">カラー：グレー</span>).</li></ul></div>
-</div>
-</article>
-<!-- 6 -->
-<article class="finding" id="f6">
-<div class="f-head"><div class="f-no">6</div><div>
-<h3>Machine-translated and English strings</h3>
-<div class="f-tags"><span class="tag">機能・コンテンツ <small>Content</small></span><span class="tag prio high">優先度 高い</span></div></div></div>
-<div class="f-body">
-<p class="where">Site-wide · announcement bar, product copy, accordions, review widget</p>
-<p>Small strings show the site was translated rather than written in Japanese. The line above the name, <span lang="ja">「【Best Seller】あなたのリビングに究極の快適さをもたらし、最高のリラックス体験をさせます。」</span>, is a literal translation, and <span lang="ja">「させます」</span> reads as if the sofa is ordering the shopper to relax. English stays in the announcement bar (“Newsletter登録で10%OFF ｜ Free Shipping”), a feature label (“Height Adjustable”), the price pill (“Free Shipping”), an accordion (“Specifications”), the FAQ heading (“FAQs”), and the whole review widget: “128 reviews”, “Comfy / Looks / Price / Feels firm”, “Newest / Top rated / Photos”, “Customer” and the reviewer attributes (“Age: 30s · Household: 2 people”). The first review shown is in English. Japanese buyers read these as a sign of care, or of its absence, which affects trust in a 100,000円+ purchase.</p>
-<div class="shots"><figure><img data-img="11" src="" alt=""/><figcaption><span class="mk">6</span> The translated tagline and “Height Adjustable”.</figcaption></figure>
-<div style="display:grid;gap:16px"><figure><img data-img="12" src="" alt=""/><figcaption><span class="mk">6</span> The announcement bar mixes English and Japanese.</figcaption></figure>
-<figure><img data-img="13" src="" alt=""/><figcaption><span class="mk">6</span> English labels, tabs and attributes in the review widget.</figcaption></figure></div></div>
-<div class="prop"><h4>PROPOSAL</h4><ul>
-<li>A one-off native review of every UI string and the review widget's locale, with one glossary: 送料無料, 返品保証, よくある質問, 円, one wording for each offer.</li>
-<li>Japanese labels for every accordion, tab and attribute (仕様, 新着順, 年代, 家族構成).</li></ul></div>
 </div>
 </article>
 <!-- 7 -->
@@ -417,63 +494,14 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <div class="f-body">
 <p class="where">Sumi product page · buy box</p>
 <p>The buy box mentions one payment option, card instalments (<span lang="ja">「クレジットカード分割払いなら 月々20,667円（6回）」</span>), above the price. In Japan, 30.4% of online shoppers use PayPay and about half choose a method to earn points [4], so shoppers want to know before checkout whether their method is accepted. Japanese furniture sites state payment options and point earning near the price.</p>
-<div class="shots one"><figure><img data-img="14" src="" alt=""/><figcaption><span class="mk">7</span> Card instalments are the only method shown before the cart.</figcaption></figure></div>
+<div class="shots"><figure><img data-img="14" src="" alt="Card instalments as the only payment method shown"/><figcaption><span class="mk">7</span> Card instalments are the only method shown before the cart.</figcaption></figure>
+<figure><img data-img="25" src="" alt="Footer links with no payment methods"/><figcaption><span class="mk">7</span> The footer lists no payment methods either.</figcaption></figure></div>
 <div class="ref"><h4>DONE RIGHT IN JAPAN</h4>
-<div class="shots one"><figure><img data-img="15" src="" alt=""/><figcaption><b>LOWYA</b>: <span lang="ja">「（税込）送料無料」</span> on the price, then the points earned (<span lang="ja">「800 pt」</span>, doubled in its app) directly under it.</figcaption></figure></div>
+<div class="shots one"><figure><img data-img="15" src="" alt="LOWYA price with tax, free shipping and points"/><figcaption><b>LOWYA</b>: <span lang="ja">「（税込）送料無料」</span> on the price, then the points earned (<span lang="ja">「800 pt」</span>, doubled in its app) directly under it.</figcaption></figure></div>
 <p style="margin-top:12px"><b>Re:CENO</b> shows the R Pay and Amazon Pay logos with <span lang="ja">「使えます」</span> directly under its cart button.</p></div>
 <div class="prop"><h4>PROPOSAL</h4><ul>
 <li>A row of payment methods in the trust block (finding 3), matching what checkout actually accepts.</li>
 <li>If PayPay or konbini payment isn't available yet, that is a business decision worth raising with HQ.</li></ul></div>
-</div>
-</article>
-<!-- 8 -->
-<article class="finding" id="f8">
-<div class="f-head"><div class="f-no">8</div><div>
-<h3>Review strengths are buried and partly untranslated</h3>
-<div class="f-tags"><span class="tag">機能・コンテンツ <small>Content</small></span><span class="tag">情報設計 <small>IA</small></span><span class="tag prio mid">優先度 中</span></div></div></div>
-<div class="f-body">
-<p class="where">Sumi product page · mobile</p>
-<p>Mareo has a real asset here: 128 reviews at 4.8, a star histogram, and reviewer attributes that suit Japan well (age, household, room). But on mobile the reviews start around screen 10.5 of 12, after the brand story and the comparison. Near the top, the only sign of them is a small grey <span lang="ja">「4.8（128）」</span> under the price, with no link, and on the first screen the coupon bubble sits on top of it. The attributes are in English and can't be used to find people like you. 86% of Japanese shoppers use reviews when deciding [5].</p>
-<div class="shots"><figure><img data-img="16" src="" alt=""/><figcaption><span class="mk g">✓</span> A strong review summary, but about 10 screens down on mobile.</figcaption></figure>
-<figure><img data-img="17" src="" alt=""/><figcaption><span class="mk">8</span> The only rating near the top: small, grey, no link.</figcaption></figure></div>
-<div class="ref"><h4>DONE RIGHT IN JAPAN</h4><p><b>LOWYA</b> places <span lang="ja">「★4.3 101件のレビュー」</span> above the gallery and its histogram at about screen 3.7. <b>Re:CENO</b> shows 250 reviews at ★4.9 with a histogram at about screen 3.2, and each review names the reviewer's age and household (<span lang="ja">「30代　ご夫婦・子ども」</span>).</p></div>
-<div class="prop"><h4>PROPOSAL</h4><ul>
-<li>A rating link at the top, and a compact rating summary right after the trust block, linking to the full reviews.</li>
-<li>Filters for 家族構成, 部屋 and 座り心地 using the attributes already collected, labelled in Japanese.</li></ul></div>
-</div>
-</article>
-<!-- 9 -->
-<article class="finding" id="f9">
-<div class="f-head"><div class="f-no">9</div><div>
-<h3>Visual noise dilutes the premium feel, especially on mobile</h3>
-<div class="f-tags"><span class="tag">ビジュアル <small>Visual</small></span><span class="tag">情報設計 <small>IA</small></span><span class="tag prio high">優先度 高い</span></div></div></div>
-<div class="f-body">
-<p class="where">Sumi product page · mobile</p>
-<p>The first screen carries four badges in four colours on the main photo (black NEW, red SALE, yellow 人気No.1, green ECO), and three pills around the price (an outlined “Free Shipping”, a red 期間限定, a blue newsletter pill). A floating <span lang="ja">「10% OFF」</span> bubble covers the price and the rating, and a chat button covers the end of the payment line. The sticky bar repeats the main button, so on the second screen the same <span lang="ja">「カートに入れる」</span> appears twice. Four seconds after load, a sign-up pop-up covers the page. Two newsletter offers compete: 10% OFF in the announcement bar, the bubble and the pop-up, and 3,000円 OFF in the buy box. Japanese premium brands read as premium through restraint: one message, one route to buy, generous space.</p>
-<div class="shots"><figure><img data-img="18" src="" alt=""/><figcaption><span class="mk">9</span> First screen: four badges, three price pills, the coupon bubble and chat button, and the sticky bar.</figcaption></figure>
-<figure><img data-img="19" src="" alt=""/><figcaption><span class="mk">9</span> The sign-up pop-up, four seconds after load.</figcaption></figure></div>
-<div class="ref"><h4>DONE RIGHT IN JAPAN</h4><p><b>LOWYA</b> shows its guarantee and delivery conditions as tags in one neutral style under the price (see finding 3), and its sticky cart bar appears only after the shopper has scrolled past the main button.</p></div>
-<div class="prop"><h4>PROPOSAL</h4><ul>
-<li>One badge on the photo at most; promotions as a text line, not a floating bubble or pop-up.</li>
-<li>One offer at a time, in one place.</li>
-<li>One accent colour for promotions, one neutral tag style, one primary button per screen.</li>
-<li>The sticky bar only after the main button has scrolled away.</li></ul>
-<p class="ask"><b>If HQ asks “the bubble lifts sign-ups”:</b> it may, but it covers the price on the screen where the decision is made. A text line under the button keeps the offer and gives the page back.</p></div>
-</div>
-</article>
-<!-- 10 -->
-<article class="finding" id="f10">
-<div class="f-head"><div class="f-no">10</div><div>
-<h3>“Which sofa is right for me?” has no place in the navigation</h3>
-<div class="f-tags"><span class="tag">情報設計 <small>IA</small></span><span class="tag prio mid">優先度 中</span></div></div></div>
-<div class="f-body">
-<p class="where">Mobile menu · product page</p>
-<p>The model comparison is the main help for choosing between three sofas, Sumi, Ren and Mio, but it isn't in the menu. The drawer lists the three by name only, with NEW and SALE tags, so nothing says how they differ. The comparison is reachable only at about screen 10 of the product page. Japanese shoppers who compare carefully expect a 比較 or 選び方 entry point up front.</p>
-<div class="shots one"><figure><img data-img="20" src="" alt=""/><figcaption><span class="mk">10</span> The ソファ menu: names and tags only; no 比較 or 選び方 entry.</figcaption></figure></div>
-<div class="ref"><h4>DONE RIGHT IN JAPAN</h4><p><b>ACTUS</b> publishes a sofa buying guide (<span lang="ja">「理想の暮らしをかなえるソファの選び方」</span>) linked from its homepage. <b>LOWYA</b> shows <span lang="ja">「こちらもよく比較されています」</span> on product pages, and <b>IKEA Japan</b> shows each sofa's <span lang="ja">「硬さ」</span> in words on its category cards.</p></div>
-<div class="prop"><h4>PROPOSAL</h4><ul>
-<li><span lang="ja">「ソファを比べる・選び方」</span> at the top of the ソファ menu.</li>
-<li>One fixed line per model in the menu and on every card: 座り心地 · 座面 · こんな方に.</li></ul></div>
 </div>
 </article>
 <!-- 11 -->
@@ -484,11 +512,45 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <div class="f-body">
 <p class="where">Sumi product page</p>
 <p>In Japanese apartments, checking the carry-in route (搬入経路: entrance, corridor, lift) is a routine step before buying large furniture. Mareo's size table gives the assembled dimensions only. There is no packed size, no number of boxes and no doorway width, and the product FAQ <span lang="ja">「玄関から搬入できますか？」</span> answers only <span lang="ja">「サイズ表をご確認ください。」</span>, pointing back to the table that doesn't have the answer. Nothing says whether delivery includes carrying the sofa into the room.</p>
-<div class="shots one"><figure><img data-img="21" src="" alt=""/><figcaption><span class="mk">11</span> The size table: assembled dimensions only, no box size.</figcaption></figure></div>
+<div class="shots"><figure><img data-img="21" src="" alt="Size table with assembled dimensions only"/><figcaption><span class="mk">11</span> The size table: assembled dimensions only, no box size.</figcaption></figure>
+<figure><img data-img="27" src="" alt="Carry-in FAQ answer"/><figcaption><span class="mk">11</span> The carry-in FAQ answers only <span lang="ja">「サイズ表をご確認ください。」</span></figcaption></figure></div>
 <div class="ref"><h4>DONE RIGHT IN JAPAN</h4><p><b>Re:CENO</b> puts <span lang="ja">「搬入経路を確認する」</span> directly under the cart button, lists <span lang="ja">「梱包サイズ 幅 185cm × 奥行き 105cm × 高さ 48cm」</span>, and states that delivery includes <span lang="ja">「お部屋への運び入れ／梱包材持ち帰り」</span>. <b>LOWYA</b> tags multi-box deliveries (<span lang="ja">「複数梱包商品」</span>) under the price and gives the packed size with a 搬入経路 note.</p></div>
 <div class="prop"><h4>PROPOSAL</h4><ul>
 <li><span lang="ja">「梱包サイズ・箱数・搬入に必要な幅」</span> next to the size selector, with a link to a 搬入経路 check guide.</li>
 <li>State what delivery includes (玄関先 or room), and a real answer to the carry-in FAQ.</li></ul></div>
+</div>
+</article>
+<h3>Choosing between sofas</h3>
+<!-- 8 -->
+<article class="finding" id="f8">
+<div class="f-head"><div class="f-no">8</div><div>
+<h3>Review strengths are buried and partly untranslated</h3>
+<div class="f-tags"><span class="tag">機能・コンテンツ <small>Content</small></span><span class="tag">情報設計 <small>IA</small></span><span class="tag prio mid">優先度 中</span></div></div></div>
+<div class="f-body">
+<p class="where">Sumi product page · mobile</p>
+<p>Mareo has a real asset here: 128 reviews at 4.8, a star histogram, and reviewer attributes that suit Japan well (age, household, room). But on mobile the reviews start around screen 11.5, near the end of a 12-screen page, after the brand story and the comparison. Near the top, the only sign of them is a small grey <span lang="ja">「4.8（128）」</span> under the price, with no link, and on the first screen the coupon bubble sits on top of it. The attributes are in English and can't be used to find people like you. 86% of Japanese shoppers use reviews when deciding [5].</p>
+<div class="shots"><figure><img data-img="16" src="" alt="Review summary with a rating histogram"/><figcaption><span class="mk g">✓</span> A strong review summary, but about 10 screens down on mobile.</figcaption></figure>
+<figure><img data-img="17" src="" alt="Small grey rating near the top of the page"/><figcaption><span class="mk">8</span> The only rating near the top: small, grey, no link.</figcaption></figure></div>
+<div class="ref"><h4>DONE RIGHT IN JAPAN</h4><p><b>LOWYA</b> places <span lang="ja">「★4.3 101件のレビュー」</span> above the gallery and its histogram at about screen 4.7. <b>Re:CENO</b> shows 250 reviews at ★4.9 with a histogram at about screen 4.2, and each review names the reviewer's age and household (<span lang="ja">「30代　ご夫婦・子ども」</span>).</p></div>
+<div class="prop"><h4>PROPOSAL</h4><ul>
+<li>A rating link at the top, and a compact rating summary right after the trust block, linking to the full reviews.</li>
+<li>Filters for 家族構成, 部屋 and 座り心地 using the attributes already collected, labelled in Japanese.</li></ul></div>
+</div>
+</article>
+<!-- 10 -->
+<article class="finding" id="f10">
+<div class="f-head"><div class="f-no">10</div><div>
+<h3>“Which sofa is right for me?” has no place in the navigation</h3>
+<div class="f-tags"><span class="tag">情報設計 <small>IA</small></span><span class="tag prio mid">優先度 中</span></div></div></div>
+<div class="f-body">
+<p class="where">Mobile menu · product page</p>
+<p>The model comparison is the main help for choosing between three sofas, Sumi, Ren and Mio, but it isn't in the menu. The drawer lists the three by name only, with NEW and SALE tags, so nothing says how they differ. The comparison is reachable only at about screen 11 of the product page. Japanese shoppers who compare carefully expect a 比較 or 選び方 entry point up front.</p>
+<div class="shots"><figure><img data-img="20" src="" alt="ソファ menu with names and tags only"/><figcaption><span class="mk">10</span> The ソファ menu: names and tags only; no 比較 or 選び方 entry.</figcaption></figure>
+<figure><img data-img="26" src="" alt="Sticky in-page links without the comparison"/><figcaption><span class="mk">10</span> The sticky in-page links (Q&amp;A / 口コミ / 詳細) skip the comparison too.</figcaption></figure></div>
+<div class="ref"><h4>DONE RIGHT IN JAPAN</h4><p><b>ACTUS</b> publishes a sofa buying guide (<span lang="ja">「理想の暮らしをかなえるソファの選び方」</span>) linked from its homepage. <b>LOWYA</b> shows <span lang="ja">「こちらもよく比較されています」</span> on product pages, and <b>IKEA Japan</b> shows each sofa's <span lang="ja">「硬さ」</span> in words on its category cards.</p></div>
+<div class="prop"><h4>PROPOSAL</h4><ul>
+<li><span lang="ja">「ソファを比べる・選び方」</span> at the top of the ソファ menu.</li>
+<li>One fixed line per model in the menu and on every card: 座り心地 · 座面 · こんな方に.</li></ul></div>
 </div>
 </article>
 <!-- 12 -->
@@ -514,10 +576,12 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <div class="seg" style="left:31%;width:5%;background:var(--deep)"></div>
 <div class="seg" style="left:36%;width:22%;background:var(--border-strong);color:var(--text)">One story</div>
 <div class="seg" style="left:58%;width:10%;background:var(--border-strong);color:var(--text)">Details</div></div></div>
-<div class="scale"><span>0</span><span>3</span><span>6</span><span>9</span><span>12 screens</span></div>
+<div class="scale"><span>screen 1</span><span>4</span><span>7</span><span>10</span><span>13</span></div>
 </div>
-<p style="font-size:13px;color:var(--text-2)">Measured on the current page: button at 1.3 screens, comparison from screen 10.1, reviews from 10.5, page 12.1 screens. The proposed bar is indicative.</p>
-<div class="ref"><h4>DONE RIGHT IN JAPAN</h4><p><b>LOWYA</b> puts the price, options, delivery date, store check and cart button within 2.4 screens, with the review summary from about screen 3.7. <b>Re:CENO</b> reaches its review summary at about screen 3.2.</p></div>
+<p style="font-size:13px;color:var(--text-2)">Measured on the current page (the top of the page is screen 1): button at screen 2.3, comparison from screen 11.1, reviews from 11.5, page 12.1 screens long. The proposed bar is indicative.</p>
+<div class="shots"><figure><img data-img="28" src="" alt="The brand story starts after the accordions"/><figcaption><span class="mk">12</span> After the five accordions the brand story begins: seven sections and 8.3 screens before the comparison.</figcaption></figure>
+<figure><img data-img="29" src="" alt="The sixth story section repeats the claim"/><figcaption><span class="mk">12</span> <span lang="ja">「究極の座り心地」</span> again, in the sixth story section.</figcaption></figure></div>
+<div class="ref"><h4>DONE RIGHT IN JAPAN</h4><p><b>LOWYA</b> puts the price, options, delivery date, store check and cart button within 2.4 screens, with the review summary from about screen 4.7. <b>Re:CENO</b> reaches its review summary at about screen 4.2.</p></div>
 <div class="prop"><h4>PROPOSAL: PRODUCT-PAGE ORDER</h4>
 <ol class="order">
 <li><b>Buy box</b><span>Rating, name, price (税込), firmness scale, sizes with width and price, carry-in size, CTA</span></li>
@@ -529,6 +593,7 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 </ol></div>
 </div>
 </article>
+<h3>Looking for answers</h3>
 <!-- 13 -->
 <article class="finding" id="f13">
 <div class="f-head"><div class="f-no">13</div><div>
@@ -537,13 +602,15 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <div class="f-body">
 <p class="where">Site search · mobile · tested 18 Nov 2026</p>
 <p>Japanese shoppers try to resolve questions themselves before contacting a shop. On Mareo the search box returns products for service questions. <span lang="ja">「返品」</span> (returns), <span lang="ja">「配送」</span> (delivery) and <span lang="ja">「ペイペイ」</span> each give the same three products and none of the policy or help content. The FAQ lives on an external help centre (the footer link carries an external-link icon), so search can't reach it. On mobile, search sits only inside the menu drawer.</p>
-<div class="shots"><figure><img data-img="22" src="" alt=""/><figcaption><span class="mk">13</span> <span lang="ja">「返品」</span> returns a product grid, not the returns policy.</figcaption></figure>
+<div class="shots"><figure><img data-img="22" src="" alt="Search results for 返品 showing products"/><figcaption><span class="mk">13</span> <span lang="ja">「返品」</span> returns a product grid, not the returns policy.</figcaption></figure>
 <div><div class="scroll"><table class="tbl">
 <tr><th>Query</th><th>What comes back</th></tr>
 <tr><td>返品</td><td class="bad">3 products, no policy page</td></tr>
 <tr><td>配送</td><td class="bad">3 products, no delivery information</td></tr>
 <tr><td>ペイペイ</td><td class="bad">3 products, no answer on payment</td></tr>
 </table></div></div></div>
+<div class="shots"><figure><img data-img="30" src="" alt="Header with menu, account and cart icons"/><figcaption><span class="mk">13</span> The header: menu, account and cart; no search icon.</figcaption></figure>
+<figure><img data-img="31" src="" alt="Search box inside the menu drawer"/><figcaption><span class="mk">13</span> Search sits inside the menu drawer.</figcaption></figure></div>
 <div class="ref"><h4>DONE RIGHT IN JAPAN</h4><p><b>IKEA Japan</b>: searching <span lang="ja">「返品」</span> returns <span lang="ja">「0 製品と114 コンテンツの結果」</span>, with <span lang="ja">「返品 カスタマーサービス」</span> first, then <span lang="ja">「返品・交換・キャンセル」</span>. <b>LOWYA</b> keeps 配送について, お支払い方法, 返品・交換 and よくあるご質問 under ご利用ガイド in its own menu, so help content is part of the site rather than an external tool.</p></div>
 <div class="prop"><h4>PROPOSAL</h4><ul>
 <li>Include FAQ and policy pages in search results, shown above products for service words (返品, 配送, 送料, 支払い, 保証, 搬入).</li>
@@ -551,10 +618,33 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <li>Show the search icon in the mobile header.</li></ul></div>
 </div>
 </article>
+<h3 id="further">Further findings</h3>
+<p class="small">Structure items that don't merge with a main finding. They aren't specific to Japan, but each one holds back a finding above, and each is a contained change. The remaining polish items are in A2.</p>
+<div class="scroll"><table class="tbl more">
+<tr><th>Finding</th><th style="width:22%">Where</th><th style="width:90px">Priority</th><th style="width:120px">Related</th></tr>
+<tr><td>Five flat accordions start with <span lang="ja">「よくある質問」</span>; firmness sits in the English-titled <span lang="ja">「Specifications」</span>, and <span lang="ja">「保証」</span> holds one line. Use five fixed groups on every product page, buying questions first.</td><td>Sumi product page · accordions</td><td><span class="dot low">低</span></td><td><a href="#f4">Finding 4</a>, <a href="#f12">12</a></td></tr>
+<tr><td>The sticky in-page links run in reverse (Q&amp;A / 口コミ / 詳細) and skip the comparison. Follow the page order and include the comparison.</td><td>Sumi product page · sticky links</td><td><span class="dot low">低</span></td><td><a href="#f10">Finding 10</a></td></tr>
+<tr><td>Product FAQ answers send shoppers elsewhere (<span lang="ja">「詳しくはヘルプセンターをご覧ください」</span>, <span lang="ja">「サイズ表をご確認ください」</span>). Answer on the page: return conditions, carry-in, delivery date.</td><td>Sumi product page · FAQ</td><td><span class="dot low">低</span></td><td><a href="#f3">Finding 3</a>, <a href="#f11">11</a></td></tr>
+<tr><td>The main button <span lang="ja">「カートに入れる」</span> says nothing about the returns guarantee. Add a sub-line (<span lang="ja">「60日間返品保証つき」</span>).</td><td>Buy box</td><td><span class="dot low">低</span></td><td><a href="#f3">Finding 3</a></td></tr>
+<tr><td>One product page has 10 ⓘ triggers (features, payment, firmness, service pills), so key facts need a tap each. Show the key line inline and keep details for the tap; see IA analysis IA-9.</td><td>Buy box</td><td><span class="dot low">低</span></td><td><a href="#f3">Finding 3</a></td></tr>
+</table></div>
+</section>
+<!-- DIRECTIONS -->
+<section id="directions">
+<div class="sec-head"><div class="no">05</div><div><h2>Improvement directions</h2>
+<p class="lead">The findings group into three directions, the same three that structure the next steps. Each could be one piece of work for the Copenhagen design team.</p></div></div>
+<div class="sec-body">
+<ol class="order">
+<li><b>A Japanese localisation layer</b><span>Japanese is set, broken and written as Japanese: a <code>:lang(ja)</code> CSS layer with a Japanese face after Jost, phrase-aware line breaks, and one native review of every string and the review widget. Findings 1, 2, 6.</span></li>
+<li><b>Decision support at the button</b><span>What a careful buyer checks sits next to the button: a visible trust block with an arrival estimate, returns, warranty and payment methods; sizes with width and price; firmness in words; the carry-in size; and reviews that can be filtered by household and room. Findings 3, 4, 5, 7, 8, 11.</span></li>
+<li><b>A premium structure</b><span>One calm first screen and a page ordered for the decision: one badge and one offer, reviews and the comparison before the brand story, <span lang="ja">「ソファを比べる・選び方」</span> at the top of the ソファ menu, and search that answers service questions. Findings 9, 10, 12, 13.</span></li>
+</ol>
+<p class="small">The further findings belong with these directions: the accordions, the FAQ answers, the button's sub-line and the ⓘ triggers with decision support; the sticky in-page links with the premium structure.</p>
+</div>
 </section>
 <!-- CROSS-CHECK -->
 <section id="crosscheck">
-<div class="sec-head"><div class="no">05</div><div><h2>Cross-check against global brands</h2>
+<div class="sec-head"><div class="no">06</div><div><h2>Cross-check against global brands</h2>
 <p class="lead">To test whether these findings are Japanese conventions or just furniture-retail habits, we checked the same points on three global brands with mature Japanese sites outside furniture: Apple, Dyson and Nike. Most claims hold. Two needed adjusting, and we've changed the findings accordingly.</p></div></div>
 <div class="sec-body">
 <div class="scroll"><table class="tbl">
@@ -576,7 +666,7 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 </section>
 <!-- NEXT -->
 <section id="next">
-<div class="sec-head"><div class="no">06</div><div><h2>Next steps</h2>
+<div class="sec-head"><div class="no">07</div><div><h2>Next steps</h2>
 <p class="lead">Most changes are theme-level CSS, content or small components. We suggest three steps, each of which can be validated with Mareo's own A/B testing.</p></div></div>
 <div class="sec-body">
 <div class="scroll"><table class="tbl">
@@ -605,20 +695,16 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 </table></div>
 <p style="font-size:14px">Also: seven of eight product images have no <code>alt</code> text; the menu, account and cart icons are 23–24px SVGs, not buttons, so they can't be reached by keyboard and are below the 44 × 44px target; the ten ⓘ icons have no accessible names. Mareo's design system already defines a muted text colour (#777165) that passes at 4.54 : 1 and can replace the grey.</p>
 <h3>A2 · Structure and polish</h3>
+<p style="font-size:14px">Five structure items that hold back a main finding are listed under <a href="#further">Further findings</a>.</p>
 <div class="scroll"><table class="tbl">
 <tr><th style="width:44%">Issue</th><th>Suggestion</th></tr>
-<tr><td>Five flat accordions starting with <span lang="ja">「よくある質問」</span>; firmness sits in the English-titled <span lang="ja">「Specifications」</span>; <span lang="ja">「保証」</span> holds one line</td><td>Five fixed groups on every product page, buying questions first</td></tr>
 <tr><td>The model comparison gives firmness as x/5 numbers and no recommendation</td><td>座り心地 in words → seat → sizes → price → こんな方に</td></tr>
 <tr><td>Two newsletter offers (10% and 3,000円) in four placements: announcement bar, pop-up, floating bubble and a pill in the buy box</td><td>Keep one offer and one placement</td></tr>
 <tr><td>The service pill row runs off the screen edge</td><td>Rows that fit the width (finding 3)</td></tr>
-<tr><td>Sticky in-page anchors run in reverse (Q&amp;A / 口コミ / 詳細) and skip the comparison</td><td>Page order, comparison included</td></tr>
-<tr><td>Product FAQ answers redirect (<span lang="ja">「詳しくはヘルプセンターをご覧ください」</span>, <span lang="ja">「サイズ表をご確認ください」</span>)</td><td>Answer on the page: return conditions, carry-in, delivery date</td></tr>
 <tr><td>The chat button sits over the sticky bar and the payment line; the 10% OFF bubble covers the price</td><td>Chat in the trust block and sticky bar; no floating elements</td></tr>
 <tr><td>The sticky bar shows at the same time as the main button</td><td>Show it only after the main button scrolls away</td></tr>
 <tr><td>Brand story repeats the same claims (<span lang="ja">「究極の座り心地」</span>, <span lang="ja">「ふんわりやわらか」</span>)</td><td>One story, each claim once</td></tr>
 <tr><td>Four tile placeholders in the story show no image</td><td>Verify the assets</td></tr>
-<tr><td>Main button <span lang="ja">「カートに入れる」</span> says nothing about the returns guarantee</td><td>Add a sub-line (<span lang="ja">「60日間返品保証つき」</span>)</td></tr>
-<tr><td>One product page has 10 ⓘ triggers (features, payment, firmness, service pills); key facts need a tap each</td><td>Show the key line inline; keep details for the tap. See IA analysis IA-9</td></tr>
 </table></div>
 <h3>A3 · Limits and open questions</h3>
 <div class="grid2">
@@ -673,7 +759,7 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 </div>
 </header>
 <nav class="toc"><div class="wrap">
-<a href="#overview">概要</a><a href="#summary">サマリー</a><a href="#context">日本市場</a><a href="#findings">指摘 1–13</a><a href="#works">うまくいっている点</a><a href="#crosscheck">グローバルブランドとの比較</a><a href="#next">次のステップ</a><a href="#appendix">付録</a>
+<a href="#overview">概要</a><a href="#summary">サマリー</a><a href="#context">日本市場</a><a href="#findings">指摘 1–13</a><a href="#works">うまくいっている点</a><a href="#directions">改善の方向性</a><a href="#crosscheck">グローバルブランドとの比較</a><a href="#next">次のステップ</a><a href="#appendix">付録</a>
 </div></nav>
 <main class="wrap">
 <!-- OVERVIEW -->
@@ -681,14 +767,19 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <div class="sec-head"><div class="no">01</div><div><h2>概要</h2>
 <p class="lead">マレオのデザイン、写真、サービス内容（60日間返品保証、日時指定できる送料無料の配送、無料の生地サンプル）は大きな強みです。一方で日本語サイトは、デンマーク版のShopifyテンプレートにテキストを翻訳して載せたものです。日本語の組み方、日本の購入者が購入前に確認する情報、選択肢や価格の見せ方といった「日本向けの層」が設計されていません。</p></div></div>
 <div class="sec-body">
+<div class="screens">
+<figure><img data-img="32" src="" alt="Sumiの商品ページ、スマートフォンの最初の画面"/><figcaption>Sumiの商品ページ<small>ヘッダーを含む · 390 × 844の最初の画面</small></figcaption></figure>
+<figure><img data-img="33" src="" alt="検索ボックスのあるメニューのドロワー"/><figcaption>メニュー<small>検索ボックスのあるドロワー</small></figcaption></figure>
+<figure><img data-img="34" src="" alt="「返品」の検索結果"/><figcaption>サイト内検索<small>「返品」の検索結果</small></figcaption></figure>
+</div>
 <p>本レビューは、あえて<b>日本市場の視点</b>でサイトを見ています。一般的なヒューリスティック評価ではありません。本編に残したのは、日本の購入者・日本語・日本のEC慣習に固有の課題で、かつ、よりうまく対応している日本のサイトを示せるものに限っています。一般的なユーザビリティやアクセシビリティの課題は、付録にまとめています。</p>
-<div class="scroll"><table class="tbl">
+<div class="scroll"><table class="tbl persp">
 <tr><th style="width:200px">観点</th><th>主な確認ポイント</th></tr>
 <tr><td><b>情報設計</b><br/><small>Information architecture</small></td><td>ナビゲーション、ページ間の遷移、ページ内の順序、購入判断に必要な情報と購入ボタンの位置関係</td></tr>
 <tr><td><b>機能・コンテンツ</b><br/><small>Functionality and content</small></td><td>日本の購入者が期待する配送・支払い・レビュー・仕様の情報、日本語コピーの自然さ</td></tr>
 <tr><td><b>ビジュアル</b><br/><small>Visual design</small></td><td>日本語のタイポグラフィと改行、日本の読み手に上質さを感じさせる視覚的な手がかり</td></tr>
 </table></div>
-<p class="small" style="font-size:13px;color:var(--text-2)">優先度：<span class="dot high">高い</span> 購入判断、または日本でのブランドの見え方に直接影響する · <span class="dot mid">中</span> 明確な使いにくさがあるが、影響範囲は小さい。スクリーンショット上の赤いマーカーは指摘番号、緑のラベルはすでにうまくいっている点を示します。</p>
+<p class="small" style="font-size:13px;color:var(--text-2)">優先度：<span class="dot high">高い</span> 購入判断、または日本でのブランドの見え方に直接影響する · <span class="dot mid">中</span> 明確な使いにくさがあるが、影響範囲は小さい · <span class="dot low">低</span> 範囲の限られた構造や仕上げの課題。「その他の指摘」と付録A2に記載。スクリーンショット上の赤いマーカーは指摘番号、緑のラベルはすでにうまくいっている点を示します。</p>
 </div>
 </section>
 <!-- SUMMARY -->
@@ -715,6 +806,13 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <li><span class="n">2</span><a href="#f2">言葉や商品名が単語の途中で改行される</a><span class="dot high">高い</span></li>
 <li><span class="n">9</span><a href="#f9">視覚的なノイズが、特にモバイルで上質さを薄めている</a><span class="dot high">高い</span></li></ul></td></tr>
 </table></div>
+<h3>最優先の対応</h3>
+<ol class="order">
+<li><b>配送・返品・支払いをボタンの近くに</b><span>指摘3（あわせて指摘7）。ⓘ付きの4つのピルを常に見える安心ブロックにし、お届け目安、返品条件、支払い方法を示す。LOWYAやIKEA Japanと同じやり方です。</span></li>
+<li><b>日本語を日本語として組む</b><span>指摘1、2、6。和文書体を加えてマイナスの字間をなくす<code>:lang(ja)</code>のCSSを1層、文節を考慮した改行、そしてすべての文言のネイティブによる見直し。</span></li>
+<li><b>選択肢ごとの違いが分かるようにする</b><span>指摘5と4。サイズには幅と価格、カラーには名前、座り心地は仕様やレビューと食い違わない言葉で。</span></li>
+<li><b>最初の画面を落ち着かせる</b><span>指摘9。バッジは1つ、特典はテキスト1行に。浮いたバブルやポップアップはなくし、追従バーはメインボタンが画面外に出てから表示する。</span></li>
+</ol>
 <h3 id="works">すでにうまくいっていて、今後も残すべき点</h3>
 <p style="font-size:14px">改善提案によって、これらを損なわないようにする必要があります。いくつかはすでに日本向けにうまくローカライズされています。</p>
 <div class="grid2">
@@ -727,7 +825,7 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <li>サイズ表に座面高と重量がある。床に近い暮らしや引っ越しの際に、日本の購入者が確認する2つの数値です。</li></ul></div>
 <div class="panel"><h4>しっかりしたUIの土台</h4><ul>
 <li>一貫したボタンの体系：メインカラーはネイビー1色、ピル型、プライマリとセカンダリの区別が明確。</li>
-<li>購入までの道のりが短い：モバイルではボタンが1.3画面目にあり、サイズは選択済み、購入バーが追従表示される。</li>
+<li>購入までの道のりが短い：モバイルではボタンが2.3画面目にあり、サイズは選択済み、購入バーが追従表示される。</li>
 <li>商品ページにパンくずリストがある。</li>
 <li>モバイルではボタンの下にサービスのピルがある（指摘3は、これを新たに作るのではなく拡張する提案です）。</li>
 <li>Sumi、Ren、Mioのモデル比較表がある（指摘12は配置に関するものです）。</li>
@@ -748,6 +846,23 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <div><b>55.2%</b><span>が日時指定配送を利用。40〜60代の女性では60%以上</span><em>マイボイスコム、n=11,420 [3]</em></div>
 <div><b>1.5〜2.0</b><span>W3Cの日本語組版要件から導かれる行の高さ（行間は全角の½〜1）</span><em>W3C JLReq §2.4.2 [7]</em></div>
 </div>
+<h3 id="compare">ソファの商品ページを並べて比較</h3>
+<p class="small">日本の家具サイトについて、本レビューで記録した内容をまとめています。2026年11月18日に公開中のサイトで確認しました（マレオも同日に再確認）。位置は、ページの先頭を1画面目として数えています。「—」はそのサイトでその点を記録していないという意味で、その要素がないという意味ではありません。マレオの列の各セルは、該当する指摘にリンクしています。</p>
+<div class="scroll"><table class="tbl cmp7">
+<tr><th>項目</th><th>Mareo JP · Sumi</th><th>LOWYA</th><th>unico</th><th>Re:CENO</th><th>ACTUS</th><th>IKEA Japan</th><th>NOYES</th></tr>
+<tr><td>ボタンの近くのお届け日</td><td class="bad"><a href="#f3">日付なし：「ご注文確認メールにてお知らせ」</a></td><td class="ok">郵便番号に応じた「お届け予定日：11月25日(水)」をカートボタンの上に</td><td class="ok">ボタンのすぐ下に「お届け日の目安」</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>ボタンの近くの返品</td><td class="bad"><a href="#f3">ⓘ付きのピルのみ。条件は外部のヘルプセンターに</a></td><td class="ok">保証と配送条件をタグでカートボタンの上に</td><td>—</td><td>—</td><td>—</td><td class="ok">カートボタンのすぐ下に「365日以内であれば、全額返金いたします」</td><td>—</td></tr>
+<tr><td>価格の近くの支払い方法とポイント</td><td class="bad"><a href="#f7">カードの分割払いのみ</a></td><td class="ok">価格のすぐ下に獲得ポイント（800 pt）</td><td>—</td><td class="ok">カートボタンのすぐ下にR PayとAmazon Payのロゴ</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>座り心地</td><td class="bad"><a href="#f4">「ふんわりやわらか」という説明の上に「硬さ 4 / 5」のバー</a></td><td>—</td><td class="ok">座面と背面を別々のバーで、やわらかめ／普通／硬めの尺度</td><td>—</td><td>—</td><td class="ok">ソファのカードに「硬さ」を言葉で</td><td class="ok">「やや硬め」の表記と、座面・背面のドットメーター</td></tr>
+<tr><td>選択肢ごとの違い</td><td class="bad"><a href="#f5">サイズは名前だけ、カラーは名前なし</a></td><td class="ok">すべてのカラーのタイルに価格と在庫</td><td>—</td><td>—</td><td class="ok">サイズと価格を示した仕様のカード</td><td>—</td><td>—</td></tr>
+<tr><td>梱包サイズと搬入</td><td class="bad"><a href="#f11">組み立て後の寸法のみ</a></td><td class="ok">「複数梱包商品」のタグ、梱包サイズと搬入経路の注記</td><td>—</td><td class="ok">梱包サイズ、ボタンのすぐ下に「搬入経路を確認する」、お部屋への運び入れ</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>レビュー</td><td class="bad"><a href="#f8">11.5画面目から。上部の評価は小さく、リンクなし</a></td><td class="ok">ギャラリーの上に評価、評価分布は約4.7画面目</td><td>—</td><td class="ok">250件・★4.9、評価分布は約4.2画面目。各レビューに年代と家族構成</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>判断に必要な情報</td><td class="bad"><a href="#f12">ボタンは2.3画面目、その後に8.3画面分のブランドストーリー</a></td><td class="ok">価格、選択肢、お届け日、店舗の在庫確認の後、カートボタンは3.5画面目まで</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>モデル選びの手助け</td><td class="bad"><a href="#f10">比較表は約11画面目、メニューにはない</a></td><td class="ok">商品ページに「こちらもよく比較されています」</td><td>—</td><td>—</td><td class="ok">トップページからソファの選び方ガイドへリンク</td><td class="ok">カテゴリーのカードに「硬さ」を言葉で</td><td>—</td></tr>
+<tr><td>改行</td><td class="bad"><a href="#f2">商品名に<code>line-break: anywhere</code></a></td><td>商品テキストに<code>word-break: break-all</code></td><td class="ok">特長の見出しを文節の区切りで手動改行</td><td>商品テキストに<code>word-break: break-all</code></td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>検索とメニューのヘルプ</td><td class="bad"><a href="#f13">「返品」の検索結果は商品3件のみ</a></td><td class="ok">自社メニューのご利用ガイドにヘルプのページ</td><td>—</td><td>—</td><td>—</td><td class="ok">「返品」で検索するとコンテンツ114件、最初にカスタマーサービス</td><td>—</td></tr>
+<tr><td>販促と追従バー</td><td class="bad"><a href="#f9">バッジ4つ、ピル3つ、クーポンのバブル、4秒後のポップアップ。追従バーはメインボタンと同時に表示</a></td><td class="ok">タグは落ち着いた1種類のスタイル。追従するカートバーはメインボタンを過ぎてから表示</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</table></div>
 <h3>日本語タイポグラフィ：マレオと日本のベンチマークの比較</h3>
 <div class="scroll"><table class="tbl">
 <tr><th>サイト</th><th>フォント指定（先頭の数件）</th><th>本文</th><th>字間</th></tr>
@@ -764,7 +879,9 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <!-- FINDINGS -->
 <section id="findings">
 <div class="sec-head"><div class="no">04</div><div><h2>指摘</h2>
-<p class="lead">購入者が出会う順に並べています：文字がどう読めるか、購入ボタンの前で何が必要か、どう選ぶか、そしてサイト全体からどう感じるか。</p></div></div>
+<p class="lead">購入者がどの場面で直面するかでまとめています：ページを読むとき、購入ボタンの前、ソファを比べるとき、疑問を解決したいとき。指摘番号は変えていないため、指摘6、9、11は番号順ではなく、該当する場面の中に置いています。</p></div></div>
+<p class="howto"><b>指摘の読み方：</b>発生している場所、課題と日本の購入者にとって重要な理由、マーカー付きの根拠、うまく対応している日本のサイト、そして提案の順です。本社から反論が出そうな点には、その答えも添えています。スクリーンショットはマレオのページを390pxで撮影したものです。</p>
+<h3>ページを読むとき</h3>
 <!-- 1 -->
 <article class="finding" id="f1">
 <div class="f-head"><div class="f-no">1</div><div>
@@ -773,7 +890,8 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <div class="f-body">
 <p class="where">サイト全体 · モバイル</p>
 <p>指定されているフォントはJost、Helvetica Neue、Arialのみで、すべて欧文書体です。かなと漢字はすべて端末に入っているフォントで表示されます。Apple製品ではヒラギノ、Windowsでは游ゴシックやメイリオ（游ゴシックのRegularはWindowsで細く薄く表示されます [8]）、AndroidではNotoです。さらに日本語にも−0.03em（本文では−0.42px）、商品名には−0.05em（−1.65px）の字間が適用されています。これは欧文の見出しで使われる手法で、全角文字同士を詰めてしまいます。本文の行の高さは1.3、商品名は1.12です。日本の読み手は、理由が分からなくても窮屈で「翻訳調」だと感じます。計測した日本のベンチマークはすべて和文フォントを指定しており、日本語にマイナスの字間を使っているサイトはありませんでした（セクション03を参照）。</p>
-<div class="shots one"><figure><img data-img="0" src="" alt=""/><figcaption><span class="mk">1</span> ブランドストーリーのマイナスの字間と行の高さ1.3。Sumiの商品ページ、モバイル。</figcaption></figure></div>
+<div class="shots"><figure><img data-img="0" src="" alt="マイナスの字間で組まれたブランドストーリー"/><figcaption><span class="mk">1</span> ブランドストーリーのマイナスの字間と行の高さ1.3。Sumiの商品ページ、モバイル。</figcaption></figure>
+<figure><img data-img="23" src="" alt="3つ目のストーリーのセクション"/><figcaption><span class="mk">1</span> 3つ目のストーリーのセクション：見出しは行の高さ1.15・字間−0.05em、本文は1.3・−0.03em。</figcaption></figure></div>
 <div class="ref"><h4>日本でうまくいっている例</h4>
 <ul><li><b>IKEA Japan</b>はグローバルのデザインシステムを維持したまま、ブランドフォントの後にNoto Sans JPを追加し、字間は標準です。書体をローカライズしてもグローバルブランドが損なわれないことを示す、最も分かりやすい前例です。</li>
 <li><b>unico</b>は本文をNoto Sans JPの14px、行の高さ最大1.8、字間+0.6pxで組んでいます。</li></ul></div>
@@ -792,14 +910,50 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <div class="f-body">
 <p class="where">商品名と見出し · モバイル</p>
 <p>日本語には単語間のスペースがないため、指定しなければブラウザはどこでも改行します。しかも商品名には<code>line-break: anywhere</code>が明示的に指定されています。390pxのスマートフォンでは商品名が「マレオ スクエアアームソ／ファ」となり、「ファ」だけが行頭に残ります。ストーリーの最初の見出しも「もっと自／由に。」と単語の途中で分かれています。上質なブランドにとって、翻訳サイトであることが最も目に見えてしまうサインです。</p>
-<div class="shots"><figure><img data-img="1" src="" alt=""/><figcaption><span class="mk">2</span> 「スクエアアームソ／ファ」、モバイル。</figcaption></figure>
-<figure><img data-img="2" src="" alt=""/><figcaption><span class="mk">2</span> ストーリーの最初の見出しの「もっと自／由に。」、モバイル。</figcaption></figure></div>
+<div class="shots"><figure><img data-img="1" src="" alt="「スクエアアームソ／ファ」と語の途中で改行された商品名"/><figcaption><span class="mk">2</span> 「スクエアアームソ／ファ」、モバイル。</figcaption></figure>
+<figure><img data-img="2" src="" alt="「もっと自／由に。」と語の途中で改行された見出し"/><figcaption><span class="mk">2</span> ストーリーの最初の見出しの「もっと自／由に。」、モバイル。</figcaption></figure></div>
 <div class="ref"><h4>日本でうまくいっている例</h4><p><b>unico</b>は特長の見出しを文節の区切りで手動で改行しています（「自由に組み合わせて楽しめる／軽やかな印象のモジュールソファ」）。ただし全サイト共通ではなく、LOWYAとRe:CENOは商品テキストに<code>word-break: break-all</code>を指定しています。日本語の組版には標準的な改行のルールがあります（JLReq 禁則処理 [7]）。</p></div>
 <div class="prop"><h4>提案</h4><ul>
 <li>見出し、商品名、ピル、チップに<code>word-break: auto-phrase</code>（Chrome/Edge）を適用し、SafariではBudouXまたは<code>&lt;wbr&gt;</code>で補う。商品名から<code>line-break: anywhere</code>を外す。</li>
 <li>サイズ名のような短い選択肢のラベルには<code>white-space: nowrap</code>を適用。</li></ul></div>
 </div>
 </article>
+<!-- 6 -->
+<article class="finding" id="f6">
+<div class="f-head"><div class="f-no">6</div><div>
+<h3>機械翻訳のような日本語と、英語のままの表記</h3>
+<div class="f-tags"><span class="tag">機能・コンテンツ</span><span class="tag prio high">優先度 高い</span></div></div></div>
+<div class="f-body">
+<p class="where">サイト全体 · お知らせバー、商品コピー、アコーディオン、レビューウィジェット</p>
+<p>細かな文言から、サイトが日本語で書かれたのではなく翻訳されたものだと分かります。商品名の上の「【Best Seller】あなたのリビングに究極の快適さをもたらし、最高のリラックス体験をさせます。」は直訳で、「させます」はソファが購入者にくつろぐよう命じているように読めます。英語のまま残っているのは、お知らせバー（“Newsletter登録で10%OFF ｜ Free Shipping”）、特長のラベル（“Height Adjustable”）、価格のピル（“Free Shipping”）、アコーディオン（“Specifications”）、FAQの見出し（“FAQs”）、そしてレビューウィジェット全体です：“128 reviews”、“Comfy / Looks / Price / Feels firm”、“Newest / Top rated / Photos”、“Customer”、投稿者の属性（“Age: 30s · Household: 2 people”）。最初に表示されるレビューも英語です。日本の購入者はこうした点を、配慮があるか、あるいは欠けているかのサインとして読み取ります。10万円を超える買い物では、それが信頼に影響します。</p>
+<div class="shots"><figure><img data-img="11" src="" alt="翻訳調のキャッチコピーと英語の“Height Adjustable”"/><figcaption><span class="mk">6</span> 翻訳調のキャッチコピーと“Height Adjustable”。</figcaption></figure>
+<div style="display:grid;gap:16px"><figure><img data-img="12" src="" alt="英語と日本語が混在したお知らせバー"/><figcaption><span class="mk">6</span> お知らせバーで英語と日本語が混在。</figcaption></figure>
+<figure><img data-img="13" src="" alt="英語のラベルとタブが残るレビューウィジェット"/><figcaption><span class="mk">6</span> レビューウィジェットの英語のラベル、タブ、属性。</figcaption></figure></div></div>
+<div class="prop"><h4>提案</h4><ul>
+<li>すべてのUI文言とレビューウィジェットのロケールを、ネイティブが一度まとめて見直す。用語集を1つ用意する：送料無料、返品保証、よくある質問、円、各オファーの表現は1つに統一。</li>
+<li>アコーディオン、タブ、属性のラベルをすべて日本語に（仕様、新着順、年代、家族構成）。</li></ul></div>
+</div>
+</article>
+<!-- 9 -->
+<article class="finding" id="f9">
+<div class="f-head"><div class="f-no">9</div><div>
+<h3>視覚的なノイズが、特にモバイルで上質さを薄めている</h3>
+<div class="f-tags"><span class="tag">ビジュアル</span><span class="tag">情報設計</span><span class="tag prio high">優先度 高い</span></div></div></div>
+<div class="f-body">
+<p class="where">Sumiの商品ページ · モバイル</p>
+<p>最初の画面では、メイン写真に4色・4つのバッジ（黒のNEW、赤のSALE、黄色の人気No.1、緑のECO）、価格の周りに3つのピル（枠線の“Free Shipping”、赤の期間限定、青のメルマガのピル）があります。浮いている「10% OFF」のバブルが価格と評価を覆い、チャットボタンが支払いの行の末尾を覆っています。追従バーはメインボタンを繰り返すため、2画面目では同じ「カートに入れる」が2つ表示されます。表示から4秒後には、登録を促すポップアップがページを覆います。メルマガ登録の特典も2つが競合しています：お知らせバー、バブル、ポップアップの10% OFFと、購入エリアの3,000円OFFです。日本の上質なブランドは、要素を絞ることで上質さを伝えています。メッセージは1つ、購入までの導線も1つ、そして余白はたっぷりと取ります。</p>
+<div class="shots"><figure><img data-img="18" src="" alt="バッジ、価格周りのピル、クーポンのバブル、追従バーが並ぶ最初の画面"/><figcaption><span class="mk">9</span> 最初の画面：4つのバッジ、価格周りの3つのピル、クーポンのバブルとチャットボタン、追従バー。</figcaption></figure>
+<figure><img data-img="19" src="" alt="商品ページに重なる登録ポップアップ"/><figcaption><span class="mk">9</span> 表示から4秒後の登録ポップアップ。</figcaption></figure></div>
+<div class="ref"><h4>日本でうまくいっている例</h4><p><b>LOWYA</b>は保証と配送条件を、価格の下に1つの落ち着いたスタイルのタグで表示しています（指摘3を参照）。また追従するカートバーは、購入者がメインボタンより下にスクロールしてから表示されます。</p></div>
+<div class="prop"><h4>提案</h4><ul>
+<li>写真のバッジは多くても1つ。プロモーションは浮いたバブルやポップアップではなく、テキストの1行で。</li>
+<li>オファーは一度に1つ、1か所で。</li>
+<li>プロモーション用のアクセントカラーは1色、タグのスタイルは落ち着いたもの1種類、プライマリボタンは1画面に1つ。</li>
+<li>追従バーは、メインボタンが画面外に出てから表示する。</li></ul>
+<p class="ask"><b>本社から「バブルで登録が増える」と言われた場合：</b>その可能性はありますが、判断が行われる画面で価格を覆っています。ボタンの下のテキスト1行にすれば、オファーを残したまま、ページの見やすさを取り戻せます。</p></div>
+</div>
+</article>
+<h3>購入ボタンの前で</h3>
 <!-- 3 -->
 <article class="finding" id="f3">
 <div class="f-head"><div class="f-no">3</div><div>
@@ -808,11 +962,11 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <div class="f-body">
 <p class="where">Sumiの商品ページ · モバイル</p>
 <p>マレオは、日本の購入者が求めるものをまさに提供しています。返品保証、日時指定できる送料無料の配送、無料の生地サンプル、延長保証です。ところがボタンの下では4つのピルとして並び、どれも情報アイコンをタップしないと内容が分かりません。しかもピルの列が画面の端からはみ出し、4つ目は半分で切れています。<b>到着予定日はどこにも表示されていません</b>。「お届け・返品」のアコーディオンには「お届け日はご注文確認メールにてお知らせします」とあり、分かるのは注文の後です。返品条件は外部のヘルプセンターへ誘導され、返送料の記載はなく、延長保証は「（有料）」としか書かれていません。日本の購入者の91.3%が購入前に到着予定日を確認しています [2]。</p>
-<div class="shots"><figure><img data-img="3" src="" alt=""/><figcaption><span class="mk">3</span> ボタンの下にⓘ付きのピルが4つ。4つ目は画面の端で切れている。</figcaption></figure>
-<figure><img data-img="4" src="" alt=""/><figcaption><span class="mk">3</span> お届け日は注文後にメールで通知。返品はヘルプセンターへ誘導。</figcaption></figure></div>
+<div class="shots"><figure><img data-img="3" src="" alt="カートボタンの下のⓘ付きピル4つ"/><figcaption><span class="mk">3</span> ボタンの下にⓘ付きのピルが4つ。4つ目は画面の端で切れている。</figcaption></figure>
+<figure><img data-img="4" src="" alt="メールとヘルプセンターへ誘導するお届け・返品の説明"/><figcaption><span class="mk">3</span> お届け日は注文後にメールで通知。返品はヘルプセンターへ誘導。</figcaption></figure></div>
 <div class="ref"><h4>日本でうまくいっている例</h4>
-<div class="shots"><figure><img data-img="5" src="" alt=""/><figcaption><b>LOWYA</b>：購入者の郵便番号に応じた「お届け予定日：11月25日(水)」、保証と配送条件のタグ、店舗の在庫確認が、すべてカートボタンの上にある。</figcaption></figure>
-<figure><img data-img="6" src="" alt=""/><figcaption><b>IKEA Japan</b>：カートボタンのすぐ下に「365日以内であれば、全額返金いたします」。</figcaption></figure></div></div>
+<div class="shots"><figure><img data-img="5" src="" alt="カートボタンの上にお届け予定日があるLOWYAの商品ページ"/><figcaption><b>LOWYA</b>：購入者の郵便番号に応じた「お届け予定日：11月25日(水)」、保証と配送条件のタグ、店舗の在庫確認が、すべてカートボタンの上にある。</figcaption></figure>
+<figure><img data-img="6" src="" alt="カートボタンのすぐ下に全額返金の説明があるIKEA Japan"/><figcaption><b>IKEA Japan</b>：カートボタンのすぐ下に「365日以内であれば、全額返金いたします」。</figcaption></figure></div></div>
 <div class="prop"><h4>提案</h4><ul>
 <li>すぐにできる対応：4つのピルを、画面に収まる行のブロックにして常に見えるようにする。</li>
 <li>それを5行に広げる：<span class="ja">お届け目安・日時指定 / 60日間返品保証・返送料 / フレーム5年保証 / 生地サンプル無料 / お支払い方法</span>。</li>
@@ -828,10 +982,10 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <div class="f-body">
 <p class="where">Sumiの商品ページ · モデル比較</p>
 <p>日本のソファ販売店では、座り心地を言葉で表すのが一般的で、やわらかめ / ふつう / かための3段階で示すことがよくあります。マレオは「硬さ 4 / 5」のバーの上に「体を包み込む、ふんわりやわらかな座り心地」と書いていますが、「Specifications」のアコーディオンでは座面ウレタンが230N、レビューには「思ったより硬め」という声があります。コピーがうたう「やわらかい座面」を、仕様もレビューも裏付けていません。モデル比較も同じ問題を数字だけで繰り返しており（Sumi 4/5、Ren 2/5、Mio 3/5）、どのソファがやわらかく、どれがかためなのかを言葉から判断できません。</p>
-<div class="shots"><figure><img data-img="7" src="" alt=""/><figcaption><span class="mk">4</span> 4/5のバーの上に「ふんわりやわらか」、同じ画面のSpecificationsには230N。</figcaption></figure>
-<figure><img data-img="8" src="" alt=""/><figcaption><span class="mk">4</span> 比較表の硬さは5段階の数字だけで、言葉がない。</figcaption></figure></div>
+<div class="shots"><figure><img data-img="7" src="" alt="4/5の硬さバーの上の「ふんわりやわらか」"/><figcaption><span class="mk">4</span> 4/5のバーの上に「ふんわりやわらか」、同じ画面のSpecificationsには230N。</figcaption></figure>
+<figure><img data-img="8" src="" alt="硬さを5段階の数字だけで示す比較表"/><figcaption><span class="mk">4</span> 比較表の硬さは5段階の数字だけで、言葉がない。</figcaption></figure></div>
 <div class="ref"><h4>日本でうまくいっている例</h4>
-<div class="shots one"><figure><img data-img="9" src="" alt=""/><figcaption><b>unico</b>：「座り心地」として、座面と背面を別々のバーで、やわらかめ / 普通 / 硬めの尺度で表示。</figcaption></figure></div>
+<div class="shots one"><figure><img data-img="9" src="" alt="座面と背面の硬さを示すunicoのバー"/><figcaption><b>unico</b>：「座り心地」として、座面と背面を別々のバーで、やわらかめ / 普通 / 硬めの尺度で表示。</figcaption></figure></div>
 <ul style="margin-top:12px"><li><b>IKEA Japan</b>はソファのカードに「硬さ」を言葉で表示しています（1番やわらかめ、ふつう など）。</li>
 <li><b>NOYES</b>は座面を言葉（「やや硬め」）で表し、座面と背面をドットのメーターで示しています。</li></ul></div>
 <div class="prop"><h4>提案</h4><ul>
@@ -849,28 +1003,13 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <div class="f-body">
 <p class="where">Sumiの商品ページ · 選択肢のエリア</p>
 <p>サイズのピルには名前しかありません：2人掛け、3人掛け、カウチ。何人掛けかの基準はメーカーによって異なるため、壁や部屋に収まるかを確かめるには幅（cm）が必要です。価格はサイズによって変わります（98,000円〜152,000円）が、分かるのはタップした後で、幅はさらに下の「サイズ」アコーディオンの中にあります。3つのカラースウォッチには名前がまったくなく、選んだ色が言葉で示されることはありません。日本の家具サイトでは、選ぶとどうなるか（幅や価格）が、選ぶ前に分かるようになっています。</p>
-<div class="shots one"><figure><img data-img="10" src="" alt=""/><figcaption><span class="mk">5</span> 名前のないスウォッチと、幅も価格もないサイズのピル。</figcaption></figure></div>
+<div class="shots"><figure><img data-img="10" src="" alt="名前のないカラースウォッチとサイズのピル"/><figcaption><span class="mk">5</span> 名前のないスウォッチと、幅も価格もないサイズのピル。</figcaption></figure>
+<figure><img data-img="24" src="" alt="選択中のサイズの価格のみ"/><figcaption><span class="mk">5</span> 価格は選択中のサイズのものだけ。2人掛けとカウチの価格は、タップするまで分からない。</figcaption></figure></div>
 <div class="ref"><h4>日本でうまくいっている例</h4>
 <p><b>ACTUS</b>は「おすすめの仕様から選ぶ」をカードで表示し、各カードにサイズと価格を示しています（「サイズ： 幅160cm・シートハイ38cm」「¥184,800税込」）。<b>LOWYA</b>はカラーのタイルごとに価格と在庫を表示しています。</p></div>
 <div class="prop"><h4>提案</h4><ul>
 <li>サイズの選択肢を3行で表示：<span class="ja">「3人掛け／幅200cm／124,000円」</span>。</li>
 <li>スウォッチの下にカラー名を表示し、ラベルで選択中の項目を示す（<span class="ja">カラー：グレー</span>）。</li></ul></div>
-</div>
-</article>
-<!-- 6 -->
-<article class="finding" id="f6">
-<div class="f-head"><div class="f-no">6</div><div>
-<h3>機械翻訳のような日本語と、英語のままの表記</h3>
-<div class="f-tags"><span class="tag">機能・コンテンツ</span><span class="tag prio high">優先度 高い</span></div></div></div>
-<div class="f-body">
-<p class="where">サイト全体 · お知らせバー、商品コピー、アコーディオン、レビューウィジェット</p>
-<p>細かな文言から、サイトが日本語で書かれたのではなく翻訳されたものだと分かります。商品名の上の「【Best Seller】あなたのリビングに究極の快適さをもたらし、最高のリラックス体験をさせます。」は直訳で、「させます」はソファが購入者にくつろぐよう命じているように読めます。英語のまま残っているのは、お知らせバー（“Newsletter登録で10%OFF ｜ Free Shipping”）、特長のラベル（“Height Adjustable”）、価格のピル（“Free Shipping”）、アコーディオン（“Specifications”）、FAQの見出し（“FAQs”）、そしてレビューウィジェット全体です：“128 reviews”、“Comfy / Looks / Price / Feels firm”、“Newest / Top rated / Photos”、“Customer”、投稿者の属性（“Age: 30s · Household: 2 people”）。最初に表示されるレビューも英語です。日本の購入者はこうした点を、配慮があるか、あるいは欠けているかのサインとして読み取ります。10万円を超える買い物では、それが信頼に影響します。</p>
-<div class="shots"><figure><img data-img="11" src="" alt=""/><figcaption><span class="mk">6</span> 翻訳調のキャッチコピーと“Height Adjustable”。</figcaption></figure>
-<div style="display:grid;gap:16px"><figure><img data-img="12" src="" alt=""/><figcaption><span class="mk">6</span> お知らせバーで英語と日本語が混在。</figcaption></figure>
-<figure><img data-img="13" src="" alt=""/><figcaption><span class="mk">6</span> レビューウィジェットの英語のラベル、タブ、属性。</figcaption></figure></div></div>
-<div class="prop"><h4>提案</h4><ul>
-<li>すべてのUI文言とレビューウィジェットのロケールを、ネイティブが一度まとめて見直す。用語集を1つ用意する：送料無料、返品保証、よくある質問、円、各オファーの表現は1つに統一。</li>
-<li>アコーディオン、タブ、属性のラベルをすべて日本語に（仕様、新着順、年代、家族構成）。</li></ul></div>
 </div>
 </article>
 <!-- 7 -->
@@ -881,63 +1020,14 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <div class="f-body">
 <p class="where">Sumiの商品ページ · 購入エリア</p>
 <p>購入エリアで案内されている支払い方法は、価格の上にあるカードの分割払い（「クレジットカード分割払いなら 月々20,667円（6回）」）の1つだけです。日本ではネット購入者の30.4%がPayPayを使い、約半数がポイント獲得を目的に支払い方法を選んでいます [4]。そのため購入者は、自分の支払い方法が使えるかを購入手続きの前に知りたいと考えます。日本の家具サイトは、支払い方法とポイント還元を価格の近くに表示しています。</p>
-<div class="shots one"><figure><img data-img="14" src="" alt=""/><figcaption><span class="mk">7</span> カートの前に表示される支払い方法はカードの分割払いだけ。</figcaption></figure></div>
+<div class="shots"><figure><img data-img="14" src="" alt="支払い方法としてカードの分割払いだけを示す行"/><figcaption><span class="mk">7</span> カートの前に表示される支払い方法はカードの分割払いだけ。</figcaption></figure>
+<figure><img data-img="25" src="" alt="支払い方法の記載がないフッター"/><figcaption><span class="mk">7</span> フッターにも支払い方法の記載はない。</figcaption></figure></div>
 <div class="ref"><h4>日本でうまくいっている例</h4>
-<div class="shots one"><figure><img data-img="15" src="" alt=""/><figcaption><b>LOWYA</b>：価格に「（税込）送料無料」、そのすぐ下に獲得ポイント（「800 pt」、アプリでは2倍）。</figcaption></figure></div>
+<div class="shots one"><figure><img data-img="15" src="" alt="税込・送料無料とポイントを示すLOWYAの価格"/><figcaption><b>LOWYA</b>：価格に「（税込）送料無料」、そのすぐ下に獲得ポイント（「800 pt」、アプリでは2倍）。</figcaption></figure></div>
 <p style="margin-top:12px"><b>Re:CENO</b>はカートボタンのすぐ下に、R PayとAmazon Payのロゴと「使えます」を表示しています。</p></div>
 <div class="prop"><h4>提案</h4><ul>
 <li>安心ブロック（指摘3）に支払い方法の行を設け、購入手続きで実際に使える方法と一致させる。</li>
 <li>PayPayやコンビニ払いがまだ使えない場合は、本社と相談する価値のある事業上の判断です。</li></ul></div>
-</div>
-</article>
-<!-- 8 -->
-<article class="finding" id="f8">
-<div class="f-head"><div class="f-no">8</div><div>
-<h3>レビューの強みが埋もれ、一部が翻訳されていない</h3>
-<div class="f-tags"><span class="tag">機能・コンテンツ</span><span class="tag">情報設計</span><span class="tag prio mid">優先度 中</span></div></div></div>
-<div class="f-body">
-<p class="where">Sumiの商品ページ · モバイル</p>
-<p>ここはマレオの確かな強みです。128件のレビューで評価4.8、星の評価分布、そして日本に合った投稿者の属性（年代、家族構成、部屋）です。ところがモバイルでは、レビューが始まるのは全12画面のうち約10.5画面目で、ブランドストーリーと比較表の後です。上の方でレビューを示すのは、価格の下にある小さなグレーの「4.8（128）」だけで、リンクもなく、最初の画面ではクーポンのバブルがその上に重なっています。属性は英語で、自分に近い人を探すのにも使えません。日本の購入者の86%が、購入の判断にレビューを参考にしています [5]。</p>
-<div class="shots"><figure><img data-img="16" src="" alt=""/><figcaption><span class="mk g">✓</span> 充実したレビューのまとめ。ただしモバイルでは約10画面下。</figcaption></figure>
-<figure><img data-img="17" src="" alt=""/><figcaption><span class="mk">8</span> 上の方にある評価はこれだけ：小さく、グレーで、リンクもない。</figcaption></figure></div>
-<div class="ref"><h4>日本でうまくいっている例</h4><p><b>LOWYA</b>はギャラリーの上に「★4.3 101件のレビュー」を置き、評価分布は約3.7画面目にあります。<b>Re:CENO</b>は250件・★4.9のレビューと評価分布を約3.2画面目に表示し、各レビューに投稿者の年代と家族構成（「30代　ご夫婦・子ども」）を示しています。</p></div>
-<div class="prop"><h4>提案</h4><ul>
-<li>上部に評価へのリンクを置き、安心ブロックのすぐ後にコンパクトな評価のまとめを置いて、すべてのレビューへリンクする。</li>
-<li>すでに集めている属性を使った家族構成、部屋、座り心地の絞り込みを、日本語のラベルで設ける。</li></ul></div>
-</div>
-</article>
-<!-- 9 -->
-<article class="finding" id="f9">
-<div class="f-head"><div class="f-no">9</div><div>
-<h3>視覚的なノイズが、特にモバイルで上質さを薄めている</h3>
-<div class="f-tags"><span class="tag">ビジュアル</span><span class="tag">情報設計</span><span class="tag prio high">優先度 高い</span></div></div></div>
-<div class="f-body">
-<p class="where">Sumiの商品ページ · モバイル</p>
-<p>最初の画面では、メイン写真に4色・4つのバッジ（黒のNEW、赤のSALE、黄色の人気No.1、緑のECO）、価格の周りに3つのピル（枠線の“Free Shipping”、赤の期間限定、青のメルマガのピル）があります。浮いている「10% OFF」のバブルが価格と評価を覆い、チャットボタンが支払いの行の末尾を覆っています。追従バーはメインボタンを繰り返すため、2画面目では同じ「カートに入れる」が2つ表示されます。表示から4秒後には、登録を促すポップアップがページを覆います。メルマガ登録の特典も2つが競合しています：お知らせバー、バブル、ポップアップの10% OFFと、購入エリアの3,000円OFFです。日本の上質なブランドは、要素を絞ることで上質さを伝えています。メッセージは1つ、購入までの導線も1つ、そして余白はたっぷりと取ります。</p>
-<div class="shots"><figure><img data-img="18" src="" alt=""/><figcaption><span class="mk">9</span> 最初の画面：4つのバッジ、価格周りの3つのピル、クーポンのバブルとチャットボタン、追従バー。</figcaption></figure>
-<figure><img data-img="19" src="" alt=""/><figcaption><span class="mk">9</span> 表示から4秒後の登録ポップアップ。</figcaption></figure></div>
-<div class="ref"><h4>日本でうまくいっている例</h4><p><b>LOWYA</b>は保証と配送条件を、価格の下に1つの落ち着いたスタイルのタグで表示しています（指摘3を参照）。また追従するカートバーは、購入者がメインボタンより下にスクロールしてから表示されます。</p></div>
-<div class="prop"><h4>提案</h4><ul>
-<li>写真のバッジは多くても1つ。プロモーションは浮いたバブルやポップアップではなく、テキストの1行で。</li>
-<li>オファーは一度に1つ、1か所で。</li>
-<li>プロモーション用のアクセントカラーは1色、タグのスタイルは落ち着いたもの1種類、プライマリボタンは1画面に1つ。</li>
-<li>追従バーは、メインボタンが画面外に出てから表示する。</li></ul>
-<p class="ask"><b>本社から「バブルで登録が増える」と言われた場合：</b>その可能性はありますが、判断が行われる画面で価格を覆っています。ボタンの下のテキスト1行にすれば、オファーを残したまま、ページの見やすさを取り戻せます。</p></div>
-</div>
-</article>
-<!-- 10 -->
-<article class="finding" id="f10">
-<div class="f-head"><div class="f-no">10</div><div>
-<h3>「自分に合うソファはどれ？」の入口がナビゲーションにない</h3>
-<div class="f-tags"><span class="tag">情報設計</span><span class="tag prio mid">優先度 中</span></div></div></div>
-<div class="f-body">
-<p class="where">モバイルメニュー · 商品ページ</p>
-<p>Sumi、Ren、Mioの3つのソファから選ぶ際の主な手助けはモデル比較ですが、メニューにはありません。ドロワーには3つが名前とNEW・SALEのタグだけで並び、違いを示すものがありません。比較表にたどり着けるのは、商品ページの約10画面目だけです。じっくり比べる日本の購入者は、比較や選び方の入口が最初の方にあることを期待します。</p>
-<div class="shots one"><figure><img data-img="20" src="" alt=""/><figcaption><span class="mk">10</span> ソファのメニュー：名前とタグだけで、比較や選び方の入口がない。</figcaption></figure></div>
-<div class="ref"><h4>日本でうまくいっている例</h4><p><b>ACTUS</b>はソファの選び方ガイド（「理想の暮らしをかなえるソファの選び方」）を公開し、トップページからリンクしています。<b>LOWYA</b>は商品ページに「こちらもよく比較されています」を表示し、<b>IKEA Japan</b>はカテゴリーのカードに各ソファの「硬さ」を言葉で示しています。</p></div>
-<div class="prop"><h4>提案</h4><ul>
-<li>ソファのメニューの一番上に「ソファを比べる・選び方」。</li>
-<li>メニューとすべてのカードに、モデルごとに固定の1行：座り心地 · 座面 · こんな方に。</li></ul></div>
 </div>
 </article>
 <!-- 11 -->
@@ -948,11 +1038,45 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <div class="f-body">
 <p class="where">Sumiの商品ページ</p>
 <p>日本の集合住宅では、大型家具を買う前に搬入経路（玄関、廊下、エレベーター）を確認するのが当たり前の手順です。マレオのサイズ表には組み立て後の寸法しかありません。梱包サイズも箱数も、搬入に必要な幅もなく、商品FAQの「玄関から搬入できますか？」への回答は「サイズ表をご確認ください。」だけで、答えのない表に戻されてしまいます。配送にお部屋への運び入れが含まれるかどうかも書かれていません。</p>
-<div class="shots one"><figure><img data-img="21" src="" alt=""/><figcaption><span class="mk">11</span> サイズ表：組み立て後の寸法のみで、梱包サイズがない。</figcaption></figure></div>
+<div class="shots"><figure><img data-img="21" src="" alt="組み立て後の寸法だけのサイズ表"/><figcaption><span class="mk">11</span> サイズ表：組み立て後の寸法のみで、梱包サイズがない。</figcaption></figure>
+<figure><img data-img="27" src="" alt="搬入に関するFAQの回答"/><figcaption><span class="mk">11</span> 搬入に関するFAQの回答は「サイズ表をご確認ください。」だけ。</figcaption></figure></div>
 <div class="ref"><h4>日本でうまくいっている例</h4><p><b>Re:CENO</b>はカートボタンのすぐ下に「搬入経路を確認する」を置き、「梱包サイズ 幅 185cm × 奥行き 105cm × 高さ 48cm」を記載し、配送に「お部屋への運び入れ／梱包材持ち帰り」が含まれることを明記しています。<b>LOWYA</b>は複数の箱で届く商品に価格の下で「複数梱包商品」のタグを付け、梱包サイズと搬入経路の注意書きを示しています。</p></div>
 <div class="prop"><h4>提案</h4><ul>
 <li>サイズの選択肢の隣に「梱包サイズ・箱数・搬入に必要な幅」を置き、搬入経路の確認ガイドへリンクする。</li>
 <li>配送に含まれる範囲（玄関先かお部屋まで）を明記し、搬入に関するFAQにきちんと答える。</li></ul></div>
+</div>
+</article>
+<h3>ソファを比べるとき</h3>
+<!-- 8 -->
+<article class="finding" id="f8">
+<div class="f-head"><div class="f-no">8</div><div>
+<h3>レビューの強みが埋もれ、一部が翻訳されていない</h3>
+<div class="f-tags"><span class="tag">機能・コンテンツ</span><span class="tag">情報設計</span><span class="tag prio mid">優先度 中</span></div></div></div>
+<div class="f-body">
+<p class="where">Sumiの商品ページ · モバイル</p>
+<p>ここはマレオの確かな強みです。128件のレビューで評価4.8、星の評価分布、そして日本に合った投稿者の属性（年代、家族構成、部屋）です。ところがモバイルでは、レビューが始まるのは約12画面分あるページの終わり近く、約11.5画面目で、ブランドストーリーと比較表の後です。上の方でレビューを示すのは、価格の下にある小さなグレーの「4.8（128）」だけで、リンクもなく、最初の画面ではクーポンのバブルがその上に重なっています。属性は英語で、自分に近い人を探すのにも使えません。日本の購入者の86%が、購入の判断にレビューを参考にしています [5]。</p>
+<div class="shots"><figure><img data-img="16" src="" alt="評価の分布があるレビューのまとめ"/><figcaption><span class="mk g">✓</span> 充実したレビューのまとめ。ただしモバイルでは約10画面下。</figcaption></figure>
+<figure><img data-img="17" src="" alt="ページ上部の小さくグレーの評価"/><figcaption><span class="mk">8</span> 上の方にある評価はこれだけ：小さく、グレーで、リンクもない。</figcaption></figure></div>
+<div class="ref"><h4>日本でうまくいっている例</h4><p><b>LOWYA</b>はギャラリーの上に「★4.3 101件のレビュー」を置き、評価分布は約4.7画面目にあります。<b>Re:CENO</b>は250件・★4.9のレビューと評価分布を約4.2画面目に表示し、各レビューに投稿者の年代と家族構成（「30代　ご夫婦・子ども」）を示しています。</p></div>
+<div class="prop"><h4>提案</h4><ul>
+<li>上部に評価へのリンクを置き、安心ブロックのすぐ後にコンパクトな評価のまとめを置いて、すべてのレビューへリンクする。</li>
+<li>すでに集めている属性を使った家族構成、部屋、座り心地の絞り込みを、日本語のラベルで設ける。</li></ul></div>
+</div>
+</article>
+<!-- 10 -->
+<article class="finding" id="f10">
+<div class="f-head"><div class="f-no">10</div><div>
+<h3>「自分に合うソファはどれ？」の入口がナビゲーションにない</h3>
+<div class="f-tags"><span class="tag">情報設計</span><span class="tag prio mid">優先度 中</span></div></div></div>
+<div class="f-body">
+<p class="where">モバイルメニュー · 商品ページ</p>
+<p>Sumi、Ren、Mioの3つのソファから選ぶ際の主な手助けはモデル比較ですが、メニューにはありません。ドロワーには3つが名前とNEW・SALEのタグだけで並び、違いを示すものがありません。比較表にたどり着けるのは、商品ページの約11画面目だけです。じっくり比べる日本の購入者は、比較や選び方の入口が最初の方にあることを期待します。</p>
+<div class="shots"><figure><img data-img="20" src="" alt="名前とタグだけのソファのメニュー"/><figcaption><span class="mk">10</span> ソファのメニュー：名前とタグだけで、比較や選び方の入口がない。</figcaption></figure>
+<figure><img data-img="26" src="" alt="比較表のない追従ページ内リンク"/><figcaption><span class="mk">10</span> 追従するページ内リンク（Q&amp;A / 口コミ / 詳細）にも比較表がない。</figcaption></figure></div>
+<div class="ref"><h4>日本でうまくいっている例</h4><p><b>ACTUS</b>はソファの選び方ガイド（「理想の暮らしをかなえるソファの選び方」）を公開し、トップページからリンクしています。<b>LOWYA</b>は商品ページに「こちらもよく比較されています」を表示し、<b>IKEA Japan</b>はカテゴリーのカードに各ソファの「硬さ」を言葉で示しています。</p></div>
+<div class="prop"><h4>提案</h4><ul>
+<li>ソファのメニューの一番上に「ソファを比べる・選び方」。</li>
+<li>メニューとすべてのカードに、モデルごとに固定の1行：座り心地 · 座面 · こんな方に。</li></ul></div>
 </div>
 </article>
 <!-- 12 -->
@@ -978,10 +1102,12 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <div class="seg" style="left:31%;width:5%;background:var(--deep)"></div>
 <div class="seg" style="left:36%;width:22%;background:var(--border-strong);color:var(--text)">ストーリーは1つ</div>
 <div class="seg" style="left:58%;width:10%;background:var(--border-strong);color:var(--text)">詳細</div></div></div>
-<div class="scale"><span>0</span><span>3</span><span>6</span><span>9</span><span>12画面</span></div>
+<div class="scale"><span>1画面目</span><span>4</span><span>7</span><span>10</span><span>13</span></div>
 </div>
-<p style="font-size:13px;color:var(--text-2)">現在のページでの計測値：ボタンは1.3画面目、比較表は10.1画面目から、レビューは10.5画面目から、ページ全体は12.1画面。提案のバーは目安です。</p>
-<div class="ref"><h4>日本でうまくいっている例</h4><p><b>LOWYA</b>は価格、選択肢、お届け日、店舗の在庫確認、カートボタンを2.4画面以内に収め、レビューのまとめは約3.7画面目からです。<b>Re:CENO</b>は約3.2画面目でレビューのまとめに到達します。</p></div>
+<p style="font-size:13px;color:var(--text-2)">現在のページでの計測値（ページの先頭を1画面目とする）：ボタンは2.3画面目、比較表は11.1画面目から、レビューは11.5画面目から、ページ全体は12.1画面分。提案のバーは目安です。</p>
+<div class="shots"><figure><img data-img="28" src="" alt="アコーディオンの後に始まるブランドストーリー"/><figcaption><span class="mk">12</span> 5つのアコーディオンの後にブランドストーリーが始まり、比較表まで7セクション・8.3画面分続く。</figcaption></figure>
+<figure><img data-img="29" src="" alt="6つ目のストーリーで繰り返される訴求"/><figcaption><span class="mk">12</span> 6つ目のストーリーのセクションで、再び「究極の座り心地」。</figcaption></figure></div>
+<div class="ref"><h4>日本でうまくいっている例</h4><p><b>LOWYA</b>は価格、選択肢、お届け日、店舗の在庫確認、カートボタンを2.4画面以内に収め、レビューのまとめは約4.7画面目からです。<b>Re:CENO</b>は約4.2画面目でレビューのまとめに到達します。</p></div>
 <div class="prop"><h4>提案：商品ページの順序</h4>
 <ol class="order">
 <li><b>購入エリア</b><span>評価、商品名、価格（税込）、座り心地の尺度、幅と価格つきのサイズ、搬入サイズ、購入ボタン</span></li>
@@ -993,6 +1119,7 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 </ol></div>
 </div>
 </article>
+<h3>疑問を解決したいとき</h3>
 <!-- 13 -->
 <article class="finding" id="f13">
 <div class="f-head"><div class="f-no">13</div><div>
@@ -1001,13 +1128,15 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <div class="f-body">
 <p class="where">サイト内検索 · モバイル · 2026年11月18日に検証</p>
 <p>日本の購入者は、お店に問い合わせる前に自分で疑問を解決しようとします。マレオでは、サービスに関する質問を検索しても商品が返ってきます。「返品」「配送」「ペイペイ」のいずれも同じ3商品が表示され、規約やヘルプのコンテンツは出てきません。FAQは外部のヘルプセンターにあり（フッターのリンクには外部リンクのアイコンが付いています）、検索からはたどり着けません。モバイルでは、検索はメニューのドロワーの中にしかありません。</p>
-<div class="shots"><figure><img data-img="22" src="" alt=""/><figcaption><span class="mk">13</span> 「返品」で表示されるのは商品一覧で、返品規約ではない。</figcaption></figure>
+<div class="shots"><figure><img data-img="22" src="" alt="「返品」の検索結果に並ぶ商品"/><figcaption><span class="mk">13</span> 「返品」で表示されるのは商品一覧で、返品規約ではない。</figcaption></figure>
 <div><div class="scroll"><table class="tbl">
 <tr><th>検索語</th><th>表示される結果</th></tr>
 <tr><td>返品</td><td class="bad">3商品、規約ページなし</td></tr>
 <tr><td>配送</td><td class="bad">3商品、配送情報なし</td></tr>
 <tr><td>ペイペイ</td><td class="bad">3商品、支払いについての回答なし</td></tr>
 </table></div></div></div>
+<div class="shots"><figure><img data-img="30" src="" alt="メニュー、アカウント、カートのアイコンが並ぶヘッダー"/><figcaption><span class="mk">13</span> ヘッダーにはメニュー、アカウント、カートのみ。検索アイコンはない。</figcaption></figure>
+<figure><img data-img="31" src="" alt="メニューのドロワーの中の検索ボックス"/><figcaption><span class="mk">13</span> 検索はメニューのドロワーの中にある。</figcaption></figure></div>
 <div class="ref"><h4>日本でうまくいっている例</h4><p><b>IKEA Japan</b>：「返品」で検索すると「0 製品と114 コンテンツの結果」が表示され、最初に「返品 カスタマーサービス」、次に「返品・交換・キャンセル」が出てきます。<b>LOWYA</b>は自社のメニューのご利用ガイドに、配送について、お支払い方法、返品・交換、よくあるご質問をまとめており、ヘルプのコンテンツが外部ツールではなくサイトの一部になっています。</p></div>
 <div class="prop"><h4>提案</h4><ul>
 <li>FAQと規約のページを検索結果に含め、サービスに関する語（返品、配送、送料、支払い、保証、搬入）では商品より上に表示する。</li>
@@ -1015,10 +1144,33 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <li>モバイルのヘッダーに検索アイコンを表示する。</li></ul></div>
 </div>
 </article>
+<h3 id="further">その他の指摘</h3>
+<p class="small">主要な指摘に統合しなかった、構造に関する項目です。日本に固有のものではありませんが、それぞれが上の指摘の妨げになっており、どれも範囲を限定して直せます。残りの仕上げの項目は付録A2にあります。</p>
+<div class="scroll"><table class="tbl more">
+<tr><th>指摘</th><th style="width:22%">場所</th><th style="width:90px">優先度</th><th style="width:120px">関連</th></tr>
+<tr><td>「よくある質問」から始まる、階層のない5つのアコーディオン。座り心地は英語の見出しの「Specifications」の中にあり、「保証」は1行のみ。すべての商品ページで固定の5グループにし、購入に関する質問を先にする。</td><td>Sumiの商品ページ · アコーディオン</td><td><span class="dot low">低</span></td><td><a href="#f4">指摘4</a>、<a href="#f12">12</a></td></tr>
+<tr><td>追従するページ内リンクが逆順（Q&amp;A / 口コミ / 詳細）で、比較表がない。ページの順序どおりにし、比較表も含める。</td><td>Sumiの商品ページ · 追従するリンク</td><td><span class="dot low">低</span></td><td><a href="#f10">指摘10</a></td></tr>
+<tr><td>商品FAQの回答が別の場所へ誘導している（「詳しくはヘルプセンターをご覧ください」「サイズ表をご確認ください」）。返品条件、搬入、お届け日はページ上で答える。</td><td>Sumiの商品ページ · FAQ</td><td><span class="dot low">低</span></td><td><a href="#f3">指摘3</a>、<a href="#f11">11</a></td></tr>
+<tr><td>メインボタンの「カートに入れる」が返品保証に触れていない。補足の1行を追加する（「60日間返品保証つき」）。</td><td>購入エリア</td><td><span class="dot low">低</span></td><td><a href="#f3">指摘3</a></td></tr>
+<tr><td>1つの商品ページにⓘが10個（特長、支払い、硬さ、サービスのピル）あり、重要な情報もそれぞれタップが必要。重要な1行はそのまま表示し、詳細はタップで見せる。IA分析のIA-9を参照。</td><td>購入エリア</td><td><span class="dot low">低</span></td><td><a href="#f3">指摘3</a></td></tr>
+</table></div>
+</section>
+<!-- DIRECTIONS -->
+<section id="directions">
+<div class="sec-head"><div class="no">05</div><div><h2>改善の方向性</h2>
+<p class="lead">指摘は3つの方向性にまとまります。次のステップと同じ3つです。それぞれを、コペンハーゲンのデザインチームへの1つの作業として依頼できます。</p></div></div>
+<div class="sec-body">
+<ol class="order">
+<li><b>ローカライズの層</b><span>日本語の組み方、改行、文言を日本語として整える。Jostの後に和文書体を加える<code>:lang(ja)</code>のCSSの層、文節を考慮した改行、すべてのUI文言とレビューウィジェットのネイティブによる見直し。指摘1、2、6。</span></li>
+<li><b>判断の支援</b><span>慎重な購入者が確認することを、ボタンの近くに置く。お届け目安、返品、保証、支払い方法を示す常に見える安心ブロック、幅と価格を添えたサイズ、言葉で示す座り心地、梱包サイズ、家族構成や部屋で絞り込めるレビュー。指摘3、4、5、7、8、11。</span></li>
+<li><b>上質な構成</b><span>落ち着いた最初の画面と、判断の流れに沿ったページの順序。バッジと特典は1つずつ、ブランドストーリーより前にレビューと比較表、ソファのメニューの一番上に「ソファを比べる・選び方」、サービスに関する質問に答えるサイト内検索。指摘9、10、12、13。</span></li>
+</ol>
+<p class="small">その他の指摘のうち、アコーディオン、FAQの回答、ボタンの補足の1行、ⓘは「判断の支援」に、追従するページ内リンクは「上質な構成」に含まれます。</p>
+</div>
 </section>
 <!-- CROSS-CHECK -->
 <section id="crosscheck">
-<div class="sec-head"><div class="no">05</div><div><h2>グローバルブランドとの比較</h2>
+<div class="sec-head"><div class="no">06</div><div><h2>グローバルブランドとの比較</h2>
 <p class="lead">これらの指摘が日本の慣習なのか、単なる家具小売の習慣なのかを確かめるため、家具以外で成熟した日本語サイトを持つグローバルブランド3社（Apple、Dyson、Nike）で同じ点を確認しました。ほとんどの主張は当てはまります。2点は調整が必要だったため、指摘をそれに合わせて修正しています。</p></div></div>
 <div class="sec-body">
 <div class="scroll"><table class="tbl">
@@ -1040,7 +1192,7 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 </section>
 <!-- NEXT -->
 <section id="next">
-<div class="sec-head"><div class="no">06</div><div><h2>次のステップ</h2>
+<div class="sec-head"><div class="no">07</div><div><h2>次のステップ</h2>
 <p class="lead">ほとんどの変更は、テーマのCSS、コンテンツ、小さなコンポーネントで対応できます。3つのステップを提案します。いずれもマレオ自身のA/Bテストで検証できます。</p></div></div>
 <div class="sec-body">
 <div class="scroll"><table class="tbl">
@@ -1069,20 +1221,16 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 </table></div>
 <p style="font-size:14px">そのほか：商品画像8枚のうち7枚に<code>alt</code>テキストがありません。メニュー、アカウント、カートのアイコンは23〜24pxのSVGでボタンではないため、キーボードで操作できず、44 × 44pxのターゲットサイズにも届きません。10個のⓘアイコンにはアクセシブルな名前がありません。マレオのデザインシステムにはすでに補助テキストの色（#777165、4.54 : 1で基準を満たす）が定義されており、このグレーと置き換えられます。</p>
 <h3>A2 · 構造と仕上げ</h3>
+<p style="font-size:14px">主要な指摘の妨げになっている構造上の5項目は、<a href="#further">その他の指摘</a>にまとめています。</p>
 <div class="scroll"><table class="tbl">
 <tr><th style="width:44%">課題</th><th>提案</th></tr>
-<tr><td>「よくある質問」から始まる、階層のない5つのアコーディオン。座り心地は英語の見出しの「Specifications」の中。「保証」は1行のみ</td><td>すべての商品ページで固定の5グループ、購入に関する質問を先に</td></tr>
 <tr><td>モデル比較では硬さがx/5の数字だけで、おすすめがない</td><td>座り心地（言葉）→ 座面 → サイズ → 価格 → こんな方に</td></tr>
 <tr><td>メルマガの特典が2つ（10%と3,000円）、4か所に表示：お知らせバー、ポップアップ、浮いたバブル、購入エリアのピル</td><td>特典は1つ、表示は1か所に</td></tr>
 <tr><td>サービスのピルの列が画面の端からはみ出す</td><td>画面幅に収まる行に（指摘3）</td></tr>
-<tr><td>追従するページ内リンクが逆順（Q&amp;A / 口コミ / 詳細）で、比較表がない</td><td>ページの順序どおりにし、比較表も含める</td></tr>
-<tr><td>商品FAQの回答が別の場所へ誘導している（「詳しくはヘルプセンターをご覧ください」「サイズ表をご確認ください」）</td><td>ページ上で答える：返品条件、搬入、お届け日</td></tr>
 <tr><td>チャットボタンが追従バーと支払いの行に重なり、10% OFFのバブルが価格を覆っている</td><td>チャットは安心ブロックと追従バーに。浮いた要素はなくす</td></tr>
 <tr><td>追従バーがメインボタンと同時に表示される</td><td>メインボタンが画面外に出てから表示する</td></tr>
 <tr><td>ブランドストーリーで同じ訴求を繰り返している（「究極の座り心地」「ふんわりやわらか」）</td><td>ストーリーは1つ、各訴求は1回ずつ</td></tr>
 <tr><td>ストーリー内の4つのタイルで画像が表示されていない</td><td>素材を確認する</td></tr>
-<tr><td>メインボタンの「カートに入れる」が返品保証に触れていない</td><td>補足の1行を追加（「60日間返品保証つき」）</td></tr>
-<tr><td>1つの商品ページにⓘが10個（特長、支払い、硬さ、サービスのピル）。重要な情報もそれぞれタップが必要</td><td>重要な1行はそのまま表示し、詳細はタップで。IA分析のIA-9を参照</td></tr>
 </table></div>
 <h3>A3 · 範囲の限界と確認事項</h3>
 <div class="grid2">
@@ -1139,7 +1287,7 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 </div>
 </header>
 <nav class="toc"><div class="wrap">
-<a href="#overview">Overview</a><a href="#summary">Summary</a><a href="#context">Japanese market</a><a href="#findings">Findings 1–13</a><a href="#works">What works</a><a href="#crosscheck">Global cross-check</a><a href="#next">Next steps</a><a href="#appendix">Appendix</a>
+<a href="#overview">Overview</a><a href="#summary">Summary</a><a href="#context">Japanese market</a><a href="#findings">Findings 1–13</a><a href="#works">What works</a><a href="#directions">Directions</a><a href="#crosscheck">Global cross-check</a><a href="#next">Next steps</a><a href="#appendix">Appendix</a>
 </div></nav>
 <main class="wrap">
 <!-- OVERVIEW -->
@@ -1147,14 +1295,19 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <div class="sec-head"><div class="no">01</div><div><h2>Overview</h2>
 <p class="lead">Mareo's design, photography and service offer (60-day returns guarantee, free delivery with a date choice, free fabric samples) are strong. The Japanese site, though, is the Danish Shopify template with translated text. The Japanese layer was never designed: how Japanese text is set, the information Japanese shoppers check before buying, and how choices and prices are presented.</p></div></div>
 <div class="sec-body">
+<div class="screens">
+<figure><img src="data:," alt="Sumi product page, first screen on a phone"/><figcaption>Sumi product page<small>with the header · first screen at 390 × 844</small></figcaption></figure>
+<figure><img src="data:," alt="Menu drawer with the search box"/><figcaption>Menu<small>drawer with the search box</small></figcaption></figure>
+<figure><img src="data:," alt="Search results for 返品"/><figcaption>Search<small>results for <span lang="ja">「返品」</span></small></figcaption></figure>
+</div>
 <p>This review deliberately looks at the site <b>through a Japanese-market lens</b>. It isn't a generic heuristic audit. We kept a finding in the main section only when the issue is specific to Japanese shoppers, Japanese language or Japanese e-commerce conventions, and when a Japanese site can be shown doing it better. General usability and accessibility issues are listed separately in the appendix.</p>
-<div class="scroll"><table class="tbl">
+<div class="scroll"><table class="tbl persp">
 <tr><th style="width:200px">Perspective</th><th>What we looked at</th></tr>
 <tr><td><b>情報設計</b><br/><small>Information architecture</small></td><td>Navigation, page-to-page journey (遷移), page order, and where decision information sits relative to the purchase button</td></tr>
 <tr><td><b>機能・コンテンツ</b><br/><small>Functionality and content</small></td><td>Delivery, payment, review and spec information Japanese shoppers expect; naturalness of the Japanese copy</td></tr>
 <tr><td><b>ビジュアル</b><br/><small>Visual design</small></td><td>Japanese typography and line breaking; the visual cues that read as premium to a Japanese audience</td></tr>
 </table></div>
-<p class="small" style="font-size:13px;color:var(--text-2)">Priority: <span class="dot high">高い</span> directly affects the purchase decision or how the brand is perceived in Japan · <span class="dot mid">中</span> clear friction, lower reach. Red markers on screenshots carry the finding number. Green labels mark patterns that already work.</p>
+<p class="small" style="font-size:13px;color:var(--text-2)">Priority: <span class="dot high">高い</span> directly affects the purchase decision or how the brand is perceived in Japan · <span class="dot mid">中</span> clear friction, lower reach · <span class="dot low">低</span> a contained structure or polish item, listed under Further findings and in A2. Red markers on screenshots carry the finding number. Green labels mark patterns that already work.</p>
 </div>
 </section>
 <!-- SUMMARY -->
@@ -1181,6 +1334,13 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <li><span class="n">2</span><a href="#f2">Words and product names break mid-word</a><span class="dot high">高い</span></li>
 <li><span class="n">9</span><a href="#f9">Visual noise dilutes the premium feel, especially on mobile</a><span class="dot high">高い</span></li></ul></td></tr>
 </table></div>
+<h3>Top priorities</h3>
+<ol class="order">
+<li><b>Show delivery, returns and payment at the button</b><span>Finding 3, with 7. Turn the four ⓘ pills into a visible trust block with an arrival estimate, return conditions and payment methods, as LOWYA and IKEA Japan do.</span></li>
+<li><b>Set Japanese as Japanese</b><span>Findings 1, 2 and 6. One <code>:lang(ja)</code> CSS layer with a Japanese face and no negative tracking, phrase-aware line breaks, and a native review of every string.</span></li>
+<li><b>Show what each choice means</b><span>Findings 5 and 4. Sizes with width and price, named colours, and seat firmness in words that match the spec and the reviews.</span></li>
+<li><b>Calm the first screen</b><span>Finding 9. One badge, one offer as a text line, no floating bubble or pop-up, and the sticky bar only after the main button scrolls away.</span></li>
+</ol>
 <h3 id="works">What already works, and should be kept</h3>
 <p style="font-size:14px">Recommendations shouldn't put these at risk. Several are already well suited to Japan.</p>
 <div class="grid2">
@@ -1193,7 +1353,7 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <li>The size table includes seat height and weight, two figures Japanese buyers check for floor-level living and moving.</li></ul></div>
 <div class="panel"><h4>SOUND UI FOUNDATIONS</h4><ul>
 <li>A consistent button system: one navy primary colour, pill shape, clear primary vs secondary styles.</li>
-<li>A short path to buy: the button sits at 1.3 screens on mobile, with size preselected, and a sticky purchase bar.</li>
+<li>A short path to buy: the button sits at screen 2.3 on mobile, with size preselected, and a sticky purchase bar.</li>
 <li>Breadcrumbs on the product page.</li>
 <li>Service pills under the button on mobile (finding 3 is about extending them, not inventing them).</li>
 <li>A model comparison table exists for Sumi, Ren and Mio (finding 12 is about where it sits).</li>
@@ -1214,6 +1374,23 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <div><b>55.2%</b><span>use date/time-specified delivery; over 60% of women in their 40s–60s</span><em>MyVoice, n=11,420 [3]</em></div>
 <div><b>1.5–2.0</b><span>line height implied by the W3C Japanese text-layout standard (line gap ½–1em)</span><em>W3C JLReq §2.4.2 [7]</em></div>
 </div>
+<h3 id="compare">Side by side: the sofa product page</h3>
+<p class="small">What this review recorded on each Japanese furniture site, read live on 18 November 2026 (Mareo re-checked the same day). Positions count the top of the page as screen 1. “—” means the review didn't record that point for the site, not that the site lacks it. Each Mareo cell links to its finding.</p>
+<div class="scroll"><table class="tbl cmp7">
+<tr><th>Element</th><th>Mareo JP · Sumi</th><th>LOWYA</th><th>unico</th><th>Re:CENO</th><th>ACTUS</th><th>IKEA Japan</th><th>NOYES</th></tr>
+<tr><td>Delivery date near the button</td><td class="bad"><a href="#f3">No date: <span lang="ja">「ご注文確認メールにてお知らせ」</span></a></td><td class="ok">For the shopper's postcode, <span lang="ja">「お届け予定日：11月25日(水)」</span> above the cart button</td><td class="ok"><span lang="ja">「お届け日の目安」</span> directly under the button</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Returns at the button</td><td class="bad"><a href="#f3">An ⓘ pill; conditions on an external help centre</a></td><td class="ok">Guarantee and delivery conditions as tags above the cart button</td><td>—</td><td>—</td><td>—</td><td class="ok"><span lang="ja">「365日以内であれば、全額返金いたします」</span> under the cart button</td><td>—</td></tr>
+<tr><td>Payment and points near the price</td><td class="bad"><a href="#f7">Card instalments only</a></td><td class="ok">Points earned under the price (800 pt)</td><td>—</td><td class="ok">R Pay and Amazon Pay logos under the cart button</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Seat firmness</td><td class="bad"><a href="#f4">A <span lang="ja">「硬さ 4 / 5」</span> bar above copy that says <span lang="ja">「ふんわりやわらか」</span></a></td><td>—</td><td class="ok">Seat and back bars on a やわらかめ / 普通 / 硬め scale</td><td>—</td><td>—</td><td class="ok"><span lang="ja">「硬さ」</span> in words on sofa cards</td><td class="ok"><span lang="ja">「やや硬め」</span>, with a dot meter for seat and back</td></tr>
+<tr><td>Options show what they change</td><td class="bad"><a href="#f5">Size names only; colours unnamed</a></td><td class="ok">Price and stock on every colour tile</td><td>—</td><td>—</td><td class="ok">Spec cards with size and price</td><td>—</td><td>—</td></tr>
+<tr><td>Packed size and carry-in</td><td class="bad"><a href="#f11">Assembled dimensions only</a></td><td class="ok"><span lang="ja">「複数梱包商品」</span> tag; packed size with a 搬入経路 note</td><td>—</td><td class="ok">Packed size, <span lang="ja">「搬入経路を確認する」</span> under the button, delivery into the room</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Reviews</td><td class="bad"><a href="#f8">From screen 11.5; the rating near the top is small and unlinked</a></td><td class="ok">Rating above the gallery; histogram at about screen 4.7</td><td>—</td><td class="ok">250 reviews at ★4.9, histogram at about screen 4.2; age and household on each review</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Decision content</td><td class="bad"><a href="#f12">Button at screen 2.3, then 8.3 screens of brand story</a></td><td class="ok">Price, options, delivery date and store check, then the cart button by screen 3.5</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Help choosing a model</td><td class="bad"><a href="#f10">Comparison at about screen 11; not in the menu</a></td><td class="ok"><span lang="ja">「こちらもよく比較されています」</span> on product pages</td><td>—</td><td>—</td><td class="ok">Sofa buying guide linked from the homepage</td><td class="ok"><span lang="ja">「硬さ」</span> in words on category cards</td><td>—</td></tr>
+<tr><td>Line breaks</td><td class="bad"><a href="#f2"><code>line-break: anywhere</code> on the product name</a></td><td><code>word-break: break-all</code> on product text</td><td class="ok">Feature headings broken at phrase boundaries by hand</td><td><code>word-break: break-all</code> on product text</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Help in search and the menu</td><td class="bad"><a href="#f13"><span lang="ja">「返品」</span> returns 3 products</a></td><td class="ok">Help pages under ご利用ガイド in its own menu</td><td>—</td><td>—</td><td>—</td><td class="ok"><span lang="ja">「返品」</span> returns 114 content results, customer service first</td><td>—</td></tr>
+<tr><td>Promotions and the sticky bar</td><td class="bad"><a href="#f9">Four badges, three pills, a coupon bubble, a pop-up after 4 s; the sticky bar shows with the main button</a></td><td class="ok">Tags in one neutral style; the sticky cart bar only after the main button</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</table></div>
 <h3>Japanese typography: Mareo against Japanese benchmarks</h3>
 <div class="scroll"><table class="tbl">
 <tr><th>Site</th><th>Font stack (first entries)</th><th>Body text</th><th>Letter-spacing</th></tr>
@@ -1230,7 +1407,9 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <!-- FINDINGS -->
 <section id="findings">
 <div class="sec-head"><div class="no">04</div><div><h2>Findings</h2>
-<p class="lead">Ordered by where shoppers meet them: how the text reads, what they need at the purchase button, how they choose, and how the site feels as a whole.</p></div></div>
+<p class="lead">Grouped by where shoppers meet them: reading the page, at the purchase button, choosing between sofas, and looking for answers. Findings keep their numbers, so 6, 9 and 11 sit with the group they belong to.</p></div></div>
+<p class="howto"><b>How to read a finding:</b> where it occurs, the issue and why it matters to Japanese shoppers, the marked evidence, a Japanese site that does it well, then the proposal and, where HQ may push back, an answer. Screenshots are from the store's pages at 390 px.</p>
+<h3>Reading the page</h3>
 <!-- 1 -->
 <article class="finding" id="f1">
 <div class="f-head"><div class="f-no">1</div><div>
@@ -1239,7 +1418,8 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <div class="f-body">
 <p class="where">Site-wide · mobile</p>
 <p>The only declared fonts are Jost, Helvetica Neue and Arial, all Latin typefaces. Every kana and kanji falls back to whatever the device has: Hiragino on Apple devices, Yu Gothic or Meiryo on Windows (Yu Gothic Regular renders thin and faint there [8]), Noto on Android. On top of that, Japanese is tracked at −0.03em (−0.42px on body copy) and the product name at −0.05em (−1.65px), a Latin display technique that squeezes full-width characters together. Body copy runs at line-height 1.3, the product name at 1.12. Japanese readers perceive this as cramped and “translated” without knowing why. Every Japanese benchmark we measured declares a Japanese face, and none of them uses negative tracking on Japanese (section 03).</p>
-<div class="shots one"><figure><img src="data:," alt=""/><figcaption><span class="mk">1</span> Negative tracking and line-height 1.3 on the brand story. Sumi product page, mobile.</figcaption></figure></div>
+<div class="shots"><figure><img src="data:," alt="Brand story text set with negative tracking"/><figcaption><span class="mk">1</span> Negative tracking and line-height 1.3 on the brand story. Sumi product page, mobile.</figcaption></figure>
+<figure><img src="data:," alt="Third story section: heading and copy set tight"/><figcaption><span class="mk">1</span> The third story section: the heading at line-height 1.15 and −0.05em, the copy at 1.3 and −0.03em.</figcaption></figure></div>
 <div class="ref"><h4>DONE RIGHT IN JAPAN</h4>
 <ul><li><b>IKEA Japan</b> keeps its global design system and adds Noto Sans JP after its brand font, with normal tracking. It's the clearest precedent that localising type doesn't break a global brand.</li>
 <li><b>unico</b> sets body copy in Noto Sans JP at 14px with line-height up to 1.8 and +0.6px tracking.</li></ul></div>
@@ -1258,14 +1438,50 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <div class="f-body">
 <p class="where">Product name and headings · mobile</p>
 <p>Japanese has no spaces, so browsers break lines anywhere unless told otherwise, and the product name is explicitly set to <code>line-break: anywhere</code>. On a 390px phone the name reads <span lang="ja">「マレオ スクエアアームソ／ファ」</span>, leaving <span lang="ja">「ファ」</span> alone at the start of a line, and the first story heading splits a word as <span lang="ja">「もっと自／由に。」</span>. For a premium brand these are the most visible signs of a translated site.</p>
-<div class="shots"><figure><img src="data:," alt=""/><figcaption><span class="mk">2</span> <span lang="ja">「スクエアアームソ／ファ」</span>, mobile.</figcaption></figure>
-<figure><img src="data:," alt=""/><figcaption><span class="mk">2</span> <span lang="ja">「もっと自／由に。」</span> in the first story heading, mobile.</figcaption></figure></div>
+<div class="shots"><figure><img src="data:," alt="Product name breaking as スクエアアームソ／ファ"/><figcaption><span class="mk">2</span> <span lang="ja">「スクエアアームソ／ファ」</span>, mobile.</figcaption></figure>
+<figure><img src="data:," alt="Story heading breaking as もっと自／由に。"/><figcaption><span class="mk">2</span> <span lang="ja">「もっと自／由に。」</span> in the first story heading, mobile.</figcaption></figure></div>
 <div class="ref"><h4>DONE RIGHT IN JAPAN</h4><p><b>unico</b> breaks its feature headings at phrase boundaries by hand (<span lang="ja">「自由に組み合わせて楽しめる／軽やかな印象のモジュールソファ」</span>). It isn't universal: LOWYA and Re:CENO set <code>word-break: break-all</code> on product text. Japanese typesetting has standard line-breaking rules (JLReq 禁則処理 [7]).</p></div>
 <div class="prop"><h4>PROPOSAL</h4><ul>
 <li><code>word-break: auto-phrase</code> on headings, product names, pills and chips (Chrome/Edge), with BudouX or <code>&lt;wbr&gt;</code> as fallback for Safari; remove <code>line-break: anywhere</code> from the name.</li>
 <li><code>white-space: nowrap</code> on short option labels such as size names.</li></ul></div>
 </div>
 </article>
+<!-- 6 -->
+<article class="finding" id="f6">
+<div class="f-head"><div class="f-no">6</div><div>
+<h3>Machine-translated and English strings</h3>
+<div class="f-tags"><span class="tag">機能・コンテンツ <small>Content</small></span><span class="tag prio high">優先度 高い</span></div></div></div>
+<div class="f-body">
+<p class="where">Site-wide · announcement bar, product copy, accordions, review widget</p>
+<p>Small strings show the site was translated rather than written in Japanese. The line above the name, <span lang="ja">「【Best Seller】あなたのリビングに究極の快適さをもたらし、最高のリラックス体験をさせます。」</span>, is a literal translation, and <span lang="ja">「させます」</span> reads as if the sofa is ordering the shopper to relax. English stays in the announcement bar (“Newsletter登録で10%OFF ｜ Free Shipping”), a feature label (“Height Adjustable”), the price pill (“Free Shipping”), an accordion (“Specifications”), the FAQ heading (“FAQs”), and the whole review widget: “128 reviews”, “Comfy / Looks / Price / Feels firm”, “Newest / Top rated / Photos”, “Customer” and the reviewer attributes (“Age: 30s · Household: 2 people”). The first review shown is in English. Japanese buyers read these as a sign of care, or of its absence, which affects trust in a 100,000円+ purchase.</p>
+<div class="shots"><figure><img src="data:," alt="Translated tagline and the English label Height Adjustable"/><figcaption><span class="mk">6</span> The translated tagline and “Height Adjustable”.</figcaption></figure>
+<div style="display:grid;gap:16px"><figure><img src="data:," alt="Announcement bar mixing English and Japanese"/><figcaption><span class="mk">6</span> The announcement bar mixes English and Japanese.</figcaption></figure>
+<figure><img src="data:," alt="Review widget with English labels and tabs"/><figcaption><span class="mk">6</span> English labels, tabs and attributes in the review widget.</figcaption></figure></div></div>
+<div class="prop"><h4>PROPOSAL</h4><ul>
+<li>A one-off native review of every UI string and the review widget's locale, with one glossary: 送料無料, 返品保証, よくある質問, 円, one wording for each offer.</li>
+<li>Japanese labels for every accordion, tab and attribute (仕様, 新着順, 年代, 家族構成).</li></ul></div>
+</div>
+</article>
+<!-- 9 -->
+<article class="finding" id="f9">
+<div class="f-head"><div class="f-no">9</div><div>
+<h3>Visual noise dilutes the premium feel, especially on mobile</h3>
+<div class="f-tags"><span class="tag">ビジュアル <small>Visual</small></span><span class="tag">情報設計 <small>IA</small></span><span class="tag prio high">優先度 高い</span></div></div></div>
+<div class="f-body">
+<p class="where">Sumi product page · mobile</p>
+<p>The first screen carries four badges in four colours on the main photo (black NEW, red SALE, yellow 人気No.1, green ECO), and three pills around the price (an outlined “Free Shipping”, a red 期間限定, a blue newsletter pill). A floating <span lang="ja">「10% OFF」</span> bubble covers the price and the rating, and a chat button covers the end of the payment line. The sticky bar repeats the main button, so on the second screen the same <span lang="ja">「カートに入れる」</span> appears twice. Four seconds after load, a sign-up pop-up covers the page. Two newsletter offers compete: 10% OFF in the announcement bar, the bubble and the pop-up, and 3,000円 OFF in the buy box. Japanese premium brands read as premium through restraint: one message, one route to buy, generous space.</p>
+<div class="shots"><figure><img src="data:," alt="First screen with badges, price pills, a coupon bubble and the sticky bar"/><figcaption><span class="mk">9</span> First screen: four badges, three price pills, the coupon bubble and chat button, and the sticky bar.</figcaption></figure>
+<figure><img src="data:," alt="Sign-up pop-up over the product page"/><figcaption><span class="mk">9</span> The sign-up pop-up, four seconds after load.</figcaption></figure></div>
+<div class="ref"><h4>DONE RIGHT IN JAPAN</h4><p><b>LOWYA</b> shows its guarantee and delivery conditions as tags in one neutral style under the price (see finding 3), and its sticky cart bar appears only after the shopper has scrolled past the main button.</p></div>
+<div class="prop"><h4>PROPOSAL</h4><ul>
+<li>One badge on the photo at most; promotions as a text line, not a floating bubble or pop-up.</li>
+<li>One offer at a time, in one place.</li>
+<li>One accent colour for promotions, one neutral tag style, one primary button per screen.</li>
+<li>The sticky bar only after the main button has scrolled away.</li></ul>
+<p class="ask"><b>If HQ asks “the bubble lifts sign-ups”:</b> it may, but it covers the price on the screen where the decision is made. A text line under the button keeps the offer and gives the page back.</p></div>
+</div>
+</article>
+<h3>At the purchase button</h3>
 <!-- 3 -->
 <article class="finding" id="f3">
 <div class="f-head"><div class="f-no">3</div><div>
@@ -1274,11 +1490,11 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <div class="f-body">
 <p class="where">Sumi product page · mobile</p>
 <p>Mareo offers exactly what Japanese shoppers look for: a returns guarantee, free delivery with a date choice, free fabric samples and an extended warranty. Under the button they appear as four pills, each needing a tap on an info icon, and the row runs off the edge of the screen, so the fourth pill is cut in half. <b>No arrival estimate appears anywhere</b>: the <span lang="ja">「お届け・返品」</span> accordion says <span lang="ja">「お届け日はご注文確認メールにてお知らせします」</span>, after the order. The return conditions are sent to an external help centre, the return shipping cost isn't stated, and the extended warranty says only <span lang="ja">「（有料）」</span>. 91.3% of Japanese shoppers check the arrival date before buying [2].</p>
-<div class="shots"><figure><img src="data:," alt=""/><figcaption><span class="mk">3</span> Four ⓘ pills under the button; the fourth is cut off at the screen edge.</figcaption></figure>
-<figure><img src="data:," alt=""/><figcaption><span class="mk">3</span> The delivery date comes by email after ordering; returns point to the help centre.</figcaption></figure></div>
+<div class="shots"><figure><img src="data:," alt="Four info pills under the cart button"/><figcaption><span class="mk">3</span> Four ⓘ pills under the button; the fourth is cut off at the screen edge.</figcaption></figure>
+<figure><img src="data:," alt="Delivery and returns text pointing to email and the help centre"/><figcaption><span class="mk">3</span> The delivery date comes by email after ordering; returns point to the help centre.</figcaption></figure></div>
 <div class="ref"><h4>DONE RIGHT IN JAPAN</h4>
-<div class="shots"><figure><img src="data:," alt=""/><figcaption><b>LOWYA</b>: <span lang="ja">「お届け予定日：11月25日(水)」</span> for the shopper's postcode, guarantee and delivery conditions as tags, and a store check, all above the cart button.</figcaption></figure>
-<figure><img src="data:," alt=""/><figcaption><b>IKEA Japan</b>: <span lang="ja">「365日以内であれば、全額返金いたします」</span> directly under the cart button.</figcaption></figure></div></div>
+<div class="shots"><figure><img src="data:," alt="LOWYA product page with a delivery date above the cart button"/><figcaption><b>LOWYA</b>: <span lang="ja">「お届け予定日：11月25日(水)」</span> for the shopper's postcode, guarantee and delivery conditions as tags, and a store check, all above the cart button.</figcaption></figure>
+<figure><img src="data:," alt="IKEA Japan full-refund line under the cart button"/><figcaption><b>IKEA Japan</b>: <span lang="ja">「365日以内であれば、全額返金いたします」</span> directly under the cart button.</figcaption></figure></div></div>
 <div class="prop"><h4>PROPOSAL</h4><ul>
 <li>Quick fix: turn the four pills into a visible block of rows that fits the screen.</li>
 <li>Extend it to five lines: <span class="ja">お届け目安・日時指定 / 60日間返品保証・返送料 / フレーム5年保証 / 生地サンプル無料 / お支払い方法</span>.</li>
@@ -1294,10 +1510,10 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <div class="f-body">
 <p class="where">Sumi product page · model comparison</p>
 <p>Japanese sofa retailers commonly describe seat firmness in words, often on a やわらかめ / ふつう / かため scale. Mareo shows a <span lang="ja">「硬さ 4 / 5」</span> bar above <span lang="ja">「体を包み込む、ふんわりやわらかな座り心地」</span>, while the <span lang="ja">「Specifications」</span> accordion gives 230N for the seat foam and reviewers write <span lang="ja">「思ったより硬め」</span>. The copy promises a soft seat that the spec and the reviews don't support. The model comparison repeats the problem in numbers only (Sumi 4/5, Ren 2/5, Mio 3/5), so a shopper can't tell from the words which sofa is soft and which is firm.</p>
-<div class="shots"><figure><img src="data:," alt=""/><figcaption><span class="mk">4</span> <span lang="ja">「ふんわりやわらか」</span> above a 4/5 bar, and 230N in Specifications on the same screen.</figcaption></figure>
-<figure><img src="data:," alt=""/><figcaption><span class="mk">4</span> The comparison gives firmness as numbers out of 5, with no words.</figcaption></figure></div>
+<div class="shots"><figure><img src="data:," alt="Soft-seat copy above a 4 out of 5 firmness bar"/><figcaption><span class="mk">4</span> <span lang="ja">「ふんわりやわらか」</span> above a 4/5 bar, and 230N in Specifications on the same screen.</figcaption></figure>
+<figure><img src="data:," alt="Comparison table giving firmness as numbers out of 5"/><figcaption><span class="mk">4</span> The comparison gives firmness as numbers out of 5, with no words.</figcaption></figure></div>
 <div class="ref"><h4>DONE RIGHT IN JAPAN</h4>
-<div class="shots one"><figure><img src="data:," alt=""/><figcaption><b>unico</b>: <span lang="ja">「座り心地」</span> with separate 座面 and 背面 bars on a やわらかめ / 普通 / 硬め scale.</figcaption></figure></div>
+<div class="shots one"><figure><img src="data:," alt="unico seat and back firmness bars"/><figcaption><b>unico</b>: <span lang="ja">「座り心地」</span> with separate 座面 and 背面 bars on a やわらかめ / 普通 / 硬め scale.</figcaption></figure></div>
 <ul style="margin-top:12px"><li><b>IKEA Japan</b> shows a <span lang="ja">「硬さ」</span> quick fact in words on its sofa cards (values such as 1番やわらかめ and ふつう).</li>
 <li><b>NOYES</b> labels its seats in words (<span lang="ja">「やや硬め」</span>) with a dot meter for seat and back.</li></ul></div>
 <div class="prop"><h4>PROPOSAL</h4><ul>
@@ -1315,28 +1531,13 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <div class="f-body">
 <p class="where">Sumi product page · option area</p>
 <p>Size pills show only the name: 2人掛け, 3人掛け, カウチ. Seat counts aren't standardised between makers, so shoppers need the width in cm to check the wall and the room. The price changes by size (98,000円 to 152,000円), but only after a tap, and the widths sit inside the <span lang="ja">「サイズ」</span> accordion further down. The three colour swatches have no names at all, so the selected colour is never stated in words. Japanese furniture sites show the consequence of each option before it is chosen.</p>
-<div class="shots one"><figure><img src="data:," alt=""/><figcaption><span class="mk">5</span> Unnamed swatches and size pills with no width or price.</figcaption></figure></div>
+<div class="shots"><figure><img src="data:," alt="Unnamed colour swatches and size pills"/><figcaption><span class="mk">5</span> Unnamed swatches and size pills with no width or price.</figcaption></figure>
+<figure><img src="data:," alt="Price for the selected size only"/><figcaption><span class="mk">5</span> The price is for the selected size only; the 2-seat and couch prices appear only after a tap.</figcaption></figure></div>
 <div class="ref"><h4>DONE RIGHT IN JAPAN</h4>
 <p><b>ACTUS</b> opens <span lang="ja">「おすすめの仕様から選ぶ」</span> as cards, each showing size and price (<span lang="ja">「サイズ： 幅160cm・シートハイ38cm」</span> <span lang="ja">「¥184,800税込」</span>). <b>LOWYA</b> shows the price and stock on every colour tile.</p></div>
 <div class="prop"><h4>PROPOSAL</h4><ul>
 <li>Size options with three lines: <span class="ja">「3人掛け／幅200cm／124,000円」</span>.</li>
 <li>Colour names under the swatches, and the selected option named in the label (<span class="ja">カラー：グレー</span>).</li></ul></div>
-</div>
-</article>
-<!-- 6 -->
-<article class="finding" id="f6">
-<div class="f-head"><div class="f-no">6</div><div>
-<h3>Machine-translated and English strings</h3>
-<div class="f-tags"><span class="tag">機能・コンテンツ <small>Content</small></span><span class="tag prio high">優先度 高い</span></div></div></div>
-<div class="f-body">
-<p class="where">Site-wide · announcement bar, product copy, accordions, review widget</p>
-<p>Small strings show the site was translated rather than written in Japanese. The line above the name, <span lang="ja">「【Best Seller】あなたのリビングに究極の快適さをもたらし、最高のリラックス体験をさせます。」</span>, is a literal translation, and <span lang="ja">「させます」</span> reads as if the sofa is ordering the shopper to relax. English stays in the announcement bar (“Newsletter登録で10%OFF ｜ Free Shipping”), a feature label (“Height Adjustable”), the price pill (“Free Shipping”), an accordion (“Specifications”), the FAQ heading (“FAQs”), and the whole review widget: “128 reviews”, “Comfy / Looks / Price / Feels firm”, “Newest / Top rated / Photos”, “Customer” and the reviewer attributes (“Age: 30s · Household: 2 people”). The first review shown is in English. Japanese buyers read these as a sign of care, or of its absence, which affects trust in a 100,000円+ purchase.</p>
-<div class="shots"><figure><img src="data:," alt=""/><figcaption><span class="mk">6</span> The translated tagline and “Height Adjustable”.</figcaption></figure>
-<div style="display:grid;gap:16px"><figure><img src="data:," alt=""/><figcaption><span class="mk">6</span> The announcement bar mixes English and Japanese.</figcaption></figure>
-<figure><img src="data:," alt=""/><figcaption><span class="mk">6</span> English labels, tabs and attributes in the review widget.</figcaption></figure></div></div>
-<div class="prop"><h4>PROPOSAL</h4><ul>
-<li>A one-off native review of every UI string and the review widget's locale, with one glossary: 送料無料, 返品保証, よくある質問, 円, one wording for each offer.</li>
-<li>Japanese labels for every accordion, tab and attribute (仕様, 新着順, 年代, 家族構成).</li></ul></div>
 </div>
 </article>
 <!-- 7 -->
@@ -1347,63 +1548,14 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <div class="f-body">
 <p class="where">Sumi product page · buy box</p>
 <p>The buy box mentions one payment option, card instalments (<span lang="ja">「クレジットカード分割払いなら 月々20,667円（6回）」</span>), above the price. In Japan, 30.4% of online shoppers use PayPay and about half choose a method to earn points [4], so shoppers want to know before checkout whether their method is accepted. Japanese furniture sites state payment options and point earning near the price.</p>
-<div class="shots one"><figure><img src="data:," alt=""/><figcaption><span class="mk">7</span> Card instalments are the only method shown before the cart.</figcaption></figure></div>
+<div class="shots"><figure><img src="data:," alt="Card instalments as the only payment method shown"/><figcaption><span class="mk">7</span> Card instalments are the only method shown before the cart.</figcaption></figure>
+<figure><img src="data:," alt="Footer links with no payment methods"/><figcaption><span class="mk">7</span> The footer lists no payment methods either.</figcaption></figure></div>
 <div class="ref"><h4>DONE RIGHT IN JAPAN</h4>
-<div class="shots one"><figure><img src="data:," alt=""/><figcaption><b>LOWYA</b>: <span lang="ja">「（税込）送料無料」</span> on the price, then the points earned (<span lang="ja">「800 pt」</span>, doubled in its app) directly under it.</figcaption></figure></div>
+<div class="shots one"><figure><img src="data:," alt="LOWYA price with tax, free shipping and points"/><figcaption><b>LOWYA</b>: <span lang="ja">「（税込）送料無料」</span> on the price, then the points earned (<span lang="ja">「800 pt」</span>, doubled in its app) directly under it.</figcaption></figure></div>
 <p style="margin-top:12px"><b>Re:CENO</b> shows the R Pay and Amazon Pay logos with <span lang="ja">「使えます」</span> directly under its cart button.</p></div>
 <div class="prop"><h4>PROPOSAL</h4><ul>
 <li>A row of payment methods in the trust block (finding 3), matching what checkout actually accepts.</li>
 <li>If PayPay or konbini payment isn't available yet, that is a business decision worth raising with HQ.</li></ul></div>
-</div>
-</article>
-<!-- 8 -->
-<article class="finding" id="f8">
-<div class="f-head"><div class="f-no">8</div><div>
-<h3>Review strengths are buried and partly untranslated</h3>
-<div class="f-tags"><span class="tag">機能・コンテンツ <small>Content</small></span><span class="tag">情報設計 <small>IA</small></span><span class="tag prio mid">優先度 中</span></div></div></div>
-<div class="f-body">
-<p class="where">Sumi product page · mobile</p>
-<p>Mareo has a real asset here: 128 reviews at 4.8, a star histogram, and reviewer attributes that suit Japan well (age, household, room). But on mobile the reviews start around screen 10.5 of 12, after the brand story and the comparison. Near the top, the only sign of them is a small grey <span lang="ja">「4.8（128）」</span> under the price, with no link, and on the first screen the coupon bubble sits on top of it. The attributes are in English and can't be used to find people like you. 86% of Japanese shoppers use reviews when deciding [5].</p>
-<div class="shots"><figure><img src="data:," alt=""/><figcaption><span class="mk g">✓</span> A strong review summary, but about 10 screens down on mobile.</figcaption></figure>
-<figure><img src="data:," alt=""/><figcaption><span class="mk">8</span> The only rating near the top: small, grey, no link.</figcaption></figure></div>
-<div class="ref"><h4>DONE RIGHT IN JAPAN</h4><p><b>LOWYA</b> places <span lang="ja">「★4.3 101件のレビュー」</span> above the gallery and its histogram at about screen 3.7. <b>Re:CENO</b> shows 250 reviews at ★4.9 with a histogram at about screen 3.2, and each review names the reviewer's age and household (<span lang="ja">「30代　ご夫婦・子ども」</span>).</p></div>
-<div class="prop"><h4>PROPOSAL</h4><ul>
-<li>A rating link at the top, and a compact rating summary right after the trust block, linking to the full reviews.</li>
-<li>Filters for 家族構成, 部屋 and 座り心地 using the attributes already collected, labelled in Japanese.</li></ul></div>
-</div>
-</article>
-<!-- 9 -->
-<article class="finding" id="f9">
-<div class="f-head"><div class="f-no">9</div><div>
-<h3>Visual noise dilutes the premium feel, especially on mobile</h3>
-<div class="f-tags"><span class="tag">ビジュアル <small>Visual</small></span><span class="tag">情報設計 <small>IA</small></span><span class="tag prio high">優先度 高い</span></div></div></div>
-<div class="f-body">
-<p class="where">Sumi product page · mobile</p>
-<p>The first screen carries four badges in four colours on the main photo (black NEW, red SALE, yellow 人気No.1, green ECO), and three pills around the price (an outlined “Free Shipping”, a red 期間限定, a blue newsletter pill). A floating <span lang="ja">「10% OFF」</span> bubble covers the price and the rating, and a chat button covers the end of the payment line. The sticky bar repeats the main button, so on the second screen the same <span lang="ja">「カートに入れる」</span> appears twice. Four seconds after load, a sign-up pop-up covers the page. Two newsletter offers compete: 10% OFF in the announcement bar, the bubble and the pop-up, and 3,000円 OFF in the buy box. Japanese premium brands read as premium through restraint: one message, one route to buy, generous space.</p>
-<div class="shots"><figure><img src="data:," alt=""/><figcaption><span class="mk">9</span> First screen: four badges, three price pills, the coupon bubble and chat button, and the sticky bar.</figcaption></figure>
-<figure><img src="data:," alt=""/><figcaption><span class="mk">9</span> The sign-up pop-up, four seconds after load.</figcaption></figure></div>
-<div class="ref"><h4>DONE RIGHT IN JAPAN</h4><p><b>LOWYA</b> shows its guarantee and delivery conditions as tags in one neutral style under the price (see finding 3), and its sticky cart bar appears only after the shopper has scrolled past the main button.</p></div>
-<div class="prop"><h4>PROPOSAL</h4><ul>
-<li>One badge on the photo at most; promotions as a text line, not a floating bubble or pop-up.</li>
-<li>One offer at a time, in one place.</li>
-<li>One accent colour for promotions, one neutral tag style, one primary button per screen.</li>
-<li>The sticky bar only after the main button has scrolled away.</li></ul>
-<p class="ask"><b>If HQ asks “the bubble lifts sign-ups”:</b> it may, but it covers the price on the screen where the decision is made. A text line under the button keeps the offer and gives the page back.</p></div>
-</div>
-</article>
-<!-- 10 -->
-<article class="finding" id="f10">
-<div class="f-head"><div class="f-no">10</div><div>
-<h3>“Which sofa is right for me?” has no place in the navigation</h3>
-<div class="f-tags"><span class="tag">情報設計 <small>IA</small></span><span class="tag prio mid">優先度 中</span></div></div></div>
-<div class="f-body">
-<p class="where">Mobile menu · product page</p>
-<p>The model comparison is the main help for choosing between three sofas, Sumi, Ren and Mio, but it isn't in the menu. The drawer lists the three by name only, with NEW and SALE tags, so nothing says how they differ. The comparison is reachable only at about screen 10 of the product page. Japanese shoppers who compare carefully expect a 比較 or 選び方 entry point up front.</p>
-<div class="shots one"><figure><img src="data:," alt=""/><figcaption><span class="mk">10</span> The ソファ menu: names and tags only; no 比較 or 選び方 entry.</figcaption></figure></div>
-<div class="ref"><h4>DONE RIGHT IN JAPAN</h4><p><b>ACTUS</b> publishes a sofa buying guide (<span lang="ja">「理想の暮らしをかなえるソファの選び方」</span>) linked from its homepage. <b>LOWYA</b> shows <span lang="ja">「こちらもよく比較されています」</span> on product pages, and <b>IKEA Japan</b> shows each sofa's <span lang="ja">「硬さ」</span> in words on its category cards.</p></div>
-<div class="prop"><h4>PROPOSAL</h4><ul>
-<li><span lang="ja">「ソファを比べる・選び方」</span> at the top of the ソファ menu.</li>
-<li>One fixed line per model in the menu and on every card: 座り心地 · 座面 · こんな方に.</li></ul></div>
 </div>
 </article>
 <!-- 11 -->
@@ -1414,11 +1566,45 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <div class="f-body">
 <p class="where">Sumi product page</p>
 <p>In Japanese apartments, checking the carry-in route (搬入経路: entrance, corridor, lift) is a routine step before buying large furniture. Mareo's size table gives the assembled dimensions only. There is no packed size, no number of boxes and no doorway width, and the product FAQ <span lang="ja">「玄関から搬入できますか？」</span> answers only <span lang="ja">「サイズ表をご確認ください。」</span>, pointing back to the table that doesn't have the answer. Nothing says whether delivery includes carrying the sofa into the room.</p>
-<div class="shots one"><figure><img src="data:," alt=""/><figcaption><span class="mk">11</span> The size table: assembled dimensions only, no box size.</figcaption></figure></div>
+<div class="shots"><figure><img src="data:," alt="Size table with assembled dimensions only"/><figcaption><span class="mk">11</span> The size table: assembled dimensions only, no box size.</figcaption></figure>
+<figure><img src="data:," alt="Carry-in FAQ answer"/><figcaption><span class="mk">11</span> The carry-in FAQ answers only <span lang="ja">「サイズ表をご確認ください。」</span></figcaption></figure></div>
 <div class="ref"><h4>DONE RIGHT IN JAPAN</h4><p><b>Re:CENO</b> puts <span lang="ja">「搬入経路を確認する」</span> directly under the cart button, lists <span lang="ja">「梱包サイズ 幅 185cm × 奥行き 105cm × 高さ 48cm」</span>, and states that delivery includes <span lang="ja">「お部屋への運び入れ／梱包材持ち帰り」</span>. <b>LOWYA</b> tags multi-box deliveries (<span lang="ja">「複数梱包商品」</span>) under the price and gives the packed size with a 搬入経路 note.</p></div>
 <div class="prop"><h4>PROPOSAL</h4><ul>
 <li><span lang="ja">「梱包サイズ・箱数・搬入に必要な幅」</span> next to the size selector, with a link to a 搬入経路 check guide.</li>
 <li>State what delivery includes (玄関先 or room), and a real answer to the carry-in FAQ.</li></ul></div>
+</div>
+</article>
+<h3>Choosing between sofas</h3>
+<!-- 8 -->
+<article class="finding" id="f8">
+<div class="f-head"><div class="f-no">8</div><div>
+<h3>Review strengths are buried and partly untranslated</h3>
+<div class="f-tags"><span class="tag">機能・コンテンツ <small>Content</small></span><span class="tag">情報設計 <small>IA</small></span><span class="tag prio mid">優先度 中</span></div></div></div>
+<div class="f-body">
+<p class="where">Sumi product page · mobile</p>
+<p>Mareo has a real asset here: 128 reviews at 4.8, a star histogram, and reviewer attributes that suit Japan well (age, household, room). But on mobile the reviews start around screen 11.5, near the end of a 12-screen page, after the brand story and the comparison. Near the top, the only sign of them is a small grey <span lang="ja">「4.8（128）」</span> under the price, with no link, and on the first screen the coupon bubble sits on top of it. The attributes are in English and can't be used to find people like you. 86% of Japanese shoppers use reviews when deciding [5].</p>
+<div class="shots"><figure><img src="data:," alt="Review summary with a rating histogram"/><figcaption><span class="mk g">✓</span> A strong review summary, but about 10 screens down on mobile.</figcaption></figure>
+<figure><img src="data:," alt="Small grey rating near the top of the page"/><figcaption><span class="mk">8</span> The only rating near the top: small, grey, no link.</figcaption></figure></div>
+<div class="ref"><h4>DONE RIGHT IN JAPAN</h4><p><b>LOWYA</b> places <span lang="ja">「★4.3 101件のレビュー」</span> above the gallery and its histogram at about screen 4.7. <b>Re:CENO</b> shows 250 reviews at ★4.9 with a histogram at about screen 4.2, and each review names the reviewer's age and household (<span lang="ja">「30代　ご夫婦・子ども」</span>).</p></div>
+<div class="prop"><h4>PROPOSAL</h4><ul>
+<li>A rating link at the top, and a compact rating summary right after the trust block, linking to the full reviews.</li>
+<li>Filters for 家族構成, 部屋 and 座り心地 using the attributes already collected, labelled in Japanese.</li></ul></div>
+</div>
+</article>
+<!-- 10 -->
+<article class="finding" id="f10">
+<div class="f-head"><div class="f-no">10</div><div>
+<h3>“Which sofa is right for me?” has no place in the navigation</h3>
+<div class="f-tags"><span class="tag">情報設計 <small>IA</small></span><span class="tag prio mid">優先度 中</span></div></div></div>
+<div class="f-body">
+<p class="where">Mobile menu · product page</p>
+<p>The model comparison is the main help for choosing between three sofas, Sumi, Ren and Mio, but it isn't in the menu. The drawer lists the three by name only, with NEW and SALE tags, so nothing says how they differ. The comparison is reachable only at about screen 11 of the product page. Japanese shoppers who compare carefully expect a 比較 or 選び方 entry point up front.</p>
+<div class="shots"><figure><img src="data:," alt="ソファ menu with names and tags only"/><figcaption><span class="mk">10</span> The ソファ menu: names and tags only; no 比較 or 選び方 entry.</figcaption></figure>
+<figure><img src="data:," alt="Sticky in-page links without the comparison"/><figcaption><span class="mk">10</span> The sticky in-page links (Q&amp;A / 口コミ / 詳細) skip the comparison too.</figcaption></figure></div>
+<div class="ref"><h4>DONE RIGHT IN JAPAN</h4><p><b>ACTUS</b> publishes a sofa buying guide (<span lang="ja">「理想の暮らしをかなえるソファの選び方」</span>) linked from its homepage. <b>LOWYA</b> shows <span lang="ja">「こちらもよく比較されています」</span> on product pages, and <b>IKEA Japan</b> shows each sofa's <span lang="ja">「硬さ」</span> in words on its category cards.</p></div>
+<div class="prop"><h4>PROPOSAL</h4><ul>
+<li><span lang="ja">「ソファを比べる・選び方」</span> at the top of the ソファ menu.</li>
+<li>One fixed line per model in the menu and on every card: 座り心地 · 座面 · こんな方に.</li></ul></div>
 </div>
 </article>
 <!-- 12 -->
@@ -1444,10 +1630,12 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <div class="seg" style="left:31%;width:5%;background:var(--deep)"></div>
 <div class="seg" style="left:36%;width:22%;background:var(--border-strong);color:var(--text)">One story</div>
 <div class="seg" style="left:58%;width:10%;background:var(--border-strong);color:var(--text)">Details</div></div></div>
-<div class="scale"><span>0</span><span>3</span><span>6</span><span>9</span><span>12 screens</span></div>
+<div class="scale"><span>screen 1</span><span>4</span><span>7</span><span>10</span><span>13</span></div>
 </div>
-<p style="font-size:13px;color:var(--text-2)">Measured on the current page: button at 1.3 screens, comparison from screen 10.1, reviews from 10.5, page 12.1 screens. The proposed bar is indicative.</p>
-<div class="ref"><h4>DONE RIGHT IN JAPAN</h4><p><b>LOWYA</b> puts the price, options, delivery date, store check and cart button within 2.4 screens, with the review summary from about screen 3.7. <b>Re:CENO</b> reaches its review summary at about screen 3.2.</p></div>
+<p style="font-size:13px;color:var(--text-2)">Measured on the current page (the top of the page is screen 1): button at screen 2.3, comparison from screen 11.1, reviews from 11.5, page 12.1 screens long. The proposed bar is indicative.</p>
+<div class="shots"><figure><img src="data:," alt="The brand story starts after the accordions"/><figcaption><span class="mk">12</span> After the five accordions the brand story begins: seven sections and 8.3 screens before the comparison.</figcaption></figure>
+<figure><img src="data:," alt="The sixth story section repeats the claim"/><figcaption><span class="mk">12</span> <span lang="ja">「究極の座り心地」</span> again, in the sixth story section.</figcaption></figure></div>
+<div class="ref"><h4>DONE RIGHT IN JAPAN</h4><p><b>LOWYA</b> puts the price, options, delivery date, store check and cart button within 2.4 screens, with the review summary from about screen 4.7. <b>Re:CENO</b> reaches its review summary at about screen 4.2.</p></div>
 <div class="prop"><h4>PROPOSAL: PRODUCT-PAGE ORDER</h4>
 <ol class="order">
 <li><b>Buy box</b><span>Rating, name, price (税込), firmness scale, sizes with width and price, carry-in size, CTA</span></li>
@@ -1459,6 +1647,7 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 </ol></div>
 </div>
 </article>
+<h3>Looking for answers</h3>
 <!-- 13 -->
 <article class="finding" id="f13">
 <div class="f-head"><div class="f-no">13</div><div>
@@ -1467,13 +1656,15 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <div class="f-body">
 <p class="where">Site search · mobile · tested 18 Nov 2026</p>
 <p>Japanese shoppers try to resolve questions themselves before contacting a shop. On Mareo the search box returns products for service questions. <span lang="ja">「返品」</span> (returns), <span lang="ja">「配送」</span> (delivery) and <span lang="ja">「ペイペイ」</span> each give the same three products and none of the policy or help content. The FAQ lives on an external help centre (the footer link carries an external-link icon), so search can't reach it. On mobile, search sits only inside the menu drawer.</p>
-<div class="shots"><figure><img src="data:," alt=""/><figcaption><span class="mk">13</span> <span lang="ja">「返品」</span> returns a product grid, not the returns policy.</figcaption></figure>
+<div class="shots"><figure><img src="data:," alt="Search results for 返品 showing products"/><figcaption><span class="mk">13</span> <span lang="ja">「返品」</span> returns a product grid, not the returns policy.</figcaption></figure>
 <div><div class="scroll"><table class="tbl">
 <tr><th>Query</th><th>What comes back</th></tr>
 <tr><td>返品</td><td class="bad">3 products, no policy page</td></tr>
 <tr><td>配送</td><td class="bad">3 products, no delivery information</td></tr>
 <tr><td>ペイペイ</td><td class="bad">3 products, no answer on payment</td></tr>
 </table></div></div></div>
+<div class="shots"><figure><img src="data:," alt="Header with menu, account and cart icons"/><figcaption><span class="mk">13</span> The header: menu, account and cart; no search icon.</figcaption></figure>
+<figure><img src="data:," alt="Search box inside the menu drawer"/><figcaption><span class="mk">13</span> Search sits inside the menu drawer.</figcaption></figure></div>
 <div class="ref"><h4>DONE RIGHT IN JAPAN</h4><p><b>IKEA Japan</b>: searching <span lang="ja">「返品」</span> returns <span lang="ja">「0 製品と114 コンテンツの結果」</span>, with <span lang="ja">「返品 カスタマーサービス」</span> first, then <span lang="ja">「返品・交換・キャンセル」</span>. <b>LOWYA</b> keeps 配送について, お支払い方法, 返品・交換 and よくあるご質問 under ご利用ガイド in its own menu, so help content is part of the site rather than an external tool.</p></div>
 <div class="prop"><h4>PROPOSAL</h4><ul>
 <li>Include FAQ and policy pages in search results, shown above products for service words (返品, 配送, 送料, 支払い, 保証, 搬入).</li>
@@ -1481,10 +1672,33 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 <li>Show the search icon in the mobile header.</li></ul></div>
 </div>
 </article>
+<h3 id="further">Further findings</h3>
+<p class="small">Structure items that don't merge with a main finding. They aren't specific to Japan, but each one holds back a finding above, and each is a contained change. The remaining polish items are in A2.</p>
+<div class="scroll"><table class="tbl more">
+<tr><th>Finding</th><th style="width:22%">Where</th><th style="width:90px">Priority</th><th style="width:120px">Related</th></tr>
+<tr><td>Five flat accordions start with <span lang="ja">「よくある質問」</span>; firmness sits in the English-titled <span lang="ja">「Specifications」</span>, and <span lang="ja">「保証」</span> holds one line. Use five fixed groups on every product page, buying questions first.</td><td>Sumi product page · accordions</td><td><span class="dot low">低</span></td><td><a href="#f4">Finding 4</a>, <a href="#f12">12</a></td></tr>
+<tr><td>The sticky in-page links run in reverse (Q&amp;A / 口コミ / 詳細) and skip the comparison. Follow the page order and include the comparison.</td><td>Sumi product page · sticky links</td><td><span class="dot low">低</span></td><td><a href="#f10">Finding 10</a></td></tr>
+<tr><td>Product FAQ answers send shoppers elsewhere (<span lang="ja">「詳しくはヘルプセンターをご覧ください」</span>, <span lang="ja">「サイズ表をご確認ください」</span>). Answer on the page: return conditions, carry-in, delivery date.</td><td>Sumi product page · FAQ</td><td><span class="dot low">低</span></td><td><a href="#f3">Finding 3</a>, <a href="#f11">11</a></td></tr>
+<tr><td>The main button <span lang="ja">「カートに入れる」</span> says nothing about the returns guarantee. Add a sub-line (<span lang="ja">「60日間返品保証つき」</span>).</td><td>Buy box</td><td><span class="dot low">低</span></td><td><a href="#f3">Finding 3</a></td></tr>
+<tr><td>One product page has 10 ⓘ triggers (features, payment, firmness, service pills), so key facts need a tap each. Show the key line inline and keep details for the tap; see IA analysis IA-9.</td><td>Buy box</td><td><span class="dot low">低</span></td><td><a href="#f3">Finding 3</a></td></tr>
+</table></div>
+</section>
+<!-- DIRECTIONS -->
+<section id="directions">
+<div class="sec-head"><div class="no">05</div><div><h2>Improvement directions</h2>
+<p class="lead">The findings group into three directions, the same three that structure the next steps. Each could be one piece of work for the Copenhagen design team.</p></div></div>
+<div class="sec-body">
+<ol class="order">
+<li><b>A Japanese localisation layer</b><span>Japanese is set, broken and written as Japanese: a <code>:lang(ja)</code> CSS layer with a Japanese face after Jost, phrase-aware line breaks, and one native review of every string and the review widget. Findings 1, 2, 6.</span></li>
+<li><b>Decision support at the button</b><span>What a careful buyer checks sits next to the button: a visible trust block with an arrival estimate, returns, warranty and payment methods; sizes with width and price; firmness in words; the carry-in size; and reviews that can be filtered by household and room. Findings 3, 4, 5, 7, 8, 11.</span></li>
+<li><b>A premium structure</b><span>One calm first screen and a page ordered for the decision: one badge and one offer, reviews and the comparison before the brand story, <span lang="ja">「ソファを比べる・選び方」</span> at the top of the ソファ menu, and search that answers service questions. Findings 9, 10, 12, 13.</span></li>
+</ol>
+<p class="small">The further findings belong with these directions: the accordions, the FAQ answers, the button's sub-line and the ⓘ triggers with decision support; the sticky in-page links with the premium structure.</p>
+</div>
 </section>
 <!-- CROSS-CHECK -->
 <section id="crosscheck">
-<div class="sec-head"><div class="no">05</div><div><h2>Cross-check against global brands</h2>
+<div class="sec-head"><div class="no">06</div><div><h2>Cross-check against global brands</h2>
 <p class="lead">To test whether these findings are Japanese conventions or just furniture-retail habits, we checked the same points on three global brands with mature Japanese sites outside furniture: Apple, Dyson and Nike. Most claims hold. Two needed adjusting, and we've changed the findings accordingly.</p></div></div>
 <div class="sec-body">
 <div class="scroll"><table class="tbl">
@@ -1506,7 +1720,7 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 </section>
 <!-- NEXT -->
 <section id="next">
-<div class="sec-head"><div class="no">06</div><div><h2>Next steps</h2>
+<div class="sec-head"><div class="no">07</div><div><h2>Next steps</h2>
 <p class="lead">Most changes are theme-level CSS, content or small components. We suggest three steps, each of which can be validated with Mareo's own A/B testing.</p></div></div>
 <div class="sec-body">
 <div class="scroll"><table class="tbl">
@@ -1535,20 +1749,16 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 </table></div>
 <p style="font-size:14px">Also: seven of eight product images have no <code>alt</code> text; the menu, account and cart icons are 23–24px SVGs, not buttons, so they can't be reached by keyboard and are below the 44 × 44px target; the ten ⓘ icons have no accessible names. Mareo's design system already defines a muted text colour (#777165) that passes at 4.54 : 1 and can replace the grey.</p>
 <h3>A2 · Structure and polish</h3>
+<p style="font-size:14px">Five structure items that hold back a main finding are listed under <a href="#further">Further findings</a>.</p>
 <div class="scroll"><table class="tbl">
 <tr><th style="width:44%">Issue</th><th>Suggestion</th></tr>
-<tr><td>Five flat accordions starting with <span lang="ja">「よくある質問」</span>; firmness sits in the English-titled <span lang="ja">「Specifications」</span>; <span lang="ja">「保証」</span> holds one line</td><td>Five fixed groups on every product page, buying questions first</td></tr>
 <tr><td>The model comparison gives firmness as x/5 numbers and no recommendation</td><td>座り心地 in words → seat → sizes → price → こんな方に</td></tr>
 <tr><td>Two newsletter offers (10% and 3,000円) in four placements: announcement bar, pop-up, floating bubble and a pill in the buy box</td><td>Keep one offer and one placement</td></tr>
 <tr><td>The service pill row runs off the screen edge</td><td>Rows that fit the width (finding 3)</td></tr>
-<tr><td>Sticky in-page anchors run in reverse (Q&amp;A / 口コミ / 詳細) and skip the comparison</td><td>Page order, comparison included</td></tr>
-<tr><td>Product FAQ answers redirect (<span lang="ja">「詳しくはヘルプセンターをご覧ください」</span>, <span lang="ja">「サイズ表をご確認ください」</span>)</td><td>Answer on the page: return conditions, carry-in, delivery date</td></tr>
 <tr><td>The chat button sits over the sticky bar and the payment line; the 10% OFF bubble covers the price</td><td>Chat in the trust block and sticky bar; no floating elements</td></tr>
 <tr><td>The sticky bar shows at the same time as the main button</td><td>Show it only after the main button scrolls away</td></tr>
 <tr><td>Brand story repeats the same claims (<span lang="ja">「究極の座り心地」</span>, <span lang="ja">「ふんわりやわらか」</span>)</td><td>One story, each claim once</td></tr>
 <tr><td>Four tile placeholders in the story show no image</td><td>Verify the assets</td></tr>
-<tr><td>Main button <span lang="ja">「カートに入れる」</span> says nothing about the returns guarantee</td><td>Add a sub-line (<span lang="ja">「60日間返品保証つき」</span>)</td></tr>
-<tr><td>One product page has 10 ⓘ triggers (features, payment, firmness, service pills); key facts need a tap each</td><td>Show the key line inline; keep details for the tap. See IA analysis IA-9</td></tr>
 </table></div>
 <h3>A3 · Limits and open questions</h3>
 <div class="grid2">
@@ -1585,12 +1795,11 @@ html[lang=ja] p,html[lang=ja] li,html[lang=ja] td,html[lang=ja] h1,html[lang=ja]
 </main>
 <footer><div class="wrap">Draft prepared by the reviewer for Mareo Japan, 18 November 2026. Third-party screenshots are included for comparison only. Based on public pages; cart, checkout and analytics were not accessed.</div></footer>
 <div id="lb"><img alt=""/></div>
-
 </noscript>
 <script></script>
 <script>
 (function(){
-var IMG={"0": "data:,", "1": "data:,", "2": "data:,", "3": "data:,", "4": "data:,", "5": "data:,", "6": "data:,", "7": "data:,", "8": "data:,", "9": "data:,", "10": "data:,", "11": "data:,", "12": "data:,", "13": "data:,", "14": "data:,", "15": "data:,", "16": "data:,", "17": "data:,", "18": "data:,", "19": "data:,", "20": "data:,", "21": "data:,", "22": "data:,"}, TITLES={"en": "Mareo JP — Japanese-market localisation design review (draft)", "ja": "Mareo JP — 日本市場向けローカライズ・デザインレビュー（ドラフト）"}, LANGS=["en", "ja"];
+var IMG={"0": "data:,", "1": "data:,", "2": "data:,", "3": "data:,", "4": "data:,", "5": "data:,", "6": "data:,", "7": "data:,", "8": "data:,", "9": "data:,", "10": "data:,", "11": "data:,", "12": "data:,", "13": "data:,", "14": "data:,", "15": "data:,", "16": "data:,", "17": "data:,", "18": "data:,", "19": "data:,", "20": "data:,", "21": "data:,", "22": "data:,", "23": "data:,", "24": "data:,", "25": "data:,", "26": "data:,", "27": "data:,", "28": "data:,", "29": "data:,", "30": "data:,", "31": "data:,", "32": "data:,", "33": "data:,", "34": "data:,"}, TITLES={"en": "Mareo JP — Japanese-market localisation design review (draft)", "ja": "Mareo JP — 日本市場向けローカライズ・デザインレビュー（ドラフト）"}, LANGS=["en", "ja"];
 function pick(){try{var u=new URLSearchParams(location.search).get('lang');if(LANGS.indexOf(u)>=0)return u;}catch(e){}
  try{var s=localStorage.getItem('mareo-review-lang');if(LANGS.indexOf(s)>=0)return s;}catch(e){}
  return (LANGS.indexOf('ja')>=0&&(navigator.language||'').toLowerCase().indexOf('ja')===0)?'ja':'en';}

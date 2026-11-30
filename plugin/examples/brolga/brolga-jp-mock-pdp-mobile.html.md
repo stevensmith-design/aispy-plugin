@@ -1,6 +1,6 @@
 # brolga-jp-mock-pdp-mobile.html
 
-The markup and text of `examples/brolga/brolga-jp-mock-pdp-mobile.html`, with its embedded images removed. How it renders: the images in the `screens` folder whose names start with this document's name.
+The markup and text of `examples/brolga/brolga-jp-mock-pdp-mobile.html`, with its embedded images removed. How it renders: the published example, source at https://github.com/stevensmith-design/aispy/tree/main/examples/brolga.
 
 ```html
 <!DOCTYPE html>

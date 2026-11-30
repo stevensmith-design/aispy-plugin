@@ -11,7 +11,7 @@ edition carries:
 |---|---|
 | `skills/` and `skills/design-kit/` | Same skills, Markdown only, design-kit skills flattened into `skills/` |
 | `templates/*.html`, `.css`, `.js` | `templates/<file>.md`: the source in one fenced block, written out unchanged at run time |
-| `examples/*/…html` | `<doc>.html.md` (markup and text, embedded images removed) plus `screens/` (one JPEG per section, 1440 px) |
+| `examples/*/…html` | `<doc>.html.md` (markup and text, embedded images removed); for how they render, links to the published examples |
 | `scripts/` (capture, annotate, assemble, checks) | `plugin-mode.md`: the same steps done with a browser tool; `deliverable-checklist.md` applied by a separate agent |
 | Running rules in `AGENTS.md` | Appended to `plugin-mode.md` |
 
@@ -27,8 +27,11 @@ node build/preflight.mjs plugin                   # local pre-check of the direc
 The build reads the kit with `git archive` at the tag, never the working copy. `overlay/` holds this
 edition's own files. Edit those, never `plugin/`, which is rebuilt from scratch.
 
-Example screens live in `renders/` and are committed, so their bytes stay the same between builds.
-`--render` regenerates them with the kit's own Playwright install (`scripts/capture/node_modules`).
+The directory edition carries no example images: with 106 of them (12 MB) the directory's automated
+review didn't read the whole version (DP_TAG_FILES_GAP). The example text links to the published
+examples instead. `--screens` adds the screens from `renders/` (committed, so their bytes stay the
+same between builds); `--render` regenerates them with the kit's own Playwright install
+(`scripts/capture/node_modules`). The committed renders predate v0.8.12's Mareo redesign.
 
 ## When the directory flags something
 
