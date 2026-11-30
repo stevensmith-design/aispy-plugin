@@ -19,8 +19,38 @@ uses its scripts.
 ## Use
 
 Ask Claude for a review: "Run a UX review of https://example.com". It asks for what it needs in one
-batch, with defaults, and stops for your review after the report, after the mock spec, after the
-mock and before packaging.
+batch, with defaults, and stops for your review three times: after the report and IA analysis,
+after the mock spec, and after the mock. When the review is going out to others, it then builds the
+index page and the final package.
+
+## Example prompts
+
+- "Run a UX review of https://example.com." A full review: report, IA analysis, a
+  current-vs-proposed mock of the key screen and an index page (`product-review`).
+- "Review https://example.com for shoppers in Japan." The same review with the
+  market-localisation layer: local research, benchmarks and conventions (`product-review`).
+- "We have brand guidelines (attached). Review https://example.com against them." Uses your
+  guidelines and checks the live site for drift from them (`product-review`).
+- "How many pages would a UX review of https://example.com be? What should we review first?"
+  Scopes the site by page type, with a table to estimate from (`review-scoping`).
+- "Audit the navigation and labels of https://example.com. Where do people get lost?" An
+  information-architecture review on its own (`ia-review`).
+
+## Troubleshooting
+
+- **It stops at the setup check.** A review needs a browser tool that can set the viewport, run
+  JavaScript in the page and save screenshots (for example Claude in Chrome or a Playwright MCP
+  server), and your OK to start separate agents for its independent review lenses. Connect the
+  browser tool or say yes to the agents, then ask it to continue.
+- **Pages behind a login.** Sign in yourself in the browser tool, then tell Claude. It never signs
+  in for you, adds to a cart or enters personal or payment details.
+- **It stopped and is waiting.** The three stops above are where you review the work. Reply with
+  your changes, or say it's fine to go on.
+- **It can't open the published examples.** It says so at the stop and judges its documents
+  against the example markup and templates included in this plugin.
+- **Full mode or plugin mode.** The run log says which. Full mode uses the scripts of a full kit
+  checkout in your workspace; plugin mode does the same steps with your browser tool.
+- **Something else:** https://github.com/stevensmith-design/aispy/issues
 
 ## Examples
 
