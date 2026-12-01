@@ -19,7 +19,7 @@ it and `SKILL.md` differ, this file wins.
 
 | `SKILL.md` says | In this edition |
 |---|---|
-| `skills/design-kit/<skill>/` | `skills/<skill>/` in this plugin (`aispy:<skill>`). Use these copies, not same-named skills installed elsewhere |
+| `skills/design-kit/<skill>/` | `skills/<skill>/` in this plugin (`aispy-review:<skill>`). Use these copies, not same-named skills installed elsewhere |
 | `templates/<file>.html`, `.css`, `.js` | `templates/<file>.<ext>.md`: the file's exact source in one fenced block. Write the block's contents, unchanged, to `07-deliverables/src/<file>.<ext>` |
 | `examples/mareo/<doc>.html` | `examples/mareo/<doc>.html.md` (the document's markup and text, images removed). How it renders: open https://stevensmith.dev/aispy/example/<doc>.html in the browser tool |
 | `examples/brolga/<doc>.html` | `examples/brolga/<doc>.html.md`, the same way. Brolga isn't published as pages; its source is at https://github.com/stevensmith-design/aispy/tree/main/examples/brolga |
