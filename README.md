@@ -35,6 +35,10 @@ same between builds); `--render` regenerates them with the kit's own Playwright 
 
 ## When the directory flags something
 
+- **Name too close to another listing** ("aispy" matched the publisher "Alpy"): this edition is
+  named `aispy-review`, display name "AIspy: AI UX, UI and IA review", set in
+  `overlay/_manifest.json`. The kit's own plugin.json keeps `aispy`.
+
 - **An image "contains a download-and-execute shell pattern":** random bytes in the compressed image
   look like a command. Run `python3 build/reencode.py <path>` for each flagged image (it saves a
   re-encoded copy without metadata into `renders/`), rebuild and push.
@@ -44,5 +48,4 @@ same between builds); `--render` regenerates them with the kit's own Playwright 
 ## Still to do before submitting
 
 - `assets/icon.png`: square PNG, 512–2048 px. The first one submitted becomes the listing icon for good.
-- The name hold ("aispy" vs a connector publisher "Alpy") goes to human review.
 - A side-by-side run on Mareo: full kit vs plugin mode, compared stage by stage.
