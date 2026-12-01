@@ -142,7 +142,7 @@ Object.assign(manifest, own);
 if (own.displayName) { const { name, displayName, ...rest } = manifest; for (const k of Object.keys(manifest)) delete manifest[k]; Object.assign(manifest, { name, displayName, ...rest }); }
 write(O('.claude-plugin/plugin.json'), `${JSON.stringify(manifest, null, 2)}\n`);
 if (fs.existsSync(path.join(root, 'assets/icon.png'))) { fs.copyFileSync(path.join(root, 'assets/icon.png'), O('.claude-plugin/icon.png')); }
-write(O('BUILD.md'), `# Build\n\nBuilt from AIspy ${tag} (commit ${commit}) by the aispy-plugin build.\n`);
+write(O('BUILD.md'), `# Build\n\nBuilt from AIspy ${tag} (commit ${commit}) by the aispy-plugin build.${manifest.version !== kit.version ? ` This edition's version, ${manifest.version}, is its own (the kit's is ${kit.version}).` : ''}\n`);
 
 // 6. Example screens, only with --screens.
 const R = (...p) => path.join(root, 'renders', ...p);
