@@ -5,9 +5,7 @@ three decision tiers (quality requirements, design decision gates, AI-tell risk 
 design standards. Nothing here is banned absolutely except the Tier-1 quality requirements;
 everything else earns its place through legible, systematic reasoning. Both skills load this file.
 
-<!-- MIRROR INVARIANT: this file is a byte-for-byte mirror of ui-design-review/references/rules.md.
-     Do NOT edit one copy alone. Edit one, then re-mirror the other (cp) so both are identical.
-     Enforced by ui-design-review/tests/check-mirror.sh (run from ui-design-review/tests/run.sh). -->
+<!-- In this edition this is the only copy: ui-design-review reads it here, from its sibling skill. -->
 
 Maintainer evidence IDs `C1`–`C27` below are traceability labels from the review that informed
 these rules. They preserve source scope and uncertainty; they are not a new severity scale.

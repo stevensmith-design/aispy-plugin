@@ -20,7 +20,7 @@ Guardrail skill for UI creation. Loads before design decisions are made — not 
 **Dependencies:** `ui-design-system` owns system creation/extraction and its token validator;
 `ui-design-review` owns post-build sign-off. If either sibling is unavailable, do not silently
 reimplement it here—state the limitation and keep this skill to build-time guardrails.
-This skill's `references/rules.md` is canonical; the review skill carries a byte-identical mirror.
+This skill's `references/rules.md` is canonical; the review skill reads it from here (`../ui-design-principles/references/rules.md`).
 
 ## Study-proof mode (`args: "study-proof"`)
 

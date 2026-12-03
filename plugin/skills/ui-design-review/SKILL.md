@@ -24,8 +24,8 @@ override, if made, is legible rather than self-granted.
 
 ## Required dependencies
 
-- `ui-design-principles/references/rules.md` is the canonical rulebook. This skill's mirrored
-  `references/rules.md` must remain byte-identical.
+- `../ui-design-principles/references/rules.md` is the canonical rulebook. In this edition this
+  skill reads it there (paths are from this skill's folder) and carries no copy of its own.
 - `ui-design-system/scripts/validate-tokens.py` owns deterministic token-relationship checks.
 - If a dependency is unavailable, continue with the evidence available and mark the affected
   checks **[Not assessable]**; do not invent a substitute rule.
@@ -119,7 +119,7 @@ UX/product hypotheses are handed off, not presented as UI defects.
 
    Exit 1 is a finding. **Exit 2 means no browser was found — that is UNVERIFIED, not a pass.**
    Say so in the report rather than recording a clean result (see `references/visual-checklist.md`
-   §2–3, `rules.md` → Optical alignment and Color contrast).
+   §2–3, `../ui-design-principles/references/rules.md` → Optical alignment and Color contrast).
 5. Inspect relevant states and representative siblings. Never fix one tab, pill, tile, or row in
    isolation without checking the equivalent components around it.
 6. Use the report and verdict rules in `references/report-and-verdict.md`.
@@ -273,5 +273,5 @@ Any scanner change requires a failing fixture before code and the complete suite
 
 > **Full kit only:** this step runs a script that is not part of the plugin edition. In this edition, use the substitution in `plugin-mode.md` (product-review skill).
 
-The qualitative cases in `tests/decision-regressions.md` must also remain satisfied. Keep
-`references/rules.md` mirrored with the principles skill (`tests/check-mirror.sh` enforces it).
+The qualitative cases in `tests/decision-regressions.md` must also remain satisfied. The
+rulebook is `../ui-design-principles/references/rules.md`, shared with the principles skill.

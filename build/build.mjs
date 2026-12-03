@@ -78,6 +78,35 @@ for (const [from, to] of SKILLS) {
     }
   }
 }
+// One rules.md: ui-design-review's byte-identical mirror is left out, and that skill reads the
+// canonical copy in its sibling skill, the way distinctiveness-review reads ../design-build/. The
+// kit's wording about keeping a mirror is rewritten to match; there is no mirror check here.
+const CANON = '../ui-design-principles/references/rules.md';
+const ONE_RULES = [
+  ['skills/ui-design-review/SKILL.md', /`ui-design-principles\/references\/rules\.md` is the canonical rulebook\. This skill's mirrored\s+`references\/rules\.md` must remain byte-identical\./,
+    `\`${CANON}\` is the canonical rulebook. In this edition this\n  skill reads it there (paths are from this skill's folder) and carries no copy of its own.`],
+  ['skills/ui-design-review/SKILL.md', /Keep\s+`references\/rules\.md` mirrored with the principles skill \(`tests\/check-mirror\.sh` enforces it\)\./,
+    `The\nrulebook is \`${CANON}\`, shared with the principles skill.`],
+  ['skills/ui-design-review/references/promote-findings.md', /\*\*Keep the two rules\.md copies in sync\.\*\*[\s\S]*?use a build\/check script\.\)/,
+    `**One rules.md.** In this edition \`${CANON}\` is the only copy; this skill\nreads it there. An approved edit goes to that file.`],
+  ['skills/ui-design-principles/references/rules.md', /<!-- MIRROR INVARIANT:[\s\S]*?-->/,
+    '<!-- In this edition this is the only copy: ui-design-review reads it here, from its sibling skill. -->'],
+  ['skills/ui-design-principles/SKILL.md', /the review skill carries a byte-identical mirror\./,
+    `the review skill reads it from here (\`${CANON}\`).`],
+];
+fs.rmSync(O('skills/ui-design-review/references/rules.md'), { force: true });
+for (const [f, re, to] of ONE_RULES) {
+  const s = fs.readFileSync(O(f), 'utf8');
+  if (!re.test(s)) { console.warn(`! ${f}: kit wording about the rules.md mirror changed; review the one-rules.md rewrite`); continue; }
+  fs.writeFileSync(O(f), s.replace(re, to));
+}
+for (const f of walk(O('skills/ui-design-review')).filter((x) => x.endsWith('.md'))) {
+  fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace(/`(?:references\/)?rules\.md`/g, `\`${CANON}\``));
+}
+// A reference to the dropped copy would be a missing file: stop the build rather than ship it.
+const dangling = walk(out).filter((f) => f.endsWith('.md') && /ui-design-review\/references\/rules\.md/.test(fs.readFileSync(f, 'utf8')));
+if (dangling.length) throw new Error(`still pointing to ui-design-review/references/rules.md: ${dangling.map((f) => path.relative(out, f)).join(', ')}`);
+
 // The kit's running rules live in AGENTS.md, which a plugin doesn't load: carry them into
 // plugin-mode.md (the bullets that are only about using the kit from a clone are left out).
 const agents = fs.existsSync(S('AGENTS.md')) ? fs.readFileSync(S('AGENTS.md'), 'utf8') : '';

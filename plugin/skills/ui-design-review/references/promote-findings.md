@@ -40,11 +40,8 @@ A review that surfaces only *rule-existed* items is the system maturing. A revie
 surfaces *candidates* is the system showing where it's still blind — log them so they aren't
 lost, but never edit the shared files on your own authority.
 
-**Keep the two rules.md copies in sync.** `ui-design-principles/references/rules.md` is canonical;
-`ui-design-review/references/rules.md` is a byte-identical review-time mirror. After any approved
-edit to the canonical rules.md, re-copy it to the review skill and any configured installation mirrors so no copy
-drifts. (These skills package separately, so do not link the copies — a
-cross-skill symlink breaks on unpack. Keep the manual re-copy, or use a build/check script.)
+**One rules.md.** In this edition `../ui-design-principles/references/rules.md` is the only copy; this skill
+reads it there. An approved edit goes to that file.
 
 Report at the end of the review:
 
