@@ -9,7 +9,7 @@ content surfaces, high literal z-index, inaccessible click targets, missing icon
 chrome, placeholder images, and invalid override citations.
 
 Treat scanner output by its emitted tier. A hit is evidence to adjudicate, not automatic proof that
-the UI is bad. Read the corresponding section in `rules.md` when contested.
+the UI is bad. Read the corresponding section in `../ui-design-principles/references/rules.md` when contested.
 
 ## Override citations — check pre-dating, not just resolution
 

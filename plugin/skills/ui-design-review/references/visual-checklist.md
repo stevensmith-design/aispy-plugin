@@ -1,6 +1,6 @@
 # Visual review checklist
 
-Read this file for every visual review, including a single screenshot. `rules.md` is canonical;
+Read this file for every visual review, including a single screenshot. `../ui-design-principles/references/rules.md` is canonical;
 open only the named sections needed to adjudicate a finding. **A token-validator PASS or scanner
 PASS is never visual sign-off — a green scan is not approval.**
 
@@ -59,7 +59,7 @@ design verdict.
 - Visual ranking matches importance; one dominant action per decision context.
 - Repeated secondary actions remain subordinate; low-frequency/destructive actions are not louder
   than the content they operate on.
-- Run the page-level hierarchy inventory from `rules.md`: rank action/content roles, verify the
+- Run the page-level hierarchy inventory from `../ui-design-principles/references/rules.md`: rank action/content roles, verify the
   first reading path with a squint/blur check, and re-check in grayscale. Component consistency
   means family resemblance plus role distinction, not equal prominence.
 - Audit alignment lines and gutters at every nesting level: page edge, section heading, card/list
@@ -159,7 +159,7 @@ hero while mundane product screens speak a different language.
 
 **Run this only when the product's core interaction is a model producing output or an agent acting
 for the user.** Skip it entirely otherwise and say so in the coverage record. The rules live in
-`rules.md` → **AI and agentic interfaces**; what follows is this skill's own lens on them —
+`../ui-design-principles/references/rules.md` → **AI and agentic interfaces**; what follows is this skill's own lens on them —
 *rendered evidence*, not a restatement of the rules. The other reviewers examine the same domain
 through theirs, and their findings are expected to differ rather than agree.
 

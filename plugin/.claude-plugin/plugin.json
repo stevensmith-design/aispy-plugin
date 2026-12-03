@@ -1,7 +1,7 @@
 {
   "name": "aispy-review",
   "displayName": "AIspy: AI UX, UI and IA review",
-  "version": "0.8.13",
+  "version": "0.8.14",
   "description": "UX/UI/IA review of a live website or app, with an optional market-localisation layer: review report, IA analysis, current-vs-proposed mock and index page, styled in the product's own design system.",
   "author": {
     "name": "Steven Smith",

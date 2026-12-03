@@ -35,12 +35,16 @@ same between builds); `--render` regenerates them with the kit's own Playwright 
 
 ## When the directory flags something
 
+- **DP_TAG_FILES_GAP at a few files:** the review skips large files. `assets/icon.png` is optimised
+  losslessly (`oxipng -o max -Z --strip safe`), and the build leaves out ui-design-review's copy of
+  `rules.md` (that skill reads `../ui-design-principles/references/rules.md`).
+
 - **Name too close to another listing** ("aispy" matched the publisher "Alpy"): this edition is
   named `aispy-review`, display name "AIspy: AI UX, UI and IA review", set in
   `overlay/_manifest.json`. The kit's own plugin.json keeps `aispy`.
 - **A change that needs a new version while the kit hasn't moved:** set `version` in
-  `overlay/_manifest.json` (0.8.13 for the rename, built from kit v0.8.12), tag it here, and make the
-  kit's next release a higher number. Remove the override once the kit passes it.
+  `overlay/_manifest.json` (0.8.13 for the rename, 0.8.14 for the smaller icon and one rules.md, both built
+  from kit v0.8.12), tag it here, and make the kit's next release a higher number. Remove the override once the kit passes it.
 
 - **An image "contains a download-and-execute shell pattern":** random bytes in the compressed image
   look like a command. Run `python3 build/reencode.py <path>` for each flagged image (it saves a
